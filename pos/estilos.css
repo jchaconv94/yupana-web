@@ -4669,14 +4669,18 @@ button.ix-malv:focus-visible { outline: 2px solid var(--bad); outline-offset: 2p
 .ix-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: #fdecec; }
 .ix-foot > span { flex: 1; min-width: 0; font: 700 13.5px/1.35 'Nunito', sans-serif; color: var(--bad); }
 .pv-sec.ix-plbtn .ic { color: #1d6f42; }
+/* La tabla del celular siempre que la ventana sale desde abajo (`.sheet`), no solo en pantallas de 700 px: en una tablet
+   (768 px) la hoja mide ~600 px y las 8 columnas quedaban apretadas (1 dic, auditoría). */
+.sheet .ix-tab .ix-n, .sheet .ix-tab .ix-pc { display: none; }
+.sheet .ix-tab th:nth-child(5) { width: 30%; }
+.sheet .ix-tab th:nth-child(8) { width: 112px; }
+/* En el celular sin mouse: la celda va con su ícono y el porqué, corto, debajo del nombre. */
+.sheet .ix-corto { display: block; font: 800 12.5px 'Nunito', sans-serif; color: var(--bad); }
 @media (max-width: 700px) {
-  .ix-tab .ix-n, .ix-tab .ix-pc { display: none; }
-  .ix-tab th:nth-child(5) { width: 30%; }
-  .ix-tab th:nth-child(8) { width: 112px; }
-  /* En el celular sin mouse: la celda va con su ícono y el porqué, corto, debajo del nombre. */
-  .ix-corto { display: block; font: 800 12.5px 'Nunito', sans-serif; color: var(--bad); }
   /* Los números como los de Productos en el celular: en una fila, con el número y su nombre al lado. */
-  .pl-strip.ix-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  /* minmax(0, 1fr): en 320 px los tres caben (con 1fr el tercero se salía y la hoja corría de lado; 1 dic, auditoría). */
+  .pl-strip.ix-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ix-kpis .pl-stat { min-width: 0; }
   .ix-kpis .pl-stat { gap: 8px; padding: 8px 10px; border-radius: 14px; }
   .ix-kpis .pl-ico { width: 30px; height: 30px; border-radius: 10px; }
   .ix-kpis .pl-ico .ic { font-size: 18px !important; }
