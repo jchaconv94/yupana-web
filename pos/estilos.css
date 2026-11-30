@@ -3712,6 +3712,14 @@ th.r .th-sort { flex-direction: row-reverse; }
    campos adentro: páginas, ventanas, hojas y filas que bajan de línea en el celular. No poner otra separación encima. */
 :root { --campos: 18px; }
 :where(*):has(> .field, > .pk-wrap, > div > .field, > div > .pk-wrap) { row-gap: var(--campos) !important; }
+/* REGLA GENERAL de la cabecera de las ventanas (30 nov, el usuario: "la cabecera y el pie de cada modal deben ser fijos
+   siempre"): la cabecera de color de toda ventana (`Dialog`: `Ventana`, `VHead`, `DHero`, los avisos de `avisos.tsx`) y de
+   toda hoja del celular (`Sheet`) queda pegada arriba aunque lo de abajo corra; solo baja lo de adentro. Una sola regla
+   para todas: no poner otra por pantalla. */
+.dialog > .vx-dhero, .dialog > .av > .av-hero { position: sticky; top: -22px; z-index: 4; }
+.sheet-body > .vx-dhero:first-child, .sheet-body > .av > .av-hero:first-child { position: sticky; top: -6px; z-index: 4; }
+@media (max-width: 700px) { .dialog > .vx-dhero, .dialog > .av > .av-hero { top: -4px; } }
+.dialog:has(> .vx-dhero, > .av > .av-hero) > .dlg-grab { z-index: 5; }
 /* REGLA GENERAL del pie de las ventanas (23 nov, el usuario: "el botón tiene que estar fijo abajo, no bajar para
    encontrarlo"): en la computadora y en el celular, el botón de abajo (Listo, Guardar, Sí…) queda fijo al pie aunque lo
    de arriba corra. Vale para toda ventana (Dialog) y hoja (Sheet). */
@@ -4348,7 +4356,6 @@ td:has(> .aviso-vence.sm) { position: static; }
 .sec2.nc-sec { margin: 18px 0 10px; }
 .nc-body > .sec2.nc-sec:first-child { margin-top: 2px; }
 /* Los avisos en el celular (26 nov, el usuario: "la cabecera se pierde"): la cabecera de color queda fija al bajar. */
-.sheet-body .av > .av-hero { position: sticky; top: -6px; z-index: 3; }
 .an-mot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .an-mot > button { min-height: 48px; padding: 6px 10px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); display: flex; align-items: center; gap: 8px;
   font: 800 13.5px/1.2 'Nunito', sans-serif; color: var(--ink); text-align: left; }
@@ -4569,6 +4576,116 @@ button.vx-sumdisc { font: 800 14.5px 'Nunito', sans-serif; color: var(--ok, #1b7
 .pl-mend b.sp-red { color: var(--warn); }
 .cpm-row .cava { flex: none; }
 button.cpm-row { width: 100%; text-align: left; } button.cpm-row > .cpm-rowtext { flex: 1; min-width: 0; }
+
+/* Subir productos desde Excel (30 nov, aprobado por el usuario). Prefijo ix-. El recuadro para soltar el archivo es el
+   mismo de la foto del producto (borde de puntos que se pinta al arrastrar); la tabla es la de la nota de crédito. */
+.ix-drop { width: 100%; min-height: 168px; border-radius: 20px; border: 2px dashed #ef9fbe; background: #fdf0f5; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px; padding: 18px; text-align: center; color: var(--ink); cursor: pointer; transition: background .15s, border-color .15s; }
+.ix-drop:hover, .ix-drop.drag { background: #fbe3ec; border-color: var(--brand); }
+.ix-drop b { font: 800 16px 'Nunito', sans-serif; }
+.ix-drop small { font: 700 13px 'Nunito', sans-serif; color: var(--muted); }
+.ix-xl { width: 60px; height: 60px; border-radius: 18px; background: #fff; color: #1d6f42; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(122, 10, 54, .08); margin-bottom: 4px; }
+.ix-err { margin-top: 12px; }
+.ix-plant { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: var(--field); }
+.ix-plico { width: 44px; height: 44px; border-radius: 14px; background: #fff; color: var(--brand); display: grid; place-items: center; flex: none; }
+.ix-pltxt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ix-pltxt b { font: 800 15px 'Nunito', sans-serif; color: var(--ink); }
+.ix-pltxt small { font: 700 13px 'Nunito', sans-serif; color: var(--muted); }
+.pv-sec.ix-plbtn { height: 48px; flex: none; }
+.ix-cols { margin: 14px 2px 0; font: 700 13px/1.45 'Nunito', sans-serif; color: var(--muted); }
+.ix-cols b { color: var(--ink); }
+  box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); }
+.pl-strip.ix-kpis { grid-template-columns: repeat(3, 1fr); margin: 0; }
+.ix-kpis .pl-stat.ok .pl-ico { background: var(--okSoft); color: var(--ok); }
+.ix-kpis button.pl-stat:disabled { cursor: default; transform: none; box-shadow: 0 1px 2px rgba(122, 10, 54, .06), 0 0 0 1px var(--line); }
+.ix-kpis button.pl-stat:disabled .pl-ico { background: var(--field); color: var(--muted); }
+.ix-kpis button.pl-stat.on { box-shadow: 0 0 0 2px var(--bad), 0 6px 16px rgba(178, 34, 34, .12); }
+.ix-tab td { padding-top: 12px; padding-bottom: 12px; font: 700 14.5px 'Nunito', sans-serif; color: var(--ink); }
+.ix-tab td b { display: inline; }
+.ix-tab .ix-num { font-weight: 800; white-space: nowrap; }
+.ix-tab td.ix-pc { color: var(--muted); }
+/* La cabecera de la tabla queda pegada arriba al bajar (30 nov, el usuario). */
+.ix-tab thead th { position: sticky; z-index: 2; background: #fff; }
+.pf-optbody .ix-tab thead th { top: -4px; }
+.sheet-body .ix-tab thead th { top: -6px; }
+.sheet:has(> .sheet-top) > .sheet-body .ix-tab thead th { top: -16px; }
+/* Columnas parejas: los números no quedan pegados entre sí. */
+.ix-tab { table-layout: fixed; }
+.ix-tab th:nth-child(1) { width: 56px; }
+.ix-tab th:nth-child(3) { width: 14%; }
+.ix-tab th:nth-child(4) { width: 11%; }
+.ix-tab th:nth-child(5), .ix-tab th:nth-child(6) { width: 11%; }
+.ix-tab th:nth-child(7) { width: 8%; }
+.ix-tab th:nth-child(8) { width: 128px; }
+.ix-tab td, .ix-tab th { overflow: hidden; text-overflow: ellipsis; }
+.ix-tab td:nth-child(2) b { white-space: normal; }
+.ix-tab .r { padding-right: 18px; }
+/* La celda que está mal (como Intacct o UltraTax): pintada, con su ícono, y el porqué al pasar el mouse. */
+.ix-malv { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 3px 8px; border-radius: 8px; background: var(--badSoft); color: var(--bad);
+  font: 800 13.5px 'Nunito', sans-serif; box-shadow: inset 0 0 0 1px #f3c2c2; cursor: help; }
+.ix-malv .ic { flex: none; }
+.ix-malv b { color: var(--bad); }
+.ix-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+button.ix-malv { border: 0; cursor: pointer; text-align: left; }
+button.ix-malv:focus-visible { outline: 2px solid var(--bad); outline-offset: 2px; }
+/* La nubecita de Yupana (1 dic): blanca, con su flechita, el porqué en rojo y cómo arreglarlo. Encima del dato o debajo. */
+.ix-nube { position: fixed; z-index: 400; width: max-content; max-width: 300px; transform: translate(-50%, -100%); padding: 12px 14px;
+  border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgba(60, 10, 30, .18), 0 0 0 1px #f1dde4; pointer-events: none;
+  animation: ix-nube .14s ease-out; }
+.ix-nube.abajo { transform: translate(-50%, 0); }
+.ix-nube::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: #fff;
+  transform: rotate(45deg); box-shadow: 1px 1px 0 #f1dde4; }
+.ix-nube.abajo::after { bottom: auto; top: -6px; box-shadow: -1px -1px 0 #f1dde4; }
+.ix-nube b { display: flex; align-items: center; gap: 6px; font: 800 14px 'Nunito', sans-serif; color: var(--bad); }
+.ix-nube span { display: block; margin-top: 4px; font: 600 13.5px/1.4 'Nunito', sans-serif; color: var(--ink); }
+@keyframes ix-nube { from { opacity: 0; } to { opacity: 1; } }
+/* Corregir ahí mismo (1 dic): el campo de la tabla de Nueva compra (`cp-in`) dentro de la celda, el código debajo del
+   nombre, el tachito de la fila y, en el celular, cada campo con su porqué debajo. */
+.ix-nube small { display: flex; align-items: center; gap: 5px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line);
+  font: 800 12.5px 'Nunito', sans-serif; color: var(--brand); }
+.ix-tab td.ix-malc { overflow: visible; }
+.ix-tab .ix-in { height: 36px; }
+.ix-tab .ix-in.num { width: 100%; min-width: 0; text-align: right; }
+.ix-cod { display: block; margin-top: 6px; }
+.ix-tab th:nth-child(8) { width: 150px; }
+.ix-est .ix-x { display: inline-grid; vertical-align: middle; margin-left: 4px; }
+.ix-fix { display: grid; }
+.ix-fix .hint.bad { margin-top: 8px; }
+.ix-nlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.ix-nlist li { display: grid; gap: 2px; font: 600 15px/1.4 'Nunito', sans-serif; color: var(--ink); }
+.ix-nlist b { font: 800 15px 'Nunito', sans-serif; color: var(--bad); }
+.ix-tab tr.ix-mal[role="button"] { cursor: pointer; }
+.ix-corto { display: none; }
+.ix-new { font-style: normal; margin-left: 6px; padding: 1px 7px; border-radius: 8px; background: #fde7ef; color: var(--brand); font: 800 11.5px 'Nunito', sans-serif; }
+.ix-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ix-otro { font-size: 13.5px; }
+.ix-tab .ix-n { width: 1%; white-space: nowrap; color: var(--muted); font: 800 13px 'Nunito', sans-serif; }
+.ix-tab .ix-est { width: 1%; white-space: nowrap; text-align: right; }
+.ix-tab th.ix-est { text-align: right; }
+.sk-chip.ix-chip { display: inline-flex; align-items: center; height: 26px; font-size: 12px; padding: 0 10px; }
+.sk-chip.ix-chip.brand { background: #fde7ef; color: var(--brand); }
+.sk-chip.ix-chip.off { background: var(--field); color: var(--muted); }
+.ix-mas { margin: 10px 2px 0; font: 700 13px 'Nunito', sans-serif; color: var(--muted); text-align: center; }
+.ix-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: #fdecec; }
+.ix-foot > span { flex: 1; min-width: 0; font: 700 13.5px/1.35 'Nunito', sans-serif; color: var(--bad); }
+.pv-sec.ix-plbtn .ic { color: #1d6f42; }
+@media (max-width: 700px) {
+  .ix-tab .ix-n, .ix-tab .ix-pc { display: none; }
+  .ix-tab th:nth-child(5) { width: 30%; }
+  .ix-tab th:nth-child(8) { width: 112px; }
+  /* En el celular sin mouse: la celda va con su ícono y el porqué, corto, debajo del nombre. */
+  .ix-corto { display: block; font: 800 12.5px 'Nunito', sans-serif; color: var(--bad); }
+  /* Los números como los de Productos en el celular: en una fila, con el número y su nombre al lado. */
+  .pl-strip.ix-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ix-kpis .pl-stat { gap: 8px; padding: 8px 10px; border-radius: 14px; }
+  .ix-kpis .pl-ico { width: 30px; height: 30px; border-radius: 10px; }
+  .ix-kpis .pl-ico .ic { font-size: 18px !important; }
+  .ix-kpis .pl-txt { min-width: 0; }
+  .ix-kpis .pl-txt b { font-size: 20px; line-height: 1; }
+  .ix-kpis .pl-txt small { font-size: 12px; line-height: 1.15; }
+  .ix-plant, .ix-foot { flex-wrap: wrap; }
+  .ix-plant .ix-plbtn, .ix-foot .ix-plbtn { width: 100%; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
