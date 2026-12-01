@@ -2043,7 +2043,9 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .vx-danger { color: var(--bad) !important; margin-top: 8px; width: 100%; }
 /* Cobrar en la misma pantalla (21 nov, tal cual el dibujo aprobado) */
 .vx-link { border: 0; background: none; padding: 0; color: var(--brand); font: 800 14px 'Nunito', sans-serif; cursor: pointer; }
-.vx-docrow { display: flex; gap: 12px; align-items: center; }
+/* El tipo de comprobante y el cliente, cada uno en su fila (1 dic, el usuario: "no en la misma fila"). */
+.vx-docrow { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.vx-docrow > .vx-clientwrap { width: 100%; flex: none; }
 .vx-seg { display: flex; background: var(--field); border-radius: 12px; padding: 4px; width: 380px; flex: none; }
 .vx-seg button { flex: 1; height: 42px; border-radius: 9px; border: 0; background: transparent; font: 800 15px 'Nunito', sans-serif; color: var(--muted); cursor: pointer; white-space: nowrap; }
 .vx-seg button.on { background: #fff; color: var(--brand); box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
@@ -2070,6 +2072,26 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .vx-change { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; background: #e8f5e9; border-radius: 14px; padding: 10px 16px; color: var(--ok); }
 .vx-change span { font: 800 15px 'Nunito', sans-serif; }
 .vx-change b { font: 800 30px 'Baloo 2', sans-serif; line-height: 1; }
+/* Pago mixto (1 dic): "Y lo demás con" (los chips de siempre, con el cuadrito del medio), lo que falta con el otro medio
+   (la misma franja del vuelto, en el color de la marca) y "Pagar con un solo medio". */
+.vx-split { margin-top: 18px; }
+.vx-split .vx-chips button, .vx-chips .mb { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.mb.vx-mbs { width: 24px; height: 24px; border-radius: 7px; font-size: 12px; }
+.mb.vx-mbs .ic { font-size: 14px; }
+.vx-uno { margin-top: 12px; font-size: 13.5px; }
+.vx-paid .vx-mbs { margin-right: 8px; }
+.vx-rest { background: #fdf0f5; color: var(--brand); }
+.vx-rest span { display: inline-flex; align-items: center; gap: 8px; }
+.vx-rest.bad { background: #fdecec; color: var(--bad); }
+.vx-paid .mb { color: #fff; font-size: 12px; }
+/* En el celular: el mismo enlace de "Añadir una nota", el campo de siempre, los medios de "¿Cómo paga?" de a 3 y lo que
+   falta en la franja del vuelto con el color de la marca. */
+.dm-link { margin-top: 14px; }
+.dm-box { margin-top: 14px; }
+.dm-lab { margin-top: 14px; font: 800 12px 'Nunito', sans-serif; letter-spacing: .6px; text-transform: uppercase; color: var(--label); }
+.pay.dm-pay { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+.vuelto.dm-resto { background: #fdf0f5; color: var(--brand); }
+.dm-uno { display: block; margin-top: 12px; font-size: 13.5px; }
 .vx-change.bad { background: #fdecea; color: var(--bad); }
 .vx-info { display: flex; gap: 10px; align-items: flex-start; background: var(--field); border-radius: 14px; padding: 12px 14px; font: 600 13px/1.35 'Nunito', sans-serif; color: var(--muted); margin-top: 6px; }
 .vx-where { display: flex; flex-direction: column; gap: 10px; }
@@ -4672,8 +4694,14 @@ button.ix-malv:focus-visible { outline: 2px solid var(--bad); outline-offset: 2p
 /* La tabla del celular siempre que la ventana sale desde abajo (`.sheet`), no solo en pantallas de 700 px: en una tablet
    (768 px) la hoja mide ~600 px y las 8 columnas quedaban apretadas (1 dic, auditoría). */
 .sheet .ix-tab .ix-n, .sheet .ix-tab .ix-pc { display: none; }
-.sheet .ix-tab th:nth-child(5) { width: 30%; }
-.sheet .ix-tab th:nth-child(8) { width: 112px; }
+/* El producto con más espacio (1 dic, el usuario: "Sin nombre" y "Agua mineral 2.5 L" se partían en 2 y 3 líneas):
+   el precio y el estado solo lo que necesitan; la marca roja del nombre no se parte. */
+.sheet .ix-tab th:nth-child(5) { width: 86px; }
+.sheet .ix-tab th:nth-child(8) { width: 92px; }
+.sheet .ix-tab th:nth-child(5), .sheet .ix-tab td:nth-child(5) { padding-left: 4px; padding-right: 8px; }
+.sheet .ix-tab th:nth-child(8), .sheet .ix-tab td:nth-child(8) { padding-left: 4px; padding-right: 0; }
+.sheet .ix-tab th:nth-child(2), .sheet .ix-tab td:nth-child(2) { padding-left: 0; }
+.sheet .ix-tab .ix-malv { white-space: nowrap; }
 /* En el celular sin mouse: la celda va con su ícono y el porqué, corto, debajo del nombre. */
 .sheet .ix-corto { display: block; font: 800 12.5px 'Nunito', sans-serif; color: var(--bad); }
 @media (max-width: 700px) {
@@ -4690,6 +4718,176 @@ button.ix-malv:focus-visible { outline: 2px solid var(--bad); outline-offset: 2p
   .ix-plant, .ix-foot { flex-wrap: wrap; }
   .ix-plant .ix-plbtn, .ix-foot .ix-plbtn { width: 100%; }
 }
+
+/* Cobrar en la computadora, propuesta del 1 dic: un solo recuadro blanco con lo que se elige (comprobante, cliente y cómo
+   paga), separado por líneas finas; al pie, los enlaces de lo que se usa poco. */
+.vx-pcard { margin-top: 16px; background: #fff; border-radius: 20px; padding: 20px 24px 18px; box-shadow: 0 1px 0 var(--line), 0 6px 20px rgba(120, 20, 60, .05); }
+.vx-pcard .vx-plab { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.vx-pcard .vx-methods button { height: 96px; }
+.vx-plinks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.vx-plinks > .vx-memo { margin-top: 0; }
+.vx-plinks > .vx-split, .vx-plinks > .vx-memofield { flex-basis: 100%; margin-top: 0; }
+
+/* Propuesta del 1 dic (2): el comprobante con los mismos recuadros que los medios, a lo ancho; con dos medios, el 1 y
+   el 2 en los mismos recuadros (nada más delgado). */
+.vx-methods.vx-kinds3 { grid-template-columns: repeat(3, 1fr); width: 100%; }
+.vx-docrow > .vx-kinds3 { align-self: stretch; }
+.vx-nth { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff;
+  font: 900 13px 'Nunito', sans-serif; display: grid; place-items: center; }
+
+/* Propuesta del 1 dic (3): el cliente arriba en un recuadro chico; el comprobante y los medios con un mismo tipo de
+   opción (ícono a la izquierda, nombre y para qué sirve); "Dos medios" como una opción más. */
+.vx-cli2 { margin-left: auto; width: 360px; flex: none; }
+.vx-cli { width: 100%; height: 56px; border-radius: 16px; background: #fff; border: 1.5px solid var(--border); display: flex; align-items: center; gap: 10px; padding: 0 14px 0 8px; cursor: pointer; text-align: left; }
+.vx-cli:hover { border-color: #f3b6cb; }
+.vx-cli > .ic { color: var(--brand); flex: none; }
+.vx-cliav { width: 40px; height: 40px; border-radius: 12px; background: var(--field); color: var(--muted); display: grid; place-items: center; flex: none; }
+.vx-clitxt { flex: 1; min-width: 0; }
+.vx-clitxt small { display: block; font: 800 11.5px 'Nunito', sans-serif; letter-spacing: .6px; text-transform: uppercase; color: var(--label); }
+.vx-clitxt b { display: block; font: 800 15.5px 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vx-opts { display: grid; gap: 10px; }
+.vx-opts3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vx-opts5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vx-opt { position: relative; height: 76px; border-radius: 16px; border: 1.5px solid var(--border); background: #fff; display: flex; align-items: center; gap: 12px;
+  padding: 0 34px 0 14px; text-align: left; cursor: pointer; color: var(--ink); }
+.vx-opt:hover:not(.on):not(:disabled) { border-color: #f3b6cb; }
+.vx-opt.on { border: 2px solid var(--brand); background: #fdf0f5; padding-left: 13.5px; }
+.vx-optx { min-width: 0; }
+.vx-optx b { display: block; font: 800 16px 'Nunito', sans-serif; }
+.vx-optx small { display: block; margin-top: 2px; font: 700 12.5px 'Nunito', sans-serif; color: var(--muted); }
+.vx-opt .vx-check { position: absolute; top: 8px; right: 8px; color: var(--brand); }
+.vx-opt .vx-nth { top: 8px; right: 8px; }
+.mb.vx-mbo { width: 42px; height: 42px; border-radius: 12px; font-size: 17px; }
+.mb.vx-mbo .ic { font-size: 22px; }
+.vx-dosic { width: 42px; height: 42px; border-radius: 12px; background: #fde7ef; color: var(--brand); display: grid; place-items: center; flex: none; }
+.vx-payhead { height: auto; padding: 16px 16px 14px; }
+.vx-paydet { margin-top: 6px; color: #fff; font: 700 14px 'Nunito', sans-serif; opacity: .95; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vx-opts5 .vx-opt { gap: 10px; padding-right: 26px; }
+.vx-opts5 .vx-optx b { white-space: nowrap; font-size: 15.5px; }
+
+/* "Ver detalle" en Cobrar (1 dic): cada producto con su foto, cuántos en un circulito, a cuánto y su total; abajo el
+   resumen como el del ticket. */
+.dv-list { display: flex; flex-direction: column; }
+.dv-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.dv-row:last-child { border-bottom: 0; }
+.dv-pic { position: relative; flex: none; }
+.dv-pic .vx-thumb { border-radius: 12px; }
+.dv-qty { position: absolute; top: -6px; right: -8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--brand); color: #fff;
+  font: 900 12px 'Nunito', sans-serif; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+.dv-txt { flex: 1; min-width: 0; }
+.dv-txt b { display: block; font: 800 15.5px 'Nunito', sans-serif; color: var(--ink); }
+.dv-txt small { display: block; margin-top: 2px; font: 700 13px 'Nunito', sans-serif; color: var(--muted); }
+.dv-txt em { font-style: normal; color: var(--ok); }
+.dv-amt { text-align: right; flex: none; }
+.dv-amt s { display: block; font: 700 12.5px 'Nunito', sans-serif; color: var(--muted); }
+.dv-amt b { font: 800 16px 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; }
+.dv-sum { margin-top: 10px; background: var(--field); border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.dv-sum > div { display: flex; justify-content: space-between; font: 700 14px 'Nunito', sans-serif; color: var(--muted); }
+.dv-sum .dv-off { color: var(--ok); }
+.dv-sum .dv-total { margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--border); align-items: center; color: var(--ink); font-weight: 800; font-size: 15px; }
+.dv-sum .dv-total b { font: 800 26px 'Baloo 2', sans-serif; color: var(--brand); }
+
+/* Cobrar en el celular (1 dic): 5 opciones, de a 3 arriba y de a 2 abajo, todas del mismo alto; el 1 y el 2 con dos medios. */
+.pay.pay5 { grid-template-columns: repeat(6, 1fr); }
+.pay.pay5 > button { grid-column: span 2; position: relative; }
+.pay.pay5 > button:nth-child(n + 4) { grid-column: span 3; }
+.pay.pay5 .vx-nth { top: 6px; right: 6px; width: 20px; height: 20px; font-size: 11.5px; }
+.vx-dosic.pay-dos { width: 26px; height: 26px; border-radius: 8px; }
+.vuelto.dm-resto span { display: inline-flex; align-items: center; gap: 8px; }
+.vuelto.dm-resto .mb { width: 22px; height: 22px; border-radius: 7px; font-size: 11px; }
+/* Cobrar (1 dic, 4): los medios de a 2; "Paga con dos medios" es un interruptor (el de "Descuento por cantidad") y,
+   prendido, una tarjetita suave con el 1 (cuánto, se escribe) y el 2 (lo demás, sale solo). */
+.vx-opts2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vx-opts2 .vx-opt { height: 68px; }
+.dm-wrap { margin-top: 14px; }
+.dm-wrap .pf-toggle { padding: 4px 2px; }
+.dm-parts { margin-top: 10px; background: var(--field); border-radius: 16px; padding: 6px 14px; display: flex; flex-direction: column; }
+.dm-part { position: relative; display: flex; align-items: center; gap: 10px; min-height: 58px; }
+.dm-part + .dm-part { border-top: 1px dashed var(--border); }
+.dm-part .vx-nth { position: static; flex: none; }
+.dm-part .mb { width: 26px; height: 26px; border-radius: 8px; font-size: 12px; }
+.dm-ptxt { flex: 1; min-width: 0; font: 800 15px 'Nunito', sans-serif; color: var(--ink); }
+.dm-in { display: flex; align-items: center; gap: 6px; width: 150px; height: 44px; border-radius: 12px; background: #fff; border: 2px solid var(--brand); padding: 0 12px; }
+.dm-in span { font: 800 15px 'Baloo 2', sans-serif; color: var(--muted); }
+.dm-in input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; text-align: right; font: 800 20px 'Baloo 2', sans-serif; color: var(--ink); }
+.dm-rest { font: 800 20px 'Baloo 2', sans-serif; color: var(--brand); padding-right: 12px; }
+/* Celular: medios de a 2 en una fila con su ícono al lado; comprobante con aire (sin el circulito, que no cabía). */
+.pay.pay2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pay.pay2 > button { position: relative; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 0 14px; height: 56px; }
+.pay.pay2 .vx-nth { top: 50%; right: 10px; transform: translateY(-50%); width: 22px; height: 22px; font-size: 12px; }
+.vc-docbox .vx-seg.kd-pick { gap: 6px; }
+.vc-docbox .vx-seg.kd-pick button { padding: 0 4px; font-size: 14px; }
+.vc-docbox .vx-seg.kd-pick button::before, .vc-docbox .vx-seg.kd-pick button .ic { display: none; }
+.dm-lab { margin-top: 14px; font: 800 12px 'Nunito', sans-serif; letter-spacing: .6px; text-transform: uppercase; color: var(--label); }
+.dm-lab + .cash { margin-top: 8px; }
+@media (max-width: 700px) { .dm-in { width: 128px; } .dm-ptxt { font-size: 14px; } }
+@media (max-width: 700px) { .dm-wrap .pf-toggle small { font-size: 12.5px; } .cash + .dm-wrap, .vuelto + .dm-wrap { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); } }
+.vx-cashpart { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 10px 14px; border-radius: 14px; background: #fdf6e3; font: 700 14.5px 'Nunito', sans-serif; color: var(--ink); }
+.vx-cashpart b { font-weight: 900; }
+.vx-qrleft { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.vx-qrleft .vx-info { margin-top: 12px; }
+/* A la izquierda, con dos medios: los 3 lugares del QR en una fila (no tres filas grandes). */
+.vx-qrleft .vx-where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.vx-qrleft .vx-where button { margin: 0; }
+/* Medios en la computadora (1 dic, 5): con su línea de para qué sirve; con dos medios, el monto dentro del recuadro. */
+.vx-opts2 .vx-opt { padding-right: 16px; }
+.vx-opts2 .vx-opt .vx-optx { flex: 1; }
+.vx-optic { position: relative; flex: none; display: grid; }
+.vx-optic .vx-nth { top: -8px; right: -8px; left: auto; box-shadow: 0 0 0 2px #fff; }
+.vx-opts2 .vx-opt .vx-check { position: static; flex: none; }
+.vx-opts2 .dm-in { width: 140px; flex: none; }
+.vx-opts2 .dm-rest { padding-right: 4px; flex: none; }
+/* Medios en la computadora (1 dic, 6): los 4 en una fila, cortos; con dos medios, el 1 y el 2 lado a lado en una franja baja. */
+.vx-opts4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vx-opts4 .vx-opt { height: 64px; gap: 10px; padding: 0 30px 0 12px; }
+.vx-opts4 .vx-opt.on { padding-left: 11.5px; }
+.vx-opts4 .vx-optx b { white-space: nowrap; font-size: 15.5px; }
+.vx-opts4 .mb.vx-mbo { width: 38px; height: 38px; border-radius: 11px; font-size: 15px; }
+.vx-opts4 .vx-opt .vx-check, .vx-opts4 .vx-opt .vx-nth { top: 50%; right: 8px; transform: translateY(-50%); }
+.dm-parts.dm-lado { flex-direction: row; padding: 6px 8px; gap: 8px; }
+.dm-lado .dm-part { flex: 1; min-width: 0; min-height: 54px; padding: 0 8px; }
+.dm-lado .dm-part + .dm-part { border-top: 0; border-left: 1px dashed var(--border); padding-left: 14px; }
+.dm-lado .dm-in { width: 120px; }
+.dm-lado .dm-rest { padding-right: 4px; }
+/* Cobrar en la computadora (1 dic, dibujo del usuario): dos columnas; comprobante uno debajo de otro, medios de a 2. */
+.vx-pcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; }
+.vx-pcol { min-width: 0; display: flex; flex-direction: column; }
+.vx-opts1 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.vx-opts1 .vx-opt { height: 66px; }
+.vx-opts2c { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vx-opts2c .vx-opt { height: 66px; gap: 10px; padding: 0 34px 0 12px; }
+.vx-opts2c .vx-opt.on { padding-left: 11.5px; }
+.vx-opts2c .vx-optx b { white-space: nowrap; }
+.vx-opts2c .mb.vx-mbo { width: 40px; height: 40px; border-radius: 12px; font-size: 16px; }
+.vx-opts2c .vx-opt .vx-check, .vx-opts2c .vx-opt .vx-nth { top: 50%; right: 10px; transform: translateY(-50%); }
+.vx-pcol .dm-wrap { margin-top: 12px; }
+.vx-pcol .dm-in { width: 120px; }
+/* Cobrar (1 dic, 7): dos recuadros separados del mismo alto; el cliente dentro de Comprobante. */
+.vx-pcols { margin-top: 16px; align-items: stretch; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.vx-pcols > .vx-pcard { margin-top: 0; }
+.vx-pcol .vx-cli2 { width: 100%; margin-left: 0; }
+.vx-pcol .vx-plinks { margin-top: auto; padding-top: 14px; }
+.vx-pcol .vx-plab { margin-top: 16px; padding-top: 0; border-top: 0; }
+.vx-pcol .vx-clitxt small { text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 12.5px; color: var(--muted); }
+.vx-pcol .vx-qrleft .vx-where { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.vx-pcol .vx-qrleft .vx-where button { padding: 8px 12px; }
+.vx-pcol .vx-qrleft .vx-where { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vx-pcol .vx-qrleft .vx-where button { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 6px; }
+.vx-pcol .vx-qrleft .vx-where button > .ic:last-child { display: none; }
+.vx-pcol .vx-qrleft .vx-wtext small { font-size: 11.5px; }
+.vx-pcol .vx-qrleft { margin-top: 14px; padding-top: 12px; }
+.vx-pcol .vx-qrleft .vx-info { display: none; }
+/* Cobrar (1 dic, 8): el cliente arriba; Comprobante y Forma de pago del mismo alto; con dos medios, su detalle aparte. */
+.vx-clitop { margin-left: auto; width: 380px; }
+.vx-clitop .vx-clitxt small { text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 12.5px; color: var(--muted); }
+.vx-pcol .dm-wrap { margin-top: auto; padding-top: 12px; }
+.vx-dmcard { margin-top: 16px; }
+.vx-dmcard .dm-parts { margin-top: 0; }
+.vx-dmcard .vx-qrleft { margin-top: 14px; padding-top: 12px; }
+.vx-dmcard .vx-qrleft .vx-where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.vx-dmcard .vx-qrleft .vx-info { display: none; }
+.vx-notebelow { border-top: 0; margin-top: 14px; padding: 0 4px; }
+.card.cb-cli { padding: 10px 12px; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
