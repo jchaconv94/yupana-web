@@ -5052,6 +5052,117 @@ button.ix-malv:focus-visible { outline: 2px solid var(--bad); outline-offset: 2p
   .hx-foot { min-height: 52px; font-size: 13.5px; }
   .hx-ini { width: 24px; height: 24px; font-size: 10.5px; }
 }
+
+/* ===== Mi perfil (2 dic, punto 5 del plan): ficha de color arriba con Amaru saludando, dos recuadros del mismo alto
+   ("Tú en tu negocio" y "Tu sesión") y "Tus negocios"; cada fila con su dato debajo y su ventana para cambiarlo.
+   Prefijo mp-. ===== */
+.mp-page { width: 100%; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.mp-hero { position: relative; overflow: hidden; border-radius: 26px; background: var(--aurora); color: #fff; padding: 30px 230px 30px 34px;
+  min-height: 190px; display: flex; align-items: center; box-shadow: 0 12px 30px rgba(160, 18, 75, .22); flex: none; }
+.mp-hero .stairs { position: absolute; right: 0; bottom: 0; width: 390px; height: 244px; pointer-events: none; }
+.mp-hero > :not(.stairs) { position: relative; z-index: 1; }
+.mp-id { display: flex; align-items: center; gap: 22px; min-width: 0; }
+.mp-ava { width: 92px; height: 92px; border-radius: 50%; background: #ffc629; color: #5a3a00; font-family: 'Baloo 2', sans-serif; font-weight: 800;
+  font-size: 34px; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; box-shadow: 0 0 0 4px rgba(255, 255, 255, .3); }
+.mp-ava img { width: 100%; height: 100%; object-fit: cover; }
+.mp-who { min-width: 0; }
+.mp-who h2 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; overflow-wrap: anywhere; }
+.mp-sub { display: block; font-size: 15px; font-weight: 700; opacity: .92; margin-top: 4px; overflow-wrap: anywhere; }
+.mp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.mp-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 12px; border-radius: 15px; background: rgba(255, 255, 255, .18);
+  font-size: 13px; font-weight: 800; line-height: 1.25; }
+.mp-chip.plan { background: #ffc629; color: #5a3a00; }
+.mp-hero > .mp-inca { position: absolute; right: 44px; bottom: 0; height: 178px; width: auto; filter: drop-shadow(0 10px 16px rgba(60, 0, 20, .25)); }
+.mp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+.mp-card { padding: 20px 22px 10px; display: flex; flex-direction: column; min-width: 0; }
+.mp-card h3 { margin-bottom: 6px; overflow-wrap: anywhere; }
+.mp-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 12px 0; border-top: 1px solid var(--line); text-align: left; }
+.mp-card h3 + .mp-row { border-top: none; }
+button.mp-row { cursor: pointer; }
+@media (hover: hover) { button.mp-row:hover .mp-rt b { color: var(--brand); } }
+.mp-ti { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+.mp-ti.pink { background: #fce4ec; color: #c2185b; }
+.mp-ti.green { background: #e3f4e8; color: #1b6b35; }
+.mp-ti.orange { background: #ffe9d6; color: #b4530a; }
+.mp-ti.blue { background: #e3f2fd; color: #1565c0; }
+.mp-ti.grey { background: #eceff1; color: #455a64; }
+.mp-rt { flex: 1 1 0; min-width: 0; }
+.mp-rt b { display: block; font-size: 15.5px; font-weight: 900; color: var(--ink); }
+.mp-rt span { display: block; font-size: 13.5px; font-weight: 700; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.mp-go { flex: none; font-size: 14.5px; font-weight: 900; color: var(--brand); }
+.mp-lock, .mp-chev { flex: none; color: var(--muted); }
+.mp-lock { display: flex; }
+.mp-failed { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 8px 14px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); }
+.mp-note { font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; padding: 0 8px; }
+.mp-note .ic { color: var(--label); vertical-align: -3px; margin-right: 6px; }
+/* La ventana de cambiar: "Así sales en tu equipo" usa `ne-prev` (Editar datos) y la fila `member` de Tu equipo. */
+.mp-prow { padding: 12px 14px; box-shadow: none; } /* sin sombra: el cuerpo de la ventana la cortaba abajo */
+.mp-prow .member { padding: 0; }
+.mp-prow .member b { overflow-wrap: anywhere; }
+.mp-prow .member .grow > span { display: block; }
+.mp-prow .member b.mp-ph { color: var(--label); font-weight: 700; }
+/* En la computadora angosta: Amaru más chico. */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .mp-hero { padding-right: 190px; }
+  .mp-hero > .mp-inca { height: 160px; right: 24px; }
+}
+/* Desde cuándo, debajo del correo. */
+.mp-since { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13.5px; font-weight: 700; opacity: .92; }
+.mp-since .ic { flex: none; }
+/* Tus negocios (2 dic): la marca del negocio (`BizMark`) del mismo tamaño que los íconos de las otras filas. En la
+   computadora, a lo ancho y en dos columnas. */
+.mp-bm { width: 44px; height: 44px; border-radius: 14px; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: #fce4ec; color: var(--brand); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; }
+.mp-bm.alt { background: #e8eaf6; color: #3949ab; }
+.mp-bm .bizlogo { width: 100%; height: 100%; object-fit: cover; }
+.mp-bizlist > .mp-row:first-child { border-top: none; }
+/* "Estás aquí" (2 dic): en el lugar de "Entrar", sin fondo ni borde (no es otra etiqueta), así toda fila tiene la misma
+   forma y el mismo alto. */
+.mp-here { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 900; color: var(--brand); }
+.mp-here .ic { flex: none; }
+/* En el celular angosto no entra el texto sin partir el plan en dos renglones: solo el ✓ del color de la marca (Material:
+   el ícono de la derecha del elegido va en el color principal; el ✓ dice "elegido"); el texto queda para quien usa lector de pantalla. */
+@media (max-width: 459px) {
+  .mp-here { width: 44px; justify-content: flex-end; }
+  .mp-here .mp-here-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* Tu horario: cada horario entero en su renglón ("8:00 a. m. a 4:00 p. m." nunca se parte). En el celular, los días arriba
+   y las horas abajo. */
+.mp-rt .mp-week { margin-top: 2px; }
+.mp-rt .mp-week > span { margin-top: 0; }
+.mp-rt .mp-week > span + span { margin-top: 6px; }
+.mp-rt .mp-hl span { display: inline; margin: 0; }
+.mp-rt .mp-hl .mp-nw { white-space: nowrap; }
+.mp-rt .mp-hl .mp-hd { color: var(--ink); font-weight: 800; }
+.mp-rt .mp-hnext { color: var(--ink); font-weight: 800; }
+.mp-mbody .mp-rt .mp-hl .mp-hd { display: block; }
+.mp-mbody .mp-rt .mp-hl .mp-hsep { display: none; }
+@media (min-width: 900px) {
+  .mp-bizlist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+  .mp-bizlist > .mp-row:nth-child(2) { border-top: none; }
+}
+/* Celular (2 dic, el usuario: "Amaru debe salir del recuadro blanco… esas etiquetas están mal ahí"): sin etiquetas en la
+   cabecera (lo del negocio y el plan va en "Tus negocios"); tu cara arriba de tu nombre, a la izquierda, y Amaru a la
+   derecha saliendo de detrás del primer recuadro (`IncaPeek` del registro: de la cintura para arriba, su borde de abajo
+   tapado por el recuadro). */
+.mp-mhero { padding-bottom: 92px; }
+.mp-mhero .mp-idm { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 14px; max-width: calc(100% - var(--peek, 141px) - 12px); }
+.mp-mhero .mp-ava { width: 64px; height: 64px; font-size: 25px; box-shadow: 0 0 0 3px rgba(255, 255, 255, .3); }
+.mp-mhero .mp-who h2 { font-size: 24px; }
+.mp-mhero .mp-sub { font-size: 13.5px; margin-top: 2px; overflow-wrap: break-word; }
+.mp-mhero .mp-since { align-items: flex-start; }
+.mp-mhero .mp-since .ic { margin-top: 1px; }
+.mp-mbody { gap: 14px; margin-top: -64px; }
+.mp-mbody .mp-card { padding: 16px 16px 6px; }
+.mp-mhero .mp-since .mp-nw { white-space: nowrap; }
+/* Celular chico (menos de 360): Amaru al 80 % (sigue de la cintura para arriba), así el correo y "Desde el …" entran en
+   su renglón al lado de él. */
+@media (max-width: 359px) {
+  .mp-mhero .mp-idm { max-width: calc(100% - var(--peek-s, 138px) * .82 - 2px); }
+  .mp-mhero .mp-who h2 { font-size: 22px; }
+  .mp-mhero .mp-sub, .mp-mhero .mp-since { font-size: 13px; }
+  .mp-mhero > .inca-peek { height: 122px; right: 16px; } /* al filo del recuadro, que igual le tapa el corte */
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
