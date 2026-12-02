@@ -5163,6 +5163,319 @@ button.mp-row { cursor: pointer; }
   .mp-mhero .mp-sub, .mp-mhero .mp-since { font-size: 13px; }
   .mp-mhero > .inca-peek { height: 122px; right: 16px; } /* al filo del recuadro, que igual le tapa el corte */
 }
+
+/* ===== Agregar otro negocio (2 dic, varios negocios con un solo pago). Prefijo tn- (tienda). =====
+   El diseño que aprobó el usuario (2 dic, "la calle arriba"): la cabecera de color es el escenario: tus negocios son
+   tienditas en una calle, con Amaru chico y lejos del borde; con lugar, un terreno libre "+" (el negocio nuevo se arma
+   mientras escribes su nombre y abre con su letrerito al crearlo); sin lugar, un local cerrado (toldo gris, persiana
+   bajada) con el letrero "Se alquila · S/ X al mes"; con Básico, la tiendita duerme con candado. Debajo, lo que se hace:
+   el formulario, los boletos (cortados de verdad: cada boleto es una sola figura SVG con sus dos medias lunas, la dibuja
+   `Boleto` en agregar-negocio.tsx) y el pie fijo con "Hoy pagas". En el celular, hoja desde abajo (lo hace `Dialog`). */
+
+/* ---------- la ventana ---------- */
+.dialog:has(> .tn) { padding: 0; display: flex; flex-direction: column; overflow: hidden; max-height: calc(100vh - 40px); }
+.dialog:has(> .tn) > .dlg-grab { position: absolute; left: 50%; top: 8px; margin: 0; transform: translateX(-50%); z-index: 5; background: rgba(255, 255, 255, .7); }
+.tn { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.tn-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- el escenario (cabecera de color fija) ---------- */
+.tn-hero { position: relative; flex: none; overflow: hidden; color: #fff; background: var(--aurora); border-radius: 24px 24px 0 0; }
+.tn-hero > .stairs { position: absolute; right: 0; bottom: 0; width: 300px; height: 190px; pointer-events: none; opacity: .9; }
+.tn-top { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; padding: 22px 64px 0 24px; }
+.tn-top .vx-dhico { flex: none; }
+.tn-title { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tn-title > h2 { margin: 0; font: 800 22px/1.15 'Baloo 2', sans-serif; color: #fff; }
+.tn-x { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .16); color: #fff; font-size: 22px; }
+
+/* el medidor: un tramo por lugar del plan */
+.tn-meter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 800 14px/1.2 'Nunito', sans-serif; color: rgba(255, 255, 255, .95); }
+.tn-segs { display: flex; gap: 4px; }
+.tn-segs i { width: 30px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .26); }
+.tn-segs i.on { background: #ffc629; }
+.tn-segs i.new { background: #ffc629; box-shadow: 0 0 0 3px rgba(255, 198, 41, .35); }
+.tn-lleno { padding: 2px 9px; border-radius: 999px; background: #ffc629; color: #5a1030; font: 900 12px/1.4 'Nunito', sans-serif; letter-spacing: .4px; }
+
+/* la calle (si hay muchos negocios, la fila se achica para no entrar donde está Amaru: lo hace `useCalle`) */
+.tn-calle { position: relative; z-index: 1; height: 186px; margin-top: 4px; }
+.tn-suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: rgba(70, 0, 28, .30);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .16); }
+.tn-fila { position: absolute; left: 30px; bottom: 26px; display: flex; align-items: flex-end; gap: 26px; transform-origin: left bottom; }
+.tn-inca { position: absolute; right: 64px; bottom: 8px; height: 150px; width: auto; z-index: 2; pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(60, 0, 25, .28)); }
+
+/* una tiendita */
+.tn-t { position: relative; width: 178px; height: 150px; flex: none; --tol: #ffc629; }
+.tn-t.rosa { --tol: #f8bbd0; }
+.tn-fach { position: absolute; left: 14px; right: 14px; bottom: 0; height: 92px; background: #fff4e2; border-radius: 6px 6px 0 0;
+  box-shadow: 0 12px 24px rgba(60, 0, 25, .22); }
+.tn-cor { position: absolute; left: 6px; right: 6px; bottom: 88px; height: 14px; background: #ffe3b3; border-radius: 6px; }
+.tn-tol { position: absolute; left: 8px; right: 8px; bottom: 58px; height: 30px; border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(90deg, var(--tol) 0 18px, #fff 18px 36px); }
+.tn-tol::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 9px;
+  background: radial-gradient(circle at 9px 0, var(--tol) 8.5px, transparent 9px) 0 0 / 36px 9px repeat-x,
+    radial-gradient(circle at 9px 0, #fff 8.5px, transparent 9px) 18px 0 / 36px 9px repeat-x; }
+.tn-vent { position: absolute; bottom: 14px; width: 34px; height: 30px; border-radius: 5px; background: linear-gradient(180deg, #ffe08a, #ffc629);
+  box-shadow: inset 0 0 0 3px #f3d7a6; }
+.tn-vent.i { left: 14px; }
+.tn-vent.d { right: 14px; }
+.tn-puerta { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 32px; height: 50px; border-radius: 6px 6px 0 0;
+  background: #8e1446; }
+.tn-puerta::after { content: ''; position: absolute; right: 6px; top: 26px; width: 5px; height: 5px; border-radius: 50%; background: #ffc629; }
+.tn-letr { position: absolute; left: 50%; bottom: 106px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px;
+  max-width: 196px; padding: 5px 11px 5px 5px; border-radius: 12px; background: #fff; color: var(--ink); white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(60, 0, 25, .22); font: 800 13.5px/1.2 'Nunito', sans-serif; }
+.tn-letr > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tn-ini { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; background: #fce4ec;
+  color: var(--brand); font: 800 12.5px/1 'Baloo 2', sans-serif; }
+.tn-ini .bizlogo { width: 100%; height: 100%; object-fit: cover; }
+.tn-ini.alt { background: #e8eaf6; color: #3949ab; }
+.tn-ini.oro { background: #fff1c7; color: #8a5a00; }
+
+/* el negocio nuevo mientras se escribe su nombre: se arma con luz dorada, todavía sin toldo */
+.tn-t.nuevo .tn-fach { background: rgba(255, 244, 226, .92); box-shadow: 0 0 0 3px #ffc629, 0 0 36px rgba(255, 198, 41, .55); }
+.tn-t.nuevo .tn-vent { background: #f6dccb; box-shadow: inset 0 0 0 3px #f3d7a6; }
+.tn-t.nuevo .tn-puerta { background: #c78aa3; }
+.tn-t.nuevo .tn-letr { box-shadow: 0 0 0 3px #ffc629, 0 6px 14px rgba(60, 0, 25, .22); }
+.tn-caret { display: inline-block; width: 2px; height: 15px; margin-left: 2px; vertical-align: -2px; background: var(--brand); animation: tnblink 1s steps(1) infinite; }
+@keyframes tnblink { 50% { opacity: 0; } }
+
+/* abierto: el letrerito colgado en la puerta y la luz dorada */
+.tn-abierto { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%) rotate(-4deg); padding: 1px 7px; border-radius: 6px;
+  background: #fff; color: var(--ok); font: 900 10.5px/1.5 'Nunito', sans-serif; letter-spacing: .3px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+  text-transform: uppercase; }
+.tn-t.prende .tn-fach { box-shadow: 0 0 0 3px rgba(255, 198, 41, .9), 0 0 44px rgba(255, 198, 41, .6); }
+
+/* terreno libre (con lugar) */
+.tn-t.libre .tn-lote { position: absolute; left: 14px; right: 14px; bottom: 0; height: 110px; border-radius: 8px 8px 0 0;
+  border: 2.5px dashed rgba(255, 255, 255, .7); border-bottom: 0; background: rgba(255, 255, 255, .07); display: grid; place-items: center; }
+.tn-mas { width: 46px; height: 46px; border-radius: 23px; display: grid; place-items: center; background: rgba(255, 255, 255, .2); color: #fff; font-size: 26px; }
+
+/* sin lugar: un local cerrado (toldo gris, persiana bajada) con el letrero "Se alquila" colgado */
+.tn-t.alq { width: 178px; --tol: #d9cdd2; }
+.tn-t.alq .tn-fach { background: #efe6ea; }
+.tn-t.alq .tn-cor { background: #e3d6dc; }
+.tn-persiana { position: absolute; left: 10px; right: 10px; bottom: 0; height: 60px; border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(180deg, #b9aab1 0 5px, #a6959d 5px 7px); box-shadow: inset 0 -4px 0 #8f7e86; }
+.tn-persiana::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 22px; height: 5px; margin-left: -11px; border-radius: 3px; background: #7d6c74; }
+.tn-cartel { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%) rotate(-5deg); z-index: 2; width: 130px; padding: 9px 10px 8px;
+  border-radius: 12px; background: #ffc629; color: #5a1030; text-align: center; box-shadow: 0 10px 20px rgba(60, 0, 25, .3); }
+.tn-cartel::before, .tn-cartel::after { content: ''; position: absolute; top: -16px; width: 2px; height: 18px; background: #7d6c74; }
+.tn-cartel::before { left: 24px; }
+.tn-cartel::after { right: 24px; }
+.tn-cartel b { display: block; font: 800 17px/1 'Baloo 2', sans-serif; letter-spacing: .6px; text-transform: uppercase; }
+.tn-cartel span { display: block; margin-top: 4px; font: 900 13px/1.1 'Nunito', sans-serif; }
+
+/* Básico: la tiendita que duerme */
+.tn-t.dorm .tn-fach { background: rgba(255, 255, 255, .13); box-shadow: none; }
+.tn-t.dorm .tn-cor { background: rgba(255, 255, 255, .13); }
+.tn-candado { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); width: 46px; height: 46px; border-radius: 23px; display: grid;
+  place-items: center; background: #fff; color: var(--brand); font-size: 24px; box-shadow: 0 6px 14px rgba(60, 0, 25, .25); }
+.tn-t.dorm .tn-letr { background: rgba(255, 255, 255, .18); color: #fff; box-shadow: none; padding: 5px 11px; }
+
+/* papelitos que caen una vez al crear el negocio */
+.tn-confeti { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.tn-confeti i { position: absolute; top: -12px; width: 7px; height: 11px; border-radius: 2px; animation: tn-cae 1.6s ease-in forwards; }
+@keyframes tn-cae { to { transform: translateY(240px) rotate(var(--r)); opacity: 0; } }
+
+/* ---------- el cuerpo ---------- */
+.tn-body { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 28px 10px; display: flex; flex-direction: column; }
+.tn-body > * + * { margin-top: 18px; }
+.tn-h { margin: 0; font: 800 21px/1.2 'Baloo 2', sans-serif; color: var(--ink); }
+.tn-p { font: 600 15px/1.45 'Nunito', sans-serif; color: var(--muted); }
+.tn-cab { display: flex; flex-direction: column; gap: 6px; }
+
+/* la ficha de SUNAT que aparece al escribir un RUC válido */
+.tn-body > .tn-sunat { margin-top: 10px; }
+.tn-sunat { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--okSoft); }
+.tn-sunat > .ic { color: var(--ok); font-size: 22px; margin-top: 1px; }
+.tn-sunat small { display: block; font: 900 11.5px/1.3 'Nunito', sans-serif; letter-spacing: .8px; color: var(--ok); text-transform: uppercase; }
+.tn-sunat b { display: block; margin-top: 3px; font: 800 15.5px/1.3 'Nunito', sans-serif; color: var(--ink); }
+.tn-sunat span { display: block; margin-top: 2px; font: 600 13.5px/1.35 'Nunito', sans-serif; color: var(--muted); }
+.tn-sunat.wait { background: var(--field); }
+.tn-sunat.wait > .ic, .tn-sunat.wait small { color: var(--muted); }
+
+/* qué trae del plan y qué tiene suyo: chips sin borde */
+.tn-par { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tn-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.tn-kick { display: block; font: 900 11.5px/1.3 'Nunito', sans-serif; letter-spacing: 1px; color: var(--label); text-transform: uppercase; margin-bottom: 8px; }
+.tn-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tn-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px 0 9px; border-radius: 999px; background: #fdeef3;
+  color: #8e1446; font: 800 13px/1 'Nunito', sans-serif; white-space: nowrap; }
+.tn-chip .ic { font-size: 17px; }
+.tn-chip.gris { background: var(--field); color: var(--ink); }
+.tn-chip.gris .ic { color: var(--muted); }
+
+/* éxito: lo que sigue */
+.tn-ok { text-align: center; align-items: center; }
+.tn-ok .tn-h { font-size: 27px; }
+.tn-body > .tn-kick.sigue { margin-top: 22px; margin-bottom: -6px; }
+.tn-sig { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; margin-bottom: 0; padding: 0; list-style: none; text-align: left; }
+.tn-paso { display: flex; gap: 10px; align-items: flex-start; }
+.tn-paso > i.n { flex: none; width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; background: #fce4ec; color: var(--brand);
+  font: 800 14px/1 'Baloo 2', sans-serif; font-style: normal; }
+.tn-paso b { display: block; font: 800 14.5px/1.25 'Nunito', sans-serif; }
+.tn-paso span { display: block; margin-top: 2px; font: 600 13px/1.35 'Nunito', sans-serif; color: var(--muted); }
+
+/* ---------- boletos (sin lugar) ----------
+   Cada boleto es una sola figura (SVG) con sus dos medias lunas recortadas de verdad (2 dic, el usuario: "cortada, no
+   rellena… que cuadre exacto, sin espacios blancos"): el blanco, la parte de color y el borde salen del mismo trazo. Las
+   piezas de encima no tienen fondo ni borde propio. La sombra va en la envoltura (sigue el corte). */
+.tn-bols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+.tn-sombra { display: flex; flex-direction: column; min-width: 0; }
+.tn-sombra > .tn-bol, .tn-sombra > .tn-bolx { flex: 1; }
+.tn-sombra.on { filter: drop-shadow(0 12px 22px rgba(194, 24, 91, .16)); }
+.tn-figura { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+.tn-bol { position: relative; isolation: isolate; display: flex; flex-direction: column; border-radius: 20px; background: transparent; text-align: left; outline: none; }
+.tn-bol:focus-visible { outline: 3px solid rgba(194, 24, 91, .35); outline-offset: 3px; }
+.tn-bol-top { flex: 1; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 4px; }
+.tn-bol-ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: #fce4ec; color: var(--brand); font-size: 23px; margin-bottom: 6px; }
+.tn-bol-ico.oro { background: #fff1c7; color: #8a5a00; }
+.tn-nom { font: 800 19px/1.2 'Baloo 2', sans-serif; color: var(--ink); }
+.tn-sub { font: 700 14px/1.35 'Nunito', sans-serif; color: var(--muted); }
+.tn-precio { display: block; margin-top: 8px; font: 800 30px/1 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.tn-precio small { font-size: 17px; color: var(--brand); margin-right: 2px; }
+.tn-precio em { font: 700 14px 'Nunito', sans-serif; font-style: normal; color: var(--muted); margin-left: 4px; }
+/* la línea para cortar (punteada); el corte de las medias lunas lo pone la figura */
+.tn-corte { position: relative; height: 0; border-top: 2px dashed var(--border); margin: 0 18px; }
+.tn-tal { padding: 12px 18px 16px; border-radius: 0 0 20px 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tn-tal span { font: 800 13px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.tn-tal b { font: 800 20px/1 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.tn-tal b small { font-size: 14px; margin-right: 2px; }
+.tn-bol.on .tn-tal span, .tn-bol.on .tn-tal b { color: #fff; }
+.tn-bol.on .tn-tal b small { color: #ffc629; }
+.tn-check { position: absolute; top: 16px; right: 16px; width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 17px;
+  box-shadow: inset 0 0 0 2px var(--border); color: transparent; }
+.tn-bol.on .tn-check { background: var(--brand); box-shadow: none; color: #fff; }
+.tn-sello { position: absolute; top: -14px; right: 50px; transform: rotate(6deg); padding: 6px 12px; border-radius: 999px; background: #ffc629; color: #5a1030;
+  font: 900 12.5px/1 'Nunito', sans-serif; letter-spacing: .3px; box-shadow: 0 6px 14px rgba(138, 90, 0, .28); white-space: nowrap; }
+
+/* un solo boleto ancho (sin un plan que traiga más): parte blanca + talón de color, como el boleto del QR */
+.tn-bolx { position: relative; isolation: isolate; display: flex; border-radius: 22px; background: transparent; }
+.tn-bolx-izq { flex: 1; min-width: 0; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
+.tn-bolx-izq > b { font: 800 21px/1.2 'Baloo 2', sans-serif; }
+.tn-bolx-izq > span { font: 700 14.5px/1.35 'Nunito', sans-serif; color: var(--muted); }
+.tn-bolx-izq .tn-chips { margin-top: 12px; }
+.tn-cortev { position: relative; width: 0; border-left: 2px dashed transparent; }
+.tn-bolx-der { position: relative; overflow: hidden; width: 220px; flex: none; padding: 20px 22px; color: #fff; display: flex; flex-direction: column;
+  justify-content: center; }
+.tn-bolx-der small { font: 900 12px/1.2 'Nunito', sans-serif; letter-spacing: 1.6px; opacity: .9; text-transform: uppercase; }
+.tn-bolx-der .tn-precio { color: #fff; font-size: 44px; margin-top: 6px; }
+.tn-bolx-der .tn-precio small { font-size: 24px; color: #ffc629; letter-spacing: 0; opacity: 1; text-transform: none; }
+.tn-bolx-der .tn-precio .cent { font-size: 24px; }
+.tn-bolx-der .tn-precio em { color: #fff; opacity: .92; font-size: 15px; margin-left: 6px; }
+
+/* ---------- Básico: la escalera de planes ---------- */
+.tn-esc { padding-bottom: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; }
+.tn-pel { display: flex; flex-direction: column; gap: 3px; }
+.tn-pel > b { font: 800 18px/1.15 'Baloo 2', sans-serif; display: flex; align-items: center; gap: 6px; }
+.tn-pel > span { font: 700 13px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.tn-pel > i.bar { margin-top: 8px; border-radius: 12px; font-style: normal; padding: 10px 12px; color: #fff;
+  font: 800 13px/1.3 'Nunito', sans-serif; display: flex; flex-direction: column; justify-content: flex-end; }
+.tn-pel > i.bar b { font: 800 15px/1.2 'Nunito', sans-serif; }
+.tn-pel > i.bar small { font-weight: 700; font-size: 12.5px; opacity: .92; }
+.tn-pel:nth-child(1) > i.bar { height: 52px; background: #f48fb1; color: #5a1030; }
+.tn-pel:nth-child(2) > i.bar { height: 78px; background: #e0407a; }
+.tn-pel:nth-child(3) > i.bar { height: 104px; background: linear-gradient(160deg, #c2185b, #7a0a36); }
+
+/* ---------- el pie fijo ---------- */
+.tn-foot { flex: none; padding: 14px 28px 18px; border-top: 1px solid var(--line); background: #fff; }
+.tn-foot .btn { width: 100%; margin: 0; }
+.tn-recibo { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; min-height: calc(11.5px * 1.3 + 30px * 1.05); } /* el alto de "Hoy pagas": la ventana no salta al cambiar de boleto */
+.tn-hoy { display: flex; flex-direction: column; flex: none; }
+.tn-hoy small { font: 900 11.5px/1.3 'Nunito', sans-serif; letter-spacing: 1px; color: var(--label); text-transform: uppercase; }
+.tn-hoy b { font: 800 30px/1.05 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.tn-hoy b small { font-size: 17px; color: var(--brand); letter-spacing: 0; text-transform: none; margin-right: 2px; }
+.tn-luego { flex: 1; min-width: 0; padding-left: 16px; box-shadow: inset 1.5px 0 0 var(--line); font: 700 14px/1.45 'Nunito', sans-serif; color: var(--muted); }
+.tn-luego b { color: var(--ink); font-weight: 800; }
+.tn-luego.solo { padding-left: 0; box-shadow: none; }
+.tn-stay { display: block; width: 100%; min-height: 48px; margin-top: 4px; text-align: center; font: 900 15px 'Nunito', sans-serif; color: var(--brand); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-caret { animation: none; }
+  .tn-confeti { display: none; }
+}
+
+/* ======================= celular (la ventana es una hoja desde abajo) ======================= */
+@media (max-width: 700px) {
+  .dialog:has(> .tn) { padding: 0 0 env(safe-area-inset-bottom); max-height: calc(92vh - var(--kb, 0px)); }
+  .tn .tn-top { padding: 22px 60px 0 18px; gap: 12px; }
+  .tn .tn-top .vx-dhico { width: 48px; height: 48px; border-radius: 14px; }
+  .tn .tn-top .vx-dhico .ic { font-size: 26px !important; }
+  .tn .tn-title > h2 { font-size: 20px; }
+  .tn .tn-meter { font-size: 12.5px; gap: 5px 7px; white-space: nowrap; flex-wrap: wrap; } /* 320 px: LLENO baja de línea, nunca se corta */
+  .tn .tn-segs i { width: 16px; }
+  .tn .tn-x { top: 16px; right: 12px; }
+  .tn .tn-calle { height: 142px; }
+  .tn .tn-suelo { height: 20px; }
+  .tn .tn-fila { left: 12px; bottom: 20px; gap: 6px; }
+  .tn .tn-inca { right: 14px; height: 108px; bottom: 6px; }
+  .tn .tn-t { width: 98px; height: 128px; }
+  .tn .tn-fach { height: 70px; left: 6px; right: 6px; }
+  .tn .tn-cor { bottom: 66px; height: 11px; left: 0; right: 0; }
+  .tn .tn-tol { left: 2px; right: 2px; bottom: 44px; height: 22px; background: repeating-linear-gradient(90deg, var(--tol) 0 14px, #fff 14px 28px); }
+  .tn .tn-tol::after { height: 7px; background: radial-gradient(circle at 7px 0, var(--tol) 6.5px, transparent 7px) 0 0 / 28px 7px repeat-x,
+      radial-gradient(circle at 7px 0, #fff 6.5px, transparent 7px) 14px 0 / 28px 7px repeat-x; }
+  .tn .tn-vent { width: 24px; height: 22px; bottom: 12px; }
+  .tn .tn-vent.i { left: 8px; }
+  .tn .tn-vent.d { right: 8px; }
+  .tn .tn-puerta { width: 24px; height: 38px; }
+  .tn .tn-puerta::after { top: 19px; right: 4px; width: 4px; height: 4px; }
+  .tn .tn-letr { bottom: 81px; width: max-content; max-width: 104px; white-space: normal; font-size: 11.5px; line-height: 1.12; padding: 4px 7px 4px 4px; gap: 5px; border-radius: 10px; }
+  .tn .tn-letr > span:last-child { overflow: visible; }
+  .tn .tn-ini { width: 22px; height: 22px; border-radius: 7px; font-size: 11px; }
+  .tn .tn-abierto { bottom: 22px; font-size: 9.5px; }
+  .tn .tn-t.libre .tn-lote { height: 84px; left: 6px; right: 6px; }
+  .tn .tn-mas { width: 38px; height: 38px; font-size: 22px; }
+  .tn .tn-persiana { left: 6px; right: 6px; height: 44px; }
+  .tn .tn-cartel { width: 84px; bottom: 14px; padding: 5px 4px; white-space: nowrap; }
+  .tn .tn-cartel b { font-size: 12px; letter-spacing: .3px; }
+  .tn .tn-cartel span { font-size: 10px; }
+  .tn .tn-cartel::before, .tn .tn-cartel::after { top: -10px; height: 11px; }
+  .tn .tn-candado { width: 38px; height: 38px; font-size: 20px; bottom: 20px; }
+  .tn .tn-body { padding: 18px 18px 10px; }
+  .tn .tn-sunat { padding: 12px 14px; }
+  .tn .tn-dos { grid-template-columns: 1fr; gap: 16px; }
+  .tn .tn-par { grid-template-columns: 1fr; gap: 18px; }
+  .tn .tn-foot { padding: 12px 18px 18px; }
+  .tn .tn-hoy b { font-size: 27px; }
+  .tn .tn-recibo { min-height: calc(11.5px * 1.3 + 27px * 1.05); }
+  .tn .tn-luego { font-size: 13.5px; padding-left: 14px; }
+  .tn .tn-luego.solo { padding-left: 0; }
+  /* los boletos uno debajo del otro, con el talón a la derecha */
+  .tn .tn-bols { grid-template-columns: 1fr; gap: 16px; }
+  .tn .tn-bol { flex-direction: row; }
+  .tn .tn-bol-top { padding: 16px 12px 16px 16px; }
+  .tn .tn-bol-ico { width: 36px; height: 36px; font-size: 20px; border-radius: 11px; margin-bottom: 4px; }
+  .tn .tn-nom { font-size: 18px; }
+  .tn .tn-precio { font-size: 24px; }
+  .tn .tn-precio small { font-size: 14px; }
+  .tn .tn-corte { width: 0; height: auto; border-top: 0; border-left: 2px dashed var(--border); margin: 16px 0; }
+  .tn .tn-tal { width: 112px; flex: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 14px; border-radius: 0 20px 20px 0; }
+  /* elegido: el talón de color se mete el grosor del borde sin robarle ancho al texto (si no, el boleto crece al elegirlo) */
+  .tn .tn-bol.on .tn-tal { margin: 2.5px 2.5px 2.5px 0; width: 109.5px; }
+  .tn .tn-check { top: 14px; right: 126px; }
+  .tn .tn-sello { right: 160px; top: -12px; }
+  .tn .tn-bolx { flex-direction: column; }
+  .tn .tn-cortev { width: auto; height: 0; }
+  .tn .tn-bolx-der { width: auto; padding: 16px 20px; }
+  .tn .tn-bolx-der .tn-precio { font-size: 38px; margin-top: 2px; }
+  .tn .tn-sig { grid-template-columns: 1fr; gap: 14px; }
+  .tn .tn-esc { gap: 8px; }
+  .tn .tn-pel > b { font-size: 16px; }
+  .tn .tn-pel > span { font-size: 12px; }
+  .tn .tn-pel > i.bar { padding: 8px 9px; }
+  .tn .tn-pel > i.bar b { font-size: 13.5px; }
+  .tn .tn-pel > i.bar small { font-size: 11.5px; }
+  .tn .tn-pel:nth-child(1) > i.bar { height: 60px; }
+  .tn .tn-pel:nth-child(2) > i.bar { height: 84px; }
+  .tn .tn-pel:nth-child(3) > i.bar { height: 108px; }
+}
+/* Muy bajitas (un celular chico con el teclado abierto): sin la calle, para que el campo que se escribe se vea. */
+@media (max-width: 700px) and (max-height: 460px) {
+  .tn .tn-calle { display: none; }
+  .tn .tn-top { padding-bottom: 16px; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }

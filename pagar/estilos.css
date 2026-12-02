@@ -264,6 +264,222 @@ a.back { text-decoration: none; }
   font-size: 16px; font-weight: 800; line-height: 1.4; color: var(--ink); }
 .field :is(input, textarea)::placeholder { color: transparent; font-weight: 600; }
 .field :is(input, textarea):focus::placeholder { color: #8a7880; }
+
+/* ===== Varios negocios con un solo pago (2 dic): "1 negocio más" y "Tus negocios". El mismo dibujo que aprobó el
+   usuario en el POS ("Agregar otro negocio"): tus negocios como tienditas en una calle con el local "Se alquila" y
+   Amaru, y boletos con sus dos medias lunas cortadas de verdad (una sola figura SVG: el blanco, el talón de color y el
+   borde salen del mismo trazo). Prefijo propio: nx-. ===== */
+.pg-extra-note { text-align: center; font-size: 13px; font-weight: 800; color: var(--brand); margin-top: 6px; }
+.sum-parts { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; }
+.sum-parts > div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.sum-parts b { color: var(--ink); font-weight: 800; white-space: nowrap; }
+
+/* la cabecera de color con la calle */
+.nx-hero { padding: 16px 0 0; }
+.nx-hero > .stairs { width: 390px; height: 244px; }
+.nx-wrap { position: relative; padding: 0 20px; }
+.nx-head { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.nx-head h1 { margin: 0; font-size: 32px; }
+.nx-meter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 800; color: rgba(255, 255, 255, .95); }
+.nx-segs { display: flex; gap: 4px; }
+.nx-segs i { width: 26px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .26); }
+.nx-segs i.on { background: #ffc629; }
+.nx-lleno { padding: 2px 9px; border-radius: 999px; background: #ffc629; color: #5a1030; font-size: 12px; font-weight: 900; letter-spacing: .4px; }
+.nx-calle { position: relative; z-index: 1; height: 172px; margin-top: 10px; }
+.nx-calle-in { position: absolute; inset: 0; }
+.nx-suelo { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 22px; background: rgba(70, 0, 28, .30); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .16); }
+.nx-fila { position: absolute; left: 16px; bottom: 22px; display: flex; align-items: flex-end; gap: 18px; transform-origin: left bottom; }
+.nx-inca { position: absolute; right: 10px; bottom: 6px; height: 140px; width: auto; z-index: 2; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(60, 0, 25, .28)); }
+
+/* una tiendita */
+.nx-t { position: relative; width: 150px; height: 136px; flex: none; --tol: #ffc629; }
+.nx-t.rosa { --tol: #f8bbd0; }
+.nx-fach { position: absolute; left: 12px; right: 12px; bottom: 0; height: 80px; background: #fff4e2; border-radius: 6px 6px 0 0; box-shadow: 0 12px 24px rgba(60, 0, 25, .22); }
+.nx-cor { position: absolute; left: 5px; right: 5px; bottom: 76px; height: 13px; background: #ffe3b3; border-radius: 6px; }
+.nx-tol { position: absolute; left: 7px; right: 7px; bottom: 50px; height: 26px; border-radius: 4px 4px 0 0; background: repeating-linear-gradient(90deg, var(--tol) 0 16px, #fff 16px 32px); }
+.nx-tol::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 8px;
+  background: radial-gradient(circle at 8px 0, var(--tol) 7.5px, transparent 8px) 0 0 / 32px 8px repeat-x,
+    radial-gradient(circle at 8px 0, #fff 7.5px, transparent 8px) 16px 0 / 32px 8px repeat-x; }
+.nx-vent { position: absolute; bottom: 12px; width: 28px; height: 26px; border-radius: 5px; background: linear-gradient(180deg, #ffe08a, #ffc629); box-shadow: inset 0 0 0 3px #f3d7a6; }
+.nx-vent.i { left: 12px; }
+.nx-vent.d { right: 12px; }
+.nx-puerta { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 28px; height: 44px; border-radius: 6px 6px 0 0; background: #8e1446; }
+.nx-puerta::after { content: ''; position: absolute; right: 5px; top: 22px; width: 5px; height: 5px; border-radius: 50%; background: #ffc629; }
+.nx-letr { position: absolute; left: 50%; bottom: 94px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; max-width: 168px;
+  padding: 4px 10px 4px 4px; border-radius: 11px; background: #fff; color: var(--ink); white-space: nowrap; box-shadow: 0 6px 14px rgba(60, 0, 25, .22);
+  font-size: 13px; font-weight: 800; line-height: 1.2; }
+.nx-letr > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.nx-letr .mark { font-size: 10.5px; border-radius: 7px; }
+.nx-t.pausa .nx-fach { background: #efe6ea; }
+.nx-t.pausa .nx-vent { background: #d9cdd2; box-shadow: inset 0 0 0 3px #e3d6dc; }
+.nx-t.pausa .nx-puerta { background: #a6959d; }
+.nx-cerrado { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%) rotate(-4deg); padding: 1px 7px; border-radius: 6px; background: #fff;
+  color: #7a6970; font-size: 10.5px; font-weight: 900; letter-spacing: .3px; text-transform: uppercase; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+/* el local cerrado con "Se alquila" (el lugar que compras) */
+.nx-t.alq { --tol: #d9cdd2; }
+.nx-t.alq .nx-fach { background: #efe6ea; }
+.nx-t.alq .nx-cor { background: #e3d6dc; }
+.nx-persiana { position: absolute; left: 9px; right: 9px; bottom: 0; height: 52px; border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(180deg, #b9aab1 0 5px, #a6959d 5px 7px); box-shadow: inset 0 -4px 0 #8f7e86; }
+.nx-persiana::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 20px; height: 5px; margin-left: -10px; border-radius: 3px; background: #7d6c74; }
+.nx-cartel { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%) rotate(-5deg); z-index: 2; width: 124px; padding: 8px 8px 7px; border-radius: 12px;
+  background: #ffc629; color: #5a1030; text-align: center; box-shadow: 0 10px 20px rgba(60, 0, 25, .3); }
+.nx-cartel::before, .nx-cartel::after { content: ''; position: absolute; top: -15px; width: 2px; height: 17px; background: #7d6c74; }
+.nx-cartel::before { left: 22px; }
+.nx-cartel::after { right: 22px; }
+.nx-cartel b { display: block; font: 800 16px/1 'Baloo 2', sans-serif; letter-spacing: .6px; text-transform: uppercase; }
+.nx-cartel span { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+
+/* el boleto: una sola figura con sus medias lunas (la sombra sigue el corte) */
+.nx-sombra { display: flex; flex-direction: column; min-width: 0; filter: drop-shadow(0 12px 22px rgba(194, 24, 91, .14)); }
+.nx-figura { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+.nx-bol { position: relative; isolation: isolate; display: flex; flex-direction: column; border-radius: 20px; background: transparent; text-align: left; width: 100%; }
+button.nx-bol:focus-visible { outline: 3px solid rgba(194, 24, 91, .35); outline-offset: 3px; }
+.nx-corte { position: relative; height: 0; border-top: 2px dashed var(--border); margin: 0 18px; }
+.nx-ant { padding: 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.nx-tal { padding: 14px 18px 18px; color: #fff; display: flex; flex-direction: column; }
+.nx-tal small { font-size: 11.5px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; opacity: .92; }
+.nx-tal > b { font: 800 34px/1.05 'Baloo 2', sans-serif; white-space: nowrap; }
+.nx-tal > b small, .nx-precio small { font-size: 19px; color: #ffc629; letter-spacing: 0; opacity: 1; margin-right: 2px; text-transform: none; }
+.nx-tal > span { font-size: 13px; font-weight: 700; opacity: .94; margin-top: 2px; }
+.nx-tal > .nx-precio { font: 800 40px/1 'Baloo 2', sans-serif; margin-top: 6px; opacity: 1; }
+.nx-tal > em { font-style: normal; font-size: 14px; font-weight: 700; opacity: .92; }
+.nx-ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: #fce4ec; color: var(--brand); flex: none; margin-bottom: 6px; }
+.nx-nom { font: 800 20px/1.2 'Baloo 2', sans-serif; color: var(--ink); }
+.nx-sub { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--muted); }
+.nx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.nx-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 9px; border-radius: 999px; background: #fdeef3; color: #8e1446;
+  font-size: 13px; font-weight: 800; white-space: nowrap; }
+.nx-precio { font: 800 40px/1 'Baloo 2', sans-serif; white-space: nowrap; margin-top: 6px; }
+
+/* lo que compras: de lado a lado en la computadora (el talón a la derecha); en el celular, el talón abajo */
+.nx-compra .nx-tal { justify-content: center; }
+
+/* la cuenta */
+.nx-rec .nx-ant { gap: 12px; }
+.nx-linea { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; font-size: 15px; font-weight: 800; }
+.nx-linea em { display: block; font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.nx-linea b { white-space: nowrap; }
+.nx-mini { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: #fce4ec; color: var(--brand); }
+.nx-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; font-weight: 800; color: var(--muted); }
+.nx-total b { font: 800 28px/1 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.nx-total b small { font-size: 16px; color: var(--brand); margin-right: 2px; }
+.nx-desde { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: -4px; }
+
+/* Tus negocios (en Tu plan) */
+.nx-tus { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.nx-tus-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.nx-pill { border-radius: 999px; background: #fce4ec; color: #8e1446; padding: 3px 10px; font-size: 12.5px; font-weight: 900; white-space: nowrap; }
+.nx-tus-trae { font-size: 14px; font-weight: 700; color: var(--muted); margin-top: -6px; }
+.nx-lista { display: flex; flex-direction: column; gap: 10px; }
+.nx-fila-neg { display: flex; align-items: center; gap: 12px; }
+.nx-fila-nom { font-weight: 800; font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-pausa { border-radius: 999px; background: var(--field); color: var(--muted); padding: 3px 9px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+.nx-suma { display: grid; grid-template-columns: 1fr auto; gap: 4px 0; background: var(--field); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.nx-suma b { color: var(--ink); font-weight: 800; text-align: right; white-space: nowrap; padding-left: 12px; }
+.nx-suma .t { padding-top: 2px; font-weight: 800; color: var(--ink); }
+/* una sola raya de lado a lado antes del total */
+.nx-suma-line { grid-column: 1 / -1; border-top: 1px solid #e9dde1; margin: 4px 0 2px; }
+.nx-libre { display: flex; gap: 10px; align-items: flex-start; background: #e3f4e8; color: #1b6b35; border-radius: 14px; padding: 10px 12px; font-size: 13.5px; font-weight: 700; }
+.nx-libre svg { margin-top: 1px; }
+/* la calle chica de Tus negocios: la misma de la cabecera (cielo de color, suelo y escaleras), sin Amaru */
+.nx-mcalle { position: relative; overflow: hidden; height: 168px; flex: none; border-radius: 16px; background: var(--aurora); }
+.nx-mcalle > span > .stairs, .nx-mcalle .stairs { width: 260px; height: 163px; opacity: .9; }
+.nx-mcalle .nx-suelo { height: 20px; }
+.nx-mcalle .nx-fila { left: 50%; bottom: 20px; gap: 14px; width: max-content; transform: translateX(-50%); transform-origin: center bottom; }
+.nx-mcalle .nx-t { width: 140px; }
+/* terreno libre: con lugar para otro negocio */
+.nx-t.libre .nx-lote { position: absolute; left: 12px; right: 12px; bottom: 0; height: 96px; border-radius: 8px 8px 0 0;
+  border: 2.5px dashed rgba(255, 255, 255, .7); border-bottom: 0; background: rgba(255, 255, 255, .07); display: grid; place-items: center; }
+.nx-lote-mas { width: 42px; height: 42px; border-radius: 21px; display: grid; place-items: center; background: rgba(255, 255, 255, .2); color: #fff; }
+/* celular: lo que pagas hoy, junto al botón (como en Yupana POS) */
+.nx-cel .foot > div { padding-top: 26px; background: linear-gradient(to top, var(--bg) calc(100% - 22px), rgba(251, 247, 248, 0)); }
+.nx-pie-hoy { display: flex; align-items: baseline; gap: 8px; margin: 0 4px 10px; font-size: 13.5px; font-weight: 800; color: var(--muted); }
+.nx-pie-hoy b { font: 800 20px/1 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.nx-pie-hoy em { margin-left: auto; font-style: normal; font-weight: 700; white-space: nowrap; }
+.nx-mas { flex-direction: row; border-radius: 18px; }
+.nx-mas .nx-ant { flex: 1; flex-direction: row; align-items: center; gap: 12px; padding: 14px 12px 14px 14px; }
+.nx-mas .nx-ico { width: 40px; height: 40px; margin: 0; }
+.nx-mas .nx-nom { display: block; font-size: 18px; }
+.nx-mas .nx-sub { display: block; font-size: 13px; }
+.nx-mas .nx-corte { width: 0; height: auto; border-top: 0; border-left: 2px dashed var(--border); margin: 14px 0; }
+.nx-mas .nx-tal { width: 112px; flex: none; justify-content: center; padding: 12px 14px; }
+.nx-mas .nx-tal > b { font-size: 24px; }
+.nx-mas .nx-tal > b small { font-size: 14px; }
+.nx-mas:hover { filter: brightness(1.01); }
+
+/* celular */
+.nx-cel { padding-bottom: 170px; }
+.nx-cel-body { margin-top: 18px; gap: 16px; }
+.nx-cel .nx-hero { padding-top: 16px; }
+.nx-compra { flex-direction: row; }
+.nx-compra .nx-ant { flex: 1; padding: 16px 12px 16px 16px; }
+.nx-compra .nx-ico { width: 38px; height: 38px; border-radius: 11px; margin-bottom: 4px; }
+.nx-compra .nx-nom { font-size: 18px; }
+.nx-compra .nx-sub { font-size: 13.5px; }
+.nx-compra .nx-chip { height: 28px; font-size: 12.5px; padding: 0 9px 0 8px; }
+.nx-compra .nx-corte { width: 0; height: auto; border-top: 0; border-left: 2px dashed var(--border); margin: 16px 0; }
+.nx-compra .nx-tal { width: 112px; flex: none; padding: 14px 12px 14px 14px; }
+.nx-compra .nx-tal > small { letter-spacing: .6px; font-size: 11px; }
+.nx-cel .nx-compra .nx-tal > .nx-precio { font-size: 27px; }
+.nx-cel .nx-compra .nx-tal > .nx-precio small { font-size: 15px; }
+.nx-cel .nx-calle { height: 150px; margin-top: 4px; }
+.nx-cel .nx-inca { height: 126px; right: 6px; }
+.nx-cel .nx-t { width: 140px; }
+.nx-hrow { position: relative; display: flex; flex-direction: column; }
+
+/* computadora: la cabecera a lo ancho (la calle en el centro, del ancho de la página) y abajo dos columnas: lo que
+   compras y cómo pagas a la izquierda; la cuenta y el botón a la derecha */
+@media (min-width: 900px) {
+  .nx-page { min-height: 100dvh; }
+  .nx-hero { padding: 22px 0 0; }
+  .nx-hero > .stairs { width: 520px; height: 325px; }
+  .nx-wrap { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+  .nx-hrow { flex-direction: row; align-items: flex-end; gap: 32px; margin-top: 4px; }
+  .nx-head { flex: 1; min-width: 0; margin: 0; padding-bottom: 54px; }
+  .nx-head h1 { font-size: 44px; }
+  .nx-calle { flex: 0 1 600px; height: 196px; margin-top: 0; }
+  .nx-fila { left: 0; bottom: 22px; gap: 26px; }
+  .nx-t { width: 176px; height: 152px; }
+  .nx-inca { right: 0; height: 170px; }
+  .nx-body { max-width: 1180px; margin: 28px auto 48px; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+  .nx-main { padding: 26px; display: flex; flex-direction: column; gap: 24px; }
+  .nx-pagas { display: flex; flex-direction: column; gap: 20px; }
+  .nx-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .nx-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 24px; }
+  .nx-compra .nx-ant { padding: 22px; }
+  .nx-compra .nx-ico { width: 44px; height: 44px; border-radius: 13px; margin-bottom: 6px; }
+  .nx-compra .nx-nom { font-size: 20px; }
+  .nx-compra .nx-sub { font-size: 14px; }
+  .nx-compra .nx-chip { height: 30px; font-size: 13px; }
+  .nx-compra .nx-tal > small { letter-spacing: 1.2px; font-size: 11.5px; }
+  .nx-compra .nx-corte { width: 0; height: auto; border-top: 0; border-left: 2px dashed var(--border); margin: 18px 0; }
+  .nx-compra .nx-tal { width: 210px; flex: none; padding: 20px 22px; }
+}
+
+/* Tu plan › Tus negocios (2 dic): la cuenta del mes y "1 negocio más" lado a lado, del mismo alto; en el celular, uno
+   debajo del otro. "1 negocio más" es un recuadro chico de color (antes un boleto ancho que se veía largo). */
+.nx-cuenta { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: stretch; }
+.nx-cuenta.dos { grid-template-columns: 1fr 230px; }
+.nx-cuenta .nx-suma { align-content: center; }
+/* "1 negocio más" en Tu plan: un boleto chico (2 dic, el usuario: "con diseño de ticket, pero no largo"). */
+.nx-mini .nx-ant { padding: 14px 16px 12px; gap: 6px; }
+.nx-mini .nx-ico { width: 36px; height: 36px; margin: 0; }
+.nx-mini .nx-nom { font-size: 17px; }
+.nx-mini .nx-tal { padding: 10px 16px 14px; }
+.nx-mini .nx-tal > b { font-size: 26px; }
+.nx-mini .nx-tal > b small { font-size: 15px; }
+.nx-mini-ir { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 800; opacity: 1 !important; color: #ffe08a; }
+.nx-cuenta .nx-sombra { display: flex; }
+.nx-cuenta .nx-sombra > .nx-bol { flex: 1; }
+/* Amaru en la cabecera de Tu plan: se asoma detrás del primer recuadro. */
+.pl-inca { position: absolute; right: 12px; bottom: -64px; height: 158px; width: auto; pointer-events: none; filter: drop-shadow(0 8px 14px rgba(60, 0, 25, .3)); }
+@media (max-width: 640px) { .nx-cuenta.dos { grid-template-columns: 1fr; } .pl-inca { height: 112px; right: -6px; bottom: -62px; } }
+.nx-bol.nx-mini { display: flex; flex-direction: column; width: 100%; align-items: stretch; }
+/* 2 dic, el usuario: "1 negocio más" al costado del ícono. */
+.nx-mini .nx-ant { flex-direction: row; align-items: center; gap: 12px; padding: 16px; }
+.nx-mini .nx-nom { font-size: 18px; line-height: 1.15; }
+.nx-mini .nx-tal { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 16px 14px; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
