@@ -393,6 +393,12 @@ input[type='search']::-webkit-search-cancel-button { display: none; }
 .drawer .nav button { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 800; font-size: 15px;
   color: rgba(255, 255, 255, .9); width: 100%; }
 .drawer .nav .ic { font-size: 22px; }
+/* El menú del celular queda como estaba (lo nuevo del menú de la izquierda es solo de la computadora). */
+.drawer .sbrand { gap: 9px; padding: 0 4px; }
+.drawer .slabel { height: auto; display: block; padding: 0; margin: 16px 10px 6px; opacity: .7; }
+.drawer .nav { gap: 3px; }
+.drawer .nav a { gap: 12px; padding: 0 12px; color: rgba(255, 255, 255, .9); }
+.drawer .nav a:hover .ic { transform: none; }
 .drawer .logout { margin-top: 8px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, .12); display: flex; align-items: center;
   justify-content: center; gap: 8px; font-weight: 900; font-size: 15px; color: #fff; width: 100%; position: relative; z-index: 1; }
 .mobile-menu { position: fixed; top: calc(60px + env(safe-area-inset-top)); right: 16px; }
@@ -406,22 +412,41 @@ input[type='search']::-webkit-search-cancel-button { display: none; }
 
 /* ===== computadora ===== */
 .deskapp { display: flex; height: 100vh; overflow: hidden; }
+/* El menú de la izquierda (2 dic, el usuario: "más profesional cuando se comprime"): se abre y se cierra suave; los íconos
+   no se mueven (el mismo margen abierto y cerrado) y los nombres se apagan. Cerrado, una columna de íconos centrados. */
 .side { width: 252px; flex: none; background: linear-gradient(180deg, #d81b60 0%, #a0124b 55%, #6e0a33 100%); color: #fff; display: flex;
-  flex-direction: column; padding: 18px 14px 14px; position: relative; overflow: hidden; transition: width .18s ease; }
-.side.mini { width: 78px; padding: 18px 12px 14px; }
+  flex-direction: column; padding: 18px 12px 14px; position: relative; overflow: hidden; transition: width .24s cubic-bezier(.2, .8, .2, 1); }
+.side.mini { width: 78px; }
 .side .stairs { position: absolute; right: -40px; bottom: 70px; width: 300px; height: 188px; opacity: .9; pointer-events: none; }
-.sbrand { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 4px; position: relative; z-index: 1; }
+.sbrand { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; position: relative; z-index: 1; }
 .sbrand b { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; white-space: nowrap; }
-.slabel { font-size: 11px; font-weight: 900; letter-spacing: 1.2px; opacity: .7; margin: 16px 10px 6px; }
-.sdiv { height: 1px; background: rgba(255, 255, 255, .25); margin: 14px 10px; }
-.nav { display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 1; }
-.nav a { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 800; font-size: 15px;
-  color: rgba(255, 255, 255, .9); white-space: nowrap; }
-.nav a .ic { font-size: 22px; line-height: 1; }
-.nav a:hover { background: rgba(255, 255, 255, .1); }
-.nav a.on { background: #fff; color: #c2185b; box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
+/* El logo nunca se encoge: con el menú cerrado queda solo él, centrado (el nombre se apaga). */
+.sbrand svg { flex: none; }
+.slabel { position: relative; height: 34px; display: flex; align-items: flex-end; padding: 0 16px 6px; font-size: 11px; font-weight: 900;
+  letter-spacing: 1.2px; white-space: nowrap; }
+.slabel span { opacity: .7; }
+.slabel::after { content: ''; position: absolute; left: 12px; right: 12px; top: 50%; height: 1px; background: rgba(255, 255, 255, .22); opacity: 0; }
+.side.mini .slabel::after { opacity: 1; }
+.nav { display: flex; flex-direction: column; gap: 4px; position: relative; z-index: 1; }
+.nav a { position: relative; display: flex; align-items: center; gap: 14px; height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 800;
+  font-size: 15px; color: rgba(255, 255, 255, .88); white-space: nowrap; transition: background-color .16s ease, color .16s ease; }
+.nav a .ic { font-size: 22px; line-height: 1; transition: transform .16s ease; }
+.nav a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.nav a:hover .ic { transform: scale(1.08); }
+.nav a.on { background: #fff; color: #c2185b; box-shadow: 0 6px 16px rgba(60, 0, 25, .22); }
+/* La rayita dorada al borde: dónde estás, abierto y cerrado. */
+.nav a.on::before { content: ''; position: absolute; left: -12px; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: #ffc629; }
 .nav .cnt { margin-left: auto; font-size: 11.5px; font-weight: 900; background: #ffc629; color: #5a3a00; border-radius: 9px; padding: 1px 7px; }
-.side.mini .nav a { justify-content: center; padding: 0; }
+/* Nombres que se apagan al cerrar y se prenden después de abrir. */
+.sbrand b, .slabel span, .nav .nl { transition: opacity .18s ease .1s; }
+.side.mini .sbrand b, .side.mini .slabel span, .side.mini .nav .nl { opacity: 0; pointer-events: none; transition-delay: 0s; transition-duration: .1s; }
+/* Cerrado: el numerito queda pegado al ícono (Comprobantes 1). */
+.side.mini .nav .cnt { position: absolute; top: 4px; left: 29px; margin: 0; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+  font-size: 10.5px; line-height: 14px; text-align: center; border: 2px solid #b8165a; }
+.side.mini .nav a.on .cnt { border-color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .side, .nav a, .nav a .ic, .sbrand b, .slabel span, .nav .nl, .ytip, .acctmenu, .bizmenu, .bellmenu { transition: none !important; animation: none !important; }
+}
 .userbox { margin-top: auto; position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px;
   background: rgba(0, 0, 0, .18); color: #fff; width: 100%; }
 .userbox.open { box-shadow: 0 0 0 3px rgba(255, 255, 255, .6); }
@@ -429,24 +454,161 @@ input[type='search']::-webkit-search-cancel-button { display: none; }
   align-items: center; justify-content: center; flex: none; }
 .userbox b { font-size: 14px; font-weight: 900; display: block; }
 .userbox .grow > span { font-size: 12px; opacity: .85; font-weight: 700; }
+/* El negocio abajo del menú de la izquierda (2 dic, el usuario): su cuadrito, su nombre y SUNAT; abre "Tus negocios". */
+.sbiz { margin-top: auto; position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px;
+  background: rgba(0, 0, 0, .2); border: 1px solid rgba(255, 255, 255, .1); color: #fff; width: 100%; text-align: left;
+  transition: background-color .16s ease, box-shadow .16s ease; }
+.sbiz:not(.fijo):hover { background: rgba(0, 0, 0, .28); }
+.sbiz.open { box-shadow: 0 0 0 3px rgba(255, 255, 255, .6); }
+.sbiz.fijo { cursor: default; }
+.side.mini .sbiz { justify-content: center; padding: 7px; }
+.sbiz .bizmark { width: 38px; height: 38px; border-radius: 11px; font-size: 14px; background: #fff; color: var(--brand); font-family: 'Baloo 2', sans-serif;
+  font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; box-shadow: 0 3px 8px rgba(0, 0, 0, .18); }
+.sbiz .grow { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sbiz b { font-size: 14px; font-weight: 900; line-height: 1.2; overflow-wrap: anywhere; }
+.sbiz .sun { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 12px; color: rgba(255, 255, 255, .9); white-space: nowrap; }
+.sbiz .sun i { width: 8px; height: 8px; border-radius: 4px; flex: none; background: #5ee08a; box-shadow: 0 0 0 3px rgba(94, 224, 138, .28); }
+.sbiz .sun.test i { background: #ffc629; box-shadow: 0 0 0 3px rgba(255, 198, 41, .3); }
+.sbiz .sun.sg-expired i { background: #ff8a80; box-shadow: 0 0 0 3px rgba(255, 138, 128, .3); }
+.sbiz > .ic { flex: none; opacity: .85; }
+/* La marca de agua queda encima del negocio, sin asomarse detrás de él. */
+.side:has(.sbiz) .stairs { bottom: 108px; }
+/* Su menú sale hacia arriba, pegado al negocio; con el menú cerrado (solo íconos), a su lado. */
+.bizmenu.sbizmenu { position: fixed; top: auto; right: auto; left: 14px; bottom: 92px; width: 330px; transform-origin: bottom left; }
+.deskapp.mini .bizmenu.sbizmenu { left: 88px; bottom: 14px; }
+/* Opción B: lo usado del mes abajo del menú, encima del negocio (barra dorada como la moneda del logo). */
+.stope-wrap { margin-top: auto; position: relative; z-index: 1; display: flex; justify-content: center; margin-bottom: 10px; }
+.stope-wrap + .sbiz { margin-top: 0; }
+.stope { width: 100%; padding: 10px 12px 12px; border-radius: 14px; background: rgba(0, 0, 0, .2); border: 1px solid rgba(255, 255, 255, .1); color: #fff;
+  display: flex; flex-direction: column; gap: 4px; }
+.stope > small { font: 800 11px 'Nunito', sans-serif; letter-spacing: .6px; text-transform: uppercase; opacity: .8; }
+.stope > small.stope-extra { text-transform: none; letter-spacing: 0; font-size: 12px; margin-top: 2px; opacity: .9; }
+.stope-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
+.stope-row b { font: 900 15px 'Nunito', sans-serif; white-space: nowrap; }
+.side:has(.stope-wrap) .stairs { bottom: 214px; }
+.stope .tm-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .24); }
+.stope .tm-plan { background: transparent; }
+.stope .tm-extra { background: rgba(255, 198, 41, .28); }
+.stope .tm-fill { background: #ffc629; }
+.stope.bad .tm-fill { background: #ff8a80; }
+.stope-buy { flex: none; display: inline-flex; align-items: center; gap: 1px; min-height: 32px; padding: 0; font: 900 13.5px 'Nunito', sans-serif; color: #ffc629; }
+.stope-buy:hover { text-decoration: underline; }
+.stope-mini { width: 48px; height: 48px; border-radius: 24px; padding: 4px; background: conic-gradient(#ffc629 var(--pct), rgba(255, 255, 255, .22) 0);
+  transition: transform .16s ease; }
+.stope-mini:not([aria-disabled]):hover { transform: scale(1.06); }
+.stope-mini.bad { background: conic-gradient(#ff8a80 var(--pct), rgba(255, 255, 255, .22) 0); }
+.stope-mini > span { width: 40px; height: 40px; border-radius: 20px; background: #8e1043; color: #fff; display: flex; align-items: center; justify-content: center; }
+.stope-mini[aria-disabled] { cursor: default; }
+/* El globito de Yupana con el nombre (al pasar el ratón o con Tab): oscuro, chico y con su puntita. */
+.ytip { position: fixed; z-index: 90; pointer-events: none; background: #2a0f1b; color: #fff; font: 800 13px/1.25 'Nunito', sans-serif; padding: 7px 11px;
+  border-radius: 9px; white-space: nowrap; box-shadow: 0 8px 22px rgba(40, 10, 25, .28); animation: ytipin .14s ease-out; }
+.ytip::before { content: ''; position: absolute; width: 8px; height: 8px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.ytip.right { transform: translateY(-50%); }
+.ytip.right::before { left: -3px; top: calc(50% - 4px); }
+.ytip.bottom { transform: translateX(-50%); }
+.ytip.bottom::before { top: -3px; left: calc(50% - 4px); }
+.ytip.bottom-end { transform: translateX(-100%); }
+.ytip.bottom-end::before { top: -3px; right: 16px; }
+@keyframes ytipin { from { opacity: 0; } }
+/* La tarjetita del menú comprimido (2 dic, el usuario: "algo más personalizado del menú, no una etiqueta"): pegada al menú,
+   con su piquito al ícono; el nombre, un dato vivo y atajos. Sale desde el ícono (crece y aparece) y se desliza por el
+   menú al pasar de un ícono a otro. Su sombra va con `filter` para que el piquito la tenga igual (sin costuras). */
+.yfl { position: fixed; z-index: 85; left: 90px; top: 0; width: 280px; padding: 8px; background: #fff; border-radius: 20px; color: var(--ink);
+  font-family: 'Nunito', sans-serif; filter: drop-shadow(0 16px 30px rgba(60, 0, 25, .2)) drop-shadow(0 2px 5px rgba(60, 0, 25, .1));
+  transform-origin: 0 var(--ay); animation: yfl-in .2s cubic-bezier(.2, .8, .2, 1); }
+.yfl[data-placed] { transition: top .2s cubic-bezier(.2, .8, .2, 1); }
+.yfl::before { content: ''; position: absolute; left: -7px; top: calc(var(--ay) - 8px); width: 16px; height: 16px; background: #fff;
+  transform: rotate(45deg); border-radius: 0 0 0 3px; transition: top .2s cubic-bezier(.2, .8, .2, 1); }
+/* El puente invisible entre el menú y la tarjeta: se llega a ella sin que se cierre. */
+.yfl::after { content: ''; position: absolute; right: 100%; top: 0; bottom: 0; width: 16px; }
+@keyframes yfl-in { from { opacity: 0; transform: translateX(-8px) scale(.94); } }
+.yfl-body { animation: yfl-swap .16s ease-out; }
+@keyframes yfl-swap { from { opacity: 0; } }
+.yfl-head { display: flex; align-items: center; gap: 12px; padding: 8px 6px 10px 8px; border-radius: 14px; color: var(--ink);
+  transition: background-color .14s ease; }
+a.yfl-head:hover { background: #fff5f8; }
+.yfl-ic { width: 46px; height: 46px; border-radius: 15px; flex: none; display: flex; align-items: center; justify-content: center; color: #fff;
+  background: var(--button); box-shadow: 0 6px 14px rgba(194, 24, 91, .28); }
+.yfl-bm { font: 800 17px 'Baloo 2', sans-serif; overflow: hidden; }
+.yfl-bm .bizlogo { width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.yfl-ht { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.yfl-ht > b { font: 800 17px/1.15 'Baloo 2', sans-serif; overflow-wrap: anywhere; }
+.yfl-go { color: var(--muted); opacity: .6; transition: transform .14s ease, color .14s ease, opacity .14s ease; }
+a.yfl-head:hover .yfl-go { transform: translateX(2px); color: var(--brand); opacity: 1; }
+.yfl-dato { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+.yfl-dato > b { font: 800 19px/1.2 'Baloo 2', sans-serif; color: var(--brand); white-space: nowrap; }
+.yfl-dato > span { font: 700 12.5px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.yfl-dato > i { align-self: center; font: 900 11.5px/18px 'Nunito', sans-serif; font-style: normal; padding: 0 8px; border-radius: 9px; background: #ffc629;
+  color: #5a3a00; white-space: nowrap; }
+.yfl-list { display: flex; flex-direction: column; gap: 2px; }
+.yfl-a { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px 0 8px; border-radius: 14px; text-align: left;
+  font: 800 14.5px 'Nunito', sans-serif; color: var(--ink); transition: background-color .14s ease; }
+.yfl-ai { width: 34px; height: 34px; border-radius: 11px; flex: none; display: flex; align-items: center; justify-content: center; background: #fce4ec;
+  color: var(--brand); transition: background-color .14s ease, color .14s ease; }
+.yfl-a.warn .yfl-ai { background: var(--warnSoft); color: var(--warn); }
+.yfl-a:hover, .yfl-a:focus-visible { background: #fff5f8; }
+.yfl-a:hover .yfl-ai, .yfl-a:focus-visible .yfl-ai { background: var(--brand); color: #fff; }
+.yfl-a:focus-visible { outline-offset: -3px; }
+.yfl-arrow { color: var(--brand); opacity: 0; transform: translateX(-4px); transition: opacity .14s ease, transform .14s ease; }
+.yfl-a:hover .yfl-arrow, .yfl-a:focus-visible .yfl-arrow { opacity: 1; transform: none; }
+.yfl-badge { flex: none; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #ffc629; color: #5a3a00;
+  font: 900 12px/22px 'Nunito', sans-serif; text-align: center; }
+/* Con el teclado, cómo se usa (abajo, chiquito). */
+.yfl-kb { display: flex; align-items: center; gap: 6px; padding: 8px 10px 4px; font: 700 12px 'Nunito', sans-serif; color: var(--muted); }
+.yfl-kb kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 6px;
+  background: var(--field); color: var(--ink); font: 900 11px 'Nunito', sans-serif; }
+.yfl-kb kbd:nth-of-type(2) { margin-left: 6px; }
+/* El negocio y lo usado del mes. */
+.yfl-biz { display: flex; flex-direction: column; gap: 4px; padding-top: 1px; }
+.yfl-biz > span:first-child { font: 700 12.5px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.yfl-sun { display: flex; align-items: center; gap: 7px; font: 800 12.5px/1.3 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; }
+.yfl-sun i { width: 8px; height: 8px; border-radius: 4px; flex: none; background: var(--ok); box-shadow: 0 0 0 3px var(--okSoft); }
+.yfl-sun.test i { background: #ffc629; box-shadow: 0 0 0 3px var(--warnSoft); }
+.yfl-sun.sg-expired i { background: var(--bad); box-shadow: 0 0 0 3px var(--badSoft); }
+.yfl-tope { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+.yfl-tope .tm-bar { height: 8px; border-radius: 4px; }
+.yfl-tope .tm-fill { border-radius: 4px; }
+.yfl-tope.bad .tm-fill { background: var(--bad); }
+.yfl-tope > small { font: 700 12px/1.3 'Nunito', sans-serif; color: var(--muted); }
+/* El ícono con su tarjeta abierta queda prendido (como al pasar el ratón). */
+.side.mini .nav a[data-flyon]:not(.on) { background: rgba(255, 255, 255, .12); color: #fff; }
+.side.mini .nav a[data-flyon] .ic { transform: scale(1.08); }
+.side.mini .sbiz:not(.fijo)[data-flyon] { background: rgba(0, 0, 0, .28); }
+.stope-mini:not([aria-disabled])[data-flyon] { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .yfl, .yfl::before, .yfl-body, .yfl-head, .yfl-go, .yfl-a, .yfl-ai, .yfl-arrow { animation: none !important; transition: none !important; }
+}
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.top { height: 66px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 0 24px; flex: none;
+/* La barra de arriba: el nombre de la página y su fecha a la izquierda; a la derecha la campanita, una rayita y tu cara. */
+.top { height: 66px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 24px 0 20px; flex: none;
   position: relative; z-index: 30; }
+.top .grow { padding-left: 4px; }
 .top h1 { font-family: 'Baloo 2', sans-serif; font-size: 22px; font-weight: 800; line-height: 1; }
-.top .crumb { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+.top .crumb { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-top: 4px; }
 .anchor { position: relative; }
 .iconbtn { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center;
   font-size: 21px; color: var(--muted); position: relative; background: #fff; }
+.top .iconbtn { border: 0; background: transparent; color: var(--ink); transition: background-color .16s ease; }
+.top .iconbtn:hover, .top .iconbtn[aria-expanded='true'] { background: var(--field); }
+.top .iconbtn.panelbtn { background: var(--field); }
+.top .iconbtn.panelbtn:hover { background: #f1e6ea; }
 .iconbtn.panelbtn { border: none; background: var(--field); color: var(--ink); }
 .iconbtn .dot { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 4px; background: #e53935; border: 2px solid #fff; }
-.bizbtn { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 6px; border: 1.5px solid var(--border); border-radius: 14px;
-  background: #fff; }
-.bizbtn.open { box-shadow: 0 0 0 3px #f8bbd0; }
-.bizbtn .bizmark { width: 36px; height: 36px; border-radius: 10px; font-size: 14px; background: #fce4ec; color: var(--brand); font-family: 'Baloo 2', sans-serif;
-  font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
-.bizbtn b { font-size: 14.5px; font-weight: 900; display: block; line-height: 1.15; white-space: nowrap; }
-.bizbtn .sun { display: flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 800; font-size: 12px; }
-.bizbtn .sun i { width: 8px; height: 8px; border-radius: 4px; background: #1e9e4a; box-shadow: 0 0 0 3px #d7f0de; }
+.top .iconbtn .dot { top: 8px; right: 9px; width: 10px; height: 10px; border-radius: 5px; }
+.topsep { width: 1px; height: 26px; background: var(--line); flex: none; margin: 0 2px; }
+/* Tu cara (2 dic, el usuario: "más profesional"): foto o iniciales, anillo de Yupana y el puntito de conectado. */
+.topava { width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; flex: none;
+  transition: box-shadow .16s ease; }
+.topava:hover { box-shadow: 0 0 0 4px #fce4ec; }
+.topava.open { box-shadow: 0 0 0 4px #f8bbd0; }
+.yava { position: relative; display: inline-flex; flex: none; border-radius: 50%; padding: 2px; background: conic-gradient(from 210deg, #d81b60, #f0306e, #ffc629, #d81b60); }
+.yava-in { display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; border: 2px solid #fff;
+  background: linear-gradient(145deg, #fde7ef, #f8bbd0); color: #a0124b; font: 900 14px 'Nunito', sans-serif; letter-spacing: .3px; }
+.yava-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yava-top .yava-in { width: 38px; height: 38px; }
+.yava-menu .yava-in { width: 48px; height: 48px; font-size: 17px; }
+.yava > i { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; border-radius: 6px; background: #22b35e; border: 2.5px solid #fff; }
+.yava > i.off { background: #9e9aa0; }
 .small-btn { height: 40px; border-radius: 20px; background: var(--button); color: #fff; font-weight: 900; font-size: 14px; display: inline-flex;
   align-items: center; gap: 6px; padding: 0 16px; white-space: nowrap; }
 .content { flex: 1; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow-y: auto; }
@@ -543,16 +705,25 @@ td b { font-weight: 800; white-space: nowrap; }
 .rowmenu .mi .ic { font-size: 20px; color: var(--muted); }
 .rowmenu .mi.chosen { color: var(--brand); }
 .rowmenu .mcheck { margin-left: auto; color: var(--brand) !important; }
+/* Con el teclado, el anillo queda dentro de la opción y con sus esquinas redondas (no se sale del menú). */
+.rowmenu .mi:focus-visible, .acctmenu .mi:focus-visible, .bizmenu .mi:focus-visible, .bizmenu .bi:focus-visible, .bellmenu .bi:focus-visible {
+  outline-offset: -3px; border-radius: 12px; }
 .rowmenu hr, .acctmenu hr, .bizmenu hr, .bellmenu hr { border: none; border-top: 1px solid var(--line); margin: 4px 0; }
 .rowmenu .out, .rowmenu .out .ic, .acctmenu .out, .acctmenu .out .ic { color: var(--bad); }
 
 .acctmenu { position: fixed; left: 14px; bottom: 96px; width: 300px; background: #fff; border-radius: 18px; box-shadow: 0 18px 48px rgba(40, 10, 25, .28);
   border: 1px solid var(--line); z-index: 50; overflow: hidden; padding-bottom: 4px; }
-.acctmenu .mh { padding: 16px 18px; display: flex; gap: 12px; align-items: center; background: linear-gradient(135deg, #fff0f5, #fff);
+.acctmenu .mh { padding: 16px 18px; display: flex; gap: 13px; align-items: center; background: linear-gradient(135deg, #fff0f5, #fff);
   border-bottom: 1px solid var(--line); }
-.acctmenu .mh .ava { width: 46px; height: 46px; border-radius: 23px; font-size: 16px; }
-.acctmenu .mh b { font-size: 15.5px; font-weight: 900; display: block; }
-.acctmenu .mh span { font-size: 13px; color: var(--muted); font-weight: 700; }
+.acctmenu .mh .grow { min-width: 0; }
+.acctmenu .mh b { font-size: 15.5px; font-weight: 900; display: block; overflow-wrap: anywhere; }
+.acctmenu .mh .grow > span { font-size: 13px; color: var(--muted); font-weight: 700; display: block; overflow-wrap: anywhere; }
+/* Los menús de arriba salen con una entrada suave (no de golpe). */
+.acctmenu.arriba-der { position: absolute; top: 54px; right: 0; left: auto; bottom: auto; transform-origin: top right; }
+.acctmenu, .bizmenu, .bellmenu { animation: menuin .16s cubic-bezier(.2, .8, .2, 1); }
+@keyframes menuin { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+.bizmenu.sbizmenu { animation-name: menuup; }
+@keyframes menuup { from { opacity: 0; transform: translateY(4px) scale(.98); } }
 .acctmenu .plan { margin: 12px 14px 4px; padding: 10px 12px; border-radius: 12px; background: #fff8e1; display: flex; align-items: center; gap: 10px;
   font-size: 13px; font-weight: 800; color: #6b4a00; }
 .acctmenu .mi { padding: 0 18px; height: 46px; font-size: 14.5px; }
@@ -1294,7 +1465,7 @@ html:has(.mpage.with-cart) { scroll-padding-bottom: 110px; }
   .pinkey { width: 60px; height: 60px; font-size: 26px; }
   .pinkeys { gap: 10px 22px; }
 }
-.bizcard:disabled, .bizbtn:disabled { cursor: default; opacity: 1; }
+.bizcard:disabled { cursor: default; opacity: 1; }
 .pinforgot { font-size: 14.5px; font-weight: 800; text-align: center; background: rgba(255, 255, 255, .12); border-radius: 14px; padding: 10px 14px; max-width: 320px; }
 .pinbusy { opacity: .6; }
 .pinsay { display: block; line-height: 1.3; } .pinsay .ic { vertical-align: -3px; margin-right: 2px; }
@@ -1491,8 +1662,6 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .sunfrow .ic { color: var(--brand); }
 .sunchange { color: var(--brand); font-size: 14px; font-weight: 900; flex: none; }
 .tile .ts .dt.test, .bizhead span.test i, .bizcard .conn.test i { background: #f2b52b; box-shadow: 0 0 0 3px rgba(242, 181, 43, .3); }
-.bizbtn .sun.test { color: var(--warn); }
-.bizbtn .sun.test i { background: #d99a0b; box-shadow: 0 0 0 3px #fbecc4; }
 .warnbox .ic + span, .badbox > .ic { vertical-align: -3px; }
 
 /* Tu foto (13 nov, el usuario: "como hacen los sistemas profesionales"): la foto nítida en un círculo con un borde fino y
@@ -1561,8 +1730,6 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .sg-itext .sg-ibtn { align-self: flex-start; width: auto; padding: 0 22px; }
 
 /* Con el certificado vencido (13 nov, revisión de vistas): el puntito rojo y "Certificado vencido". */
-.bizbtn .sun.sg-expired { color: var(--bad); }
-.bizbtn .sun.sg-expired i { background: #d93025; box-shadow: 0 0 0 3px #fbd7d3; }
 .tile .ts .dt.sg-expired { background: #d93025; box-shadow: 0 0 0 3px #fbd7d3; }
 .bizhead span.sg-expired i, .bizcard .conn.sg-expired i { background: #ff8a80; box-shadow: 0 0 0 3px rgba(255, 138, 128, .35); }
 /* "Ver cómo pedirlo" (vence pronto) y "¿Cómo saco uno nuevo?" (venció): a la guía, en el paso del certificado. */
@@ -5476,6 +5643,52 @@ button.mp-row { cursor: pointer; }
   .tn .tn-calle { display: none; }
   .tn .tn-top { padding-bottom: 16px; }
 }
+
+/* ===== Comprobantes extra (2 dic, no vencen; prefijo tm-): el medidor del tope del mes (lo del plan en magenta, lo comprado
+   en el dorado de la moneda del logo) y "Comprar +200 comprobantes · S/ 10.00". ===== */
+.tm-card { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 12px; border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgba(80, 20, 40, .08); margin: 0 0 16px; }
+.mpage .tm-card { margin: 0; }
+.tm-ico { flex: none; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #fdf0f5; color: var(--brand); }
+.tm-card.warn .tm-ico { background: var(--warnSoft); color: var(--warn); }
+.tm-card.bad .tm-ico { background: var(--badSoft); color: var(--bad); }
+.tm-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.tm-main > b { font: 800 15px 'Nunito', sans-serif; color: var(--ink); }
+.tm-card.bad .tm-main > b { color: var(--bad); }
+.tm-main > small { font: 700 13px 'Nunito', sans-serif; color: var(--muted); }
+.tm-bar { position: relative; display: block; height: 10px; border-radius: 5px; background: #f6edf1; overflow: hidden; }
+.tm-plan, .tm-extra, .tm-fill { position: absolute; top: 0; bottom: 0; left: 0; }
+.tm-extra { background: repeating-linear-gradient(135deg, #fff1c2 0 6px, #ffe28a 6px 12px); box-shadow: inset 2px 0 0 #fff; }
+.tm-fill { border-radius: 5px; background: linear-gradient(90deg, #f0306e, #c2185b); }
+.tm-card.warn .tm-fill { background: linear-gradient(90deg, #f0306e, #b26a00); }
+.tm-card.bad .tm-fill { background: linear-gradient(90deg, #e0473d, #b3261e); }
+.tm-buy { flex: none; height: 44px; padding: 0 18px 0 14px; border-radius: 22px; display: flex; align-items: center; gap: 8px; background: var(--button); color: #fff; font: 800 14.5px 'Nunito', sans-serif; box-shadow: 0 6px 14px rgba(194, 24, 91, .25); white-space: nowrap; }
+.tm-buy:hover { filter: brightness(1.06); }
+.tm-buy:focus-visible { outline: 3px solid #f5a3c3; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .tm-card { flex-wrap: wrap; }
+  .tm-buy { width: 100%; justify-content: center; height: 48px; border-radius: 24px; }
+}
+
+/* El tope del mes dentro del 5.º recuadro (2 dic, el usuario: "ocupa mucho espacio"): barra fina y "Comprar +200 ›". */
+.tm-kpi { display: flex; align-items: center; gap: 10px; margin-top: 6px; min-width: 0; }
+.tm-kpi .tm-bar { flex: 1; height: 6px; border-radius: 3px; min-width: 40px; }
+.tm-kbuy { flex: none; display: inline-flex; align-items: center; gap: 1px; border: 0; background: none; padding: 0; cursor: pointer;
+  font: 900 13px 'Nunito', sans-serif; color: var(--brand); white-space: nowrap; }
+.tm-kbuy:hover { text-decoration: underline; }
+/* En el celular, una franja chica: sin ícono, el título, la barra y el botón en una línea. */
+.tm-card.compact { padding: 10px 12px; gap: 10px; border-radius: 16px; }
+.tm-card.compact .tm-ico { display: none; }
+.tm-card.compact .tm-main > b { font-size: 14px; }
+.tm-card.compact .tm-main > small { display: none; }
+.tm-card.compact .tm-bar { height: 6px; }
+.tm-card.compact .tm-buy { padding: 8px 12px; font-size: 13px; min-height: 40px; }
+@media (max-width: 720px) {
+  .tm-card.compact { flex-wrap: nowrap; }
+  .tm-card.compact .tm-buy { width: auto; height: 40px; border-radius: 20px; padding: 0 14px 0 10px; }
+}
+
+.tm-card.compact .tm-kbuy { font-size: 14px; }
+.tm-card.compact .tm-kbuy { min-height: 44px; padding: 0 4px; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
