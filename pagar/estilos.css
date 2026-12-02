@@ -480,6 +480,71 @@ button.nx-bol:focus-visible { outline: 3px solid rgba(194, 24, 91, .35); outline
 .nx-mini .nx-ant { flex-direction: row; align-items: center; gap: 12px; padding: 16px; }
 .nx-mini .nx-nom { font-size: 18px; line-height: 1.15; }
 .nx-mini .nx-tal { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 16px 14px; }
+
+/* ===== Comprobantes extra (2 dic, no vencen; prefijo cx-): la cabecera con la tira de comprobantes que sale de la
+   impresora (lo del mes en blanco, el talón dorado "+200" que compras, cortados en zigzag como el papel de las
+   ticketeras) y Amaru revisándolos; los boletos y la cuenta son los de "1 negocio más" (nx-). ===== */
+.cx-meter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 800; color: rgba(255, 255, 255, .95); }
+.cx-bar { position: relative; display: block; width: 190px; height: 9px; border-radius: 5px; background: rgba(255, 255, 255, .26); overflow: hidden; }
+.cx-bar > i { position: absolute; top: 0; bottom: 0; left: 0; }
+.cx-bar-oro { background: repeating-linear-gradient(135deg, rgba(255, 198, 41, .75) 0 5px, rgba(255, 224, 138, .55) 5px 10px); }
+.cx-bar-uso { border-radius: 5px; background: #fff; }
+.cx-bar.claro { width: 100%; height: 10px; background: #f6edf1; }
+.cx-bar.claro .cx-bar-oro { background: repeating-linear-gradient(135deg, #fff1c2 0 6px, #ffe28a 6px 12px); }
+.cx-bar.claro .cx-bar-uso { background: linear-gradient(90deg, #f0306e, #c2185b); }
+
+.cx-tira-zona { position: relative; z-index: 1; height: 176px; margin-top: 12px; }
+.cx-impresora { position: absolute; left: 6px; top: 0; width: 214px; height: 26px; border-radius: 13px; background: rgba(70, 0, 28, .42); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .14); }
+.cx-ranura { position: absolute; left: 14px; right: 14px; top: 11px; height: 4px; border-radius: 2px; background: rgba(30, 0, 12, .55); }
+.cx-tira { position: absolute; left: 22px; top: 13px; width: 182px; padding: 18px 14px 10px; display: flex; flex-direction: column; gap: 7px; background: #fff; color: var(--ink); box-shadow: 0 14px 26px rgba(60, 0, 25, .28); }
+.cx-tira::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 9px;
+  background: linear-gradient(135deg, #fff 50%, transparent 50%) 0 0 / 12px 9px repeat-x, linear-gradient(225deg, #fff 50%, transparent 50%) 0 0 / 12px 9px repeat-x; }
+.cx-tira-tit { font: 800 15px/1 'Baloo 2', sans-serif; letter-spacing: 1.4px; color: var(--brand); text-align: center; }
+.cx-tira-l { display: block; height: 6px; border-radius: 3px; background: #efe3e7; }
+.cx-tira-l.c { width: 62%; }
+.cx-tira-fila { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; border-top: 1.5px dashed #e5d6db; padding-top: 6px; }
+.cx-tira-fila + .cx-tira-fila { border-top: 0; padding-top: 0; }
+.cx-oro { position: absolute; left: 196px; top: 60px; width: 148px; padding: 12px 14px 14px; border-radius: 14px; transform: rotate(6deg); color: #5a1030; text-align: center; display: flex; flex-direction: column; align-items: center;
+  background: radial-gradient(circle at 0 50%, transparent 9px, #ffc629 9.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 9px, #ffc629 9.5px) right / 51% 100% no-repeat;
+  filter: drop-shadow(0 12px 18px rgba(60, 0, 25, .3)); }
+.cx-oro small { font-size: 10.5px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; opacity: .85; }
+.cx-oro b { font: 800 46px/1 'Baloo 2', sans-serif; margin-top: 4px; }
+.cx-oro span { font-size: 13px; font-weight: 900; }
+.cx-inca { position: absolute; right: 4px; bottom: 0; height: 150px; width: auto; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(60, 0, 25, .28)); }
+.cx-hero { padding-bottom: 26px; }
+.cx-cel .cx-tira-zona { height: 168px; }
+.cx-cel .cx-impresora { left: 0; width: 186px; }
+.cx-cel .cx-tira { left: 14px; width: 158px; }
+.cx-cel .cx-oro { left: 170px; top: 60px; width: 124px; padding: 10px 10px 12px; }
+.cx-cel .cx-oro small { font-size: 9.5px; }
+.cx-cel .cx-oro b { font-size: 40px; }
+.cx-cel .cx-inca { right: -6px; height: 140px; }
+
+.cx-linea { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 800; }
+.cx-linea b { font: 800 20px/1 'Baloo 2', sans-serif; white-space: nowrap; }
+.cx-linea.oro b { padding: 3px 10px 1px; border-radius: 999px; background: #fff1c2; color: #8a5a00; }
+
+/* Tu plan › Tus comprobantes */
+.cx-tus { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.cx-fila { display: flex; flex-direction: column; gap: 9px; border-top: 1px solid var(--line); padding-top: 12px; }
+.cx-fila-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.cx-fila-nom { font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-fila-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; font-weight: 700; }
+.cx-fila-pie > .nx-sombra { flex: 0 1 360px; }
+.cx-mini .nx-nom { font-size: 16.5px; line-height: 1.15; }
+.cx-mini .nx-tal { width: 116px; }
+
+@media (min-width: 900px) {
+  .cx-hero { padding-bottom: 30px; }
+  .cx-tira-zona { flex: 0 1 520px; height: 206px; margin-top: 0; }
+  .cx-tira { width: 200px; }
+  .cx-oro { left: 222px; top: 64px; width: 160px; }
+  .cx-oro b { font-size: 52px; }
+  .cx-inca { right: 0; height: 196px; }
+}
+@media (max-width: 899px) {
+  .cx-fila-pie > .nx-sombra { flex: 1 1 100%; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
