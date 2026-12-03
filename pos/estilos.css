@@ -3051,6 +3051,11 @@ button.pl-stat.on, button.pl-stat.on:hover { box-shadow: 0 0 0 2px var(--brand),
 .pv-foot > button { flex: 1 1 0; }
 .sheet-foot > .pv-foot { position: static; padding: 10px 0 4px; background: none; border-top: 0; backdrop-filter: none; flex-wrap: nowrap; }
 .sheet-foot > .pv-foot .pv-sec, .sheet-foot > .pv-foot .pv-main { flex: 1 1 0; padding: 0 10px; }
+/* Con Borrar (3 dic) son tres botones: en un celular de 360 px "Desarchivar" empujaba Editar al borde. Menos relleno
+   adentro, mismo texto e íconos. */
+@media (max-width: 400px) {
+  .sheet-foot > .pv-foot > .pv-sec.cv-red, .sheet-foot > .pv-foot > .pv-sec.cv-red ~ button { padding: 0 6px; gap: 5px; }
+}
 /* Categorías en su página */
 .ct-sub { margin: 0 0 18px; font: 700 15px 'Nunito', sans-serif; color: var(--muted); }
 .ct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
