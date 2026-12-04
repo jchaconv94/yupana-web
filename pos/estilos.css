@@ -5694,6 +5694,255 @@ button.mp-row { cursor: pointer; }
 
 .tm-card.compact .tm-kbuy { font-size: 14px; }
 .tm-card.compact .tm-kbuy { min-height: 44px; padding: 0 4px; }
+
+/* ===== Cobrar con Fiado (prefijo fco-; 4 dic, opción A aprobada: hojitas de calendario y cuotas en recuadros) ===== */
+/* Forma de pago: Efectivo, Yape y Plin arriba; Tarjeta y Fiado abajo (nunca Fiado a todo lo ancho). */
+.vx-opts2c.fco-32 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.fco-32 > .vx-opt { grid-column: span 2; padding: 0 30px 0 12px; gap: 10px; }
+.fco-32 > .vx-opt:nth-child(n+4) { grid-column: span 3; }
+.fco-32 .vx-optx b { font-size: 15px; }
+.fco-32 .mb.vx-mbo { width: 38px; height: 38px; flex: none; }
+.fco-32 .vx-opt .vx-check, .fco-32 .vx-opt .vx-nth { right: 8px; }
+/* celular: centrados, el ícono sobre el nombre */
+.pay.pay2.fco-32c { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pay.pay2.fco-32c > button { grid-column: span 2; flex-direction: column; justify-content: center; align-items: center; gap: 4px; padding: 6px 4px; height: 70px; font-size: 13.5px; }
+.pay.pay2.fco-32c > button:nth-child(n+4) { grid-column: span 3; }
+.pay.pay2.fco-32c .mb { margin: 0; }
+.pay.pay2.fco-32c .vx-nth { top: 6px; right: 6px; transform: none; }
+.foot.fco-foot { padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 20px rgba(120, 20, 60, .08); }
+.foot.fco-foot .taxes { padding-bottom: 6px; }
+.fco-ccard { padding: 14px 16px; }
+/* ¿Cuándo te paga?: hojitas de calendario */
+.fco .vx-lab { margin-top: 0; }
+.fco-leaves { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.fco-leaf { border-radius: 14px; border: 1.5px solid var(--border); background: #fff; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 0 0 8px; min-height: 88px; }
+.fco-ltop { align-self: stretch; padding: 5px 2px; background: #f6eef1; font: 800 11.5px 'Nunito', sans-serif; color: var(--label); text-align: center; white-space: nowrap; }
+.fco-leaf b { font: 800 28px/1.1 'Baloo 2', sans-serif; margin-top: 4px; color: var(--ink); }
+.fco-leaf small { font: 700 12px 'Nunito', sans-serif; color: var(--muted); white-space: nowrap; }
+.fco-lic { height: 35px; display: grid; place-items: center; color: var(--muted); margin-top: 2px; }
+.fco-leaf.on { border: 2px solid var(--brand); box-shadow: 0 4px 12px rgba(216, 27, 96, .18); }
+.fco-leaf.on .fco-ltop { background: linear-gradient(135deg, #f0306e, #a0124b); color: #fff; }
+.fco-leaf.on b, .fco-leaf.on .fco-lic { color: var(--brand); }
+.fco-hide { position: absolute; left: 75%; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.fco-ccard .fco-leaves { gap: 6px; } .fco-ccard .fco-leaf b { font-size: 24px; }
+/* ¿En cuántas cuotas?: recuadros y cada cuota en su fila */
+.fco-cnt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.fco-cnt button { height: 62px; border-radius: 14px; border: 1.5px solid var(--border); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fco-cnt b { font: 800 22px/1 'Baloo 2', sans-serif; color: var(--ink); height: 24px; display: grid; place-items: center; }
+.fco-cnt small { font: 700 11.5px 'Nunito', sans-serif; color: var(--muted); }
+.fco-cnt button.on { border: 2px solid var(--brand); background: #fdf0f5; } .fco-cnt button.on b { color: var(--brand); }
+.fco-flab { margin-top: 22px !important; }
+.fco-freq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fco-freq button { min-height: 76px; border-radius: 14px; border: 1.5px solid var(--border); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; }
+.fco-fic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: #f6eef1; color: var(--label); margin-bottom: 2px; }
+.fco-freq b { font: 800 14.5px 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; }
+.fco-freq small { font: 700 11.5px 'Nunito', sans-serif; color: var(--muted); white-space: nowrap; }
+.fco-freq button.on { border: 2px solid var(--brand); background: #fdf0f5; }
+.fco-freq button.on .fco-fic { background: linear-gradient(135deg, #f0306e, #a0124b); color: #fff; }
+.fco-freq button.on b { color: var(--brand); }
+.fco-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.fco-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: #fbf7f8; text-align: left; width: 100%; }
+.fco-row > .ic { color: var(--muted); flex: none; }
+.fco-mini { width: 44px; flex: none; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); display: flex; flex-direction: column; align-items: center; }
+.fco-mini i { align-self: stretch; text-align: center; font: 800 10px 'Nunito', sans-serif; text-transform: uppercase; color: #fff; background: var(--brand); padding: 2px 0; font-style: normal; }
+.fco-mini b { font: 800 19px/1.25 'Baloo 2', sans-serif; color: var(--ink); }
+.fco-rt { flex: 1; min-width: 0; display: flex; flex-direction: column; } .fco-rt b { font: 800 15px 'Nunito', sans-serif; color: var(--ink); } .fco-rt small { font: 700 12.5px 'Nunito', sans-serif; color: var(--muted); }
+.fco-am { font: 800 17px 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; } .fco-am.bad { color: var(--bad); }
+.fco-edit { display: flex; flex-direction: column; }
+/* Su tope en una línea */
+.fco-tlab { margin-top: 26px !important; }
+.fco-bar { display: flex; height: 10px; border-radius: 5px; background: #eadde2; overflow: hidden; }
+.fco-bar i.old { background: var(--brand); } .fco-bar i.new { background: #ffc629; }
+.fco-tope.fco-pasa .fco-bar i.new { background: var(--bad); }
+.fco-tl { margin-top: 10px; font: 700 14.5px 'Nunito', sans-serif; color: var(--label); }
+.fco-tl b { color: var(--ink); font-weight: 900; }
+.fco-tope.fco-pasa .fco-tl b { color: var(--bad); }
+.fco-nocli { margin-top: 26px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: #fbf7f8; font: 700 13.5px/1.35 'Nunito', sans-serif; color: var(--label); }
+.fco-nocli .ic { color: var(--brand); flex: none; }
+/* Recordarle por WhatsApp */
+.fco-wa { margin-top: 26px; padding: 12px 14px; border-radius: 16px; box-shadow: inset 0 0 0 1.5px var(--line); }
+.fco-wa b { font-size: 15px; }
+.fco-wai { flex: none !important; width: 34px; height: 34px; border-radius: 10px; display: grid !important; place-items: center; background: #e7f7ee; color: #1a9e55; }
+.fco-over { color: var(--bad); }
+.av-text b { color: var(--ink); }
+.fco .hint.bad { margin-top: 12px; }
+
+/* ===== Fiados (4 dic, aprobado por el usuario): la tabla de siempre, la ventana del fiado (panel de color + recibo de
+   abono) y "Recibir abono" por cliente. Prefijo `fd-`. ===== */
+.fd-av { width: 34px; height: 34px; border-radius: 17px; flex: none; display: grid; place-items: center; font: 800 13px 'Nunito', sans-serif; background: #fce4ec; color: var(--brand); }
+.fd-av.e { background: #fff3d6; color: #8a5a00; }
+.fd-who { display: flex; flex-direction: column; min-width: 0; } .fd-who b { font: 800 14.5px 'Nunito', sans-serif; white-space: nowrap; } .fd-who small { font: 700 12.5px 'Nunito', sans-serif; color: var(--muted); white-space: nowrap; }
+.fd-falta { font-weight: 900 !important; } .fd-falta.bad { color: var(--bad) !important; } .fd-falta.ok0 { color: var(--muted) !important; font-weight: 700 !important; }
+.fd-cob { color: var(--brand) !important; } .fd-cob:disabled { color: var(--muted) !important; opacity: .4; }
+.fd-st { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.fd-card { flex: 1; }
+
+/* La ventana: el panel de color a la izquierda y el recibo a la derecha. */
+.dialog:has(> .fd-two) { padding: 0; overflow: hidden; }
+.dialog:has(> .fd-two) > .dlg-grab { display: none; }
+.fd-two { display: grid; grid-template-columns: 380px 1fr; max-height: min(760px, calc(100vh - 48px)); }
+.fd-pan { position: relative; overflow: hidden auto; background: var(--aurora); color: #fff; padding: 24px 22px 22px; display: flex; flex-direction: column; scrollbar-width: none; }
+.fd-pan::-webkit-scrollbar { display: none; }
+.fd-pan .stairs { position: absolute; right: 0; bottom: 0; width: 320px; height: 200px; pointer-events: none; }
+.fd-pan > :not(.stairs):not(.fd-inca) { position: relative; z-index: 1; }
+.fd-inca { position: absolute; right: 10px; bottom: 0; width: 108px; z-index: 0; pointer-events: none; }
+.fd-whoami { display: flex; align-items: center; gap: 12px; }
+.fd-pav { width: 48px; height: 48px; border-radius: 16px; background: rgba(255,255,255,.2); display: grid; place-items: center; font: 800 18px 'Baloo 2', sans-serif; flex: none; }
+.fd-pwt { flex: 1; display: flex; flex-direction: column; min-width: 0; } .fd-pwt b { font: 800 17px 'Nunito', sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fd-pwt small { font: 700 13px 'Nunito', sans-serif; opacity: .85; }
+.fd-camb { align-self: center; min-height: 40px; padding: 0 14px; border-radius: 20px; background: rgba(255,255,255,.18); color: #fff; font: 800 13.5px 'Nunito', sans-serif; flex: none; }
+.fd-camb:hover { background: rgba(255,255,255,.28); }
+.fd-llevo { display: flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 48px; padding: 0 14px; border-radius: 14px; background: rgba(255,255,255,.14); color: #fff; font: 800 14.5px 'Nunito', sans-serif; text-align: left; }
+.fd-llevo span { flex: 1; } .fd-llevo:hover { background: rgba(255,255,255,.22); }
+.fd-ringw { position: relative; width: 156px; height: 156px; margin: 14px auto 0; flex: none; }
+.fd-ringw.s120 { width: 120px; height: 120px; margin-top: 10px; }
+.fd-ring { width: 100%; height: 100%; }
+.fd-rin { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fd-rin small { font: 800 11px 'Nunito', sans-serif; letter-spacing: .8px; opacity: .85; } .fd-rin b { font: 800 22px/1.1 'Baloo 2', sans-serif; }
+.s120 .fd-rin small { font-size: 9.5px; letter-spacing: .3px; } .s120 .fd-rin b { font-size: 18px; }
+.fd-lab { font: 900 11.5px 'Nunito', sans-serif; letter-spacing: 1px; opacity: .85; margin: 12px 0 8px; }
+.fd-path { display: flex; flex-direction: column; gap: 8px; margin-bottom: 120px; }
+.fd-cu { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px 8px 10px; border-radius: 16px; background: rgba(255,255,255,.12); color: #fff; text-align: left; width: 100%; transition: transform .15s, background .15s; }
+button.fd-cu:not(:disabled):hover { background: rgba(255,255,255,.2); }
+.fd-cu.on { background: #fff; color: var(--ink); box-shadow: 0 10px 24px rgba(60,0,20,.3); transform: translateX(6px); }
+.fd-cu.on:hover { background: #fff !important; }
+.fd-dot { width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; flex: none; font: 800 14px 'Nunito', sans-serif; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.fd-cu.pagada { background: rgba(255,255,255,.07); } .fd-cu.pagada .fd-dot { background: #1a9e55; box-shadow: none; }
+.fd-cu.on .fd-dot { background: var(--brand); box-shadow: none; color: #fff; }
+.fd-t { flex: 1; display: flex; flex-direction: column; min-width: 0; } .fd-t b { font: 800 15px 'Nunito', sans-serif; } .fd-t small { font: 700 12.5px 'Nunito', sans-serif; opacity: .85; }
+.fd-cu.on .fd-t small { color: var(--label); opacity: 1; } .fd-cu.on.venc .fd-t small { color: var(--bad); }
+.fd-a { font: 800 17px 'Baloo 2', sans-serif; white-space: nowrap; } .fd-cu.pagada .fd-a { text-decoration: line-through; opacity: .7; }
+/* Más de 6 cuotas: monedas de 4 en fila. */
+.fd-coins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fd-coin { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 6px; border-radius: 14px; background: rgba(255,255,255,.12); color: #fff; }
+button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
+.fd-cc { width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; font: 800 14px 'Nunito', sans-serif; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.fd-coin small { font: 700 11.5px 'Nunito', sans-serif; opacity: .9; white-space: nowrap; }
+.fd-coin.pagada { background: rgba(255,255,255,.06); } .fd-coin.pagada .fd-cc { background: #1a9e55; box-shadow: none; }
+.fd-coin.venc:not(.on) .fd-cc { box-shadow: inset 0 0 0 2px #FFC629; }
+.fd-coin.on { background: #fff; color: var(--ink); box-shadow: 0 8px 20px rgba(60,0,20,.3); } .fd-coin.on .fd-cc { background: var(--brand); color: #fff; box-shadow: none; } .fd-coin.on small { color: var(--label); font-weight: 800; opacity: 1; }
+.fd-sel { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: #FFC629; } .fd-sel span { display: flex; flex-direction: column; color: #fff; } .fd-sel b { font: 800 15px 'Nunito', sans-serif; } .fd-sel small { font: 700 12.5px 'Nunito', sans-serif; opacity: .9; }
+/* Lo que llevó (al tocar el botón). */
+.fd-back { display: flex; align-items: center; gap: 6px; min-height: 40px; color: #fff; font: 800 14px 'Nunito', sans-serif; margin-top: 12px; align-self: flex-start; padding: 0 12px 0 6px; border-radius: 20px; background: rgba(255,255,255,.14); }
+.fd-its { border-radius: 16px; background: rgba(255,255,255,.12); padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 120px; }
+.fd-its div { display: flex; justify-content: space-between; gap: 12px; font: 700 14px 'Nunito', sans-serif; } .fd-its b { font: 800 14.5px 'Nunito', sans-serif; white-space: nowrap; }
+.fd-its .fd-itt { border-top: 1.5px dashed rgba(255,255,255,.4); padding-top: 8px; margin-top: 2px; } .fd-itt b { font: 800 19px 'Baloo 2', sans-serif !important; }
+/* Recibir abono: elegir al cliente. */
+.fd-q { display: flex; flex-direction: column; } .fd-q b { font: 800 24px/1.15 'Baloo 2', sans-serif; } .fd-q small { font: 700 13.5px 'Nunito', sans-serif; opacity: .88; }
+.fd-srch { display: flex; align-items: center; gap: 10px; height: 50px; margin-top: 16px; padding: 0 14px; border-radius: 25px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); color: #fff; flex: none; }
+.fd-srch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: 700 15px 'Nunito', sans-serif; }
+.fd-srch input::placeholder { color: rgba(255,255,255,.82); }
+.fd-srch:focus-within { background: rgba(255,255,255,.24); box-shadow: inset 0 0 0 2px #fff; }
+.fd-clis { gap: 6px; }
+.fd-clis .fd-cu { min-height: 54px; }
+.fd-ini { font-size: 12px; background: rgba(255,255,255,.2); box-shadow: none; width: 34px; height: 34px; border-radius: 17px; }
+.fd-clis .fd-t b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fd-clis .fd-a { font-size: 16px; }
+.fd-none { font: 700 14px 'Nunito', sans-serif; opacity: .9; padding: 8px 4px; }
+/* Así se reparte. */
+.fd-rep { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px 8px 10px; border-radius: 16px; background: rgba(255,255,255,.12); }
+.fd-rep .fd-t b { font-size: 14px; } .fd-rep .fd-t small { font-size: 12.5px; }
+.fd-rep.toda .fd-dot { background: #1a9e55; box-shadow: none; }
+.fd-rep.parte { background: #fff; color: var(--ink); box-shadow: 0 10px 24px rgba(60,0,20,.3); }
+.fd-rep.parte .fd-dot { background: #FFC629; color: #5b3a00; box-shadow: none; } .fd-rep.parte .fd-t small { color: var(--label); opacity: 1; }
+.fd-rep.nada { opacity: .6; }
+.fd-more { font: 700 13px 'Nunito', sans-serif; opacity: .85; padding: 2px 4px; }
+/* El recibo de abono (derecha). */
+.fd-der { display: flex; flex-direction: column; gap: 26px; padding: 24px 24px 20px; background: #fff; min-width: 0; overflow: hidden auto; scrollbar-width: none; }
+.fd-der::-webkit-scrollbar { display: none; }
+.fd-rec { position: relative; background: #fffdf8; border-radius: 18px 18px 0 0; box-shadow: 0 10px 28px rgba(60,0,20,.12), 0 0 0 1.5px #f0e4d8; padding-bottom: 14px; flex: none; margin-bottom: 10px; }
+.fd-rh { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 2px dashed #eadccf; }
+.fd-rh img { width: 54px; height: 54px; object-fit: contain; flex: none; } .fd-rh span { flex: 1; display: flex; flex-direction: column; } .fd-rh b { font: 800 19px 'Baloo 2', sans-serif; } .fd-rh small { font: 700 12.5px 'Nunito', sans-serif; color: var(--muted); }
+.fd-x { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; color: var(--label); background: var(--field); flex: none; align-self: flex-start; }
+.fd-x:hover { background: #efe4e8; }
+.fd-rb { padding: 18px 18px 4px; display: flex; flex-direction: column; }
+.fd-amt.field.qf { width: 100%; }
+.fd-amt .qf-btn { width: 46px; height: 46px; border-radius: 23px; }
+.fd-amt .qf-in { gap: 10px; }
+.fd-big { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 4px; }
+.fd-big small { font: 800 17px 'Nunito', sans-serif; color: var(--label); }
+.fd-big input { width: 100%; min-width: 0; max-width: 170px; text-align: center; font: 800 30px 'Baloo 2', sans-serif !important; color: var(--ink); border: 0; outline: 0; background: transparent; padding: 0; }
+.fd-amt.bad { box-shadow: inset 0 0 0 2px var(--bad); }
+.fd-err { margin-top: 6px; font: 700 13px 'Nunito', sans-serif; color: var(--bad); }
+.fd-mlab { margin-top: 20px; font: 900 11.5px 'Nunito', sans-serif; letter-spacing: 1px; color: var(--label); margin-bottom: 8px; }
+.fd-meds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fd-meds button { height: 60px; border-radius: 14px; border: 1.5px solid var(--border); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.fd-meds button:hover:not(.on) { border-color: #d9bfc8; }
+.fd-meds b { font: 800 13px 'Nunito', sans-serif; }
+.fd-meds button.on { border: 2px solid var(--brand); background: #fdf0f5; }
+.fd-cuenta { margin-top: 18px; display: grid; grid-template-columns: 1fr auto; row-gap: 6px; font: 700 14px 'Nunito', sans-serif; color: var(--label); border-top: 2px dashed #eadccf; padding-top: 12px; }
+.fd-cuenta b { font: 800 15px 'Nunito', sans-serif; color: var(--ink); text-align: right; } .fd-cuenta b.ab { color: #1a8f4d; }
+.fd-cuenta .tt { font: 800 15px 'Nunito', sans-serif; color: var(--ink); padding-top: 6px; border-top: 1.5px solid var(--line); } .fd-cuenta b.tt { font: 800 24px 'Baloo 2', sans-serif; }
+.fd-cuenta b.tt.ok { color: #1a8f4d; }
+.fd-zz { position: absolute; left: 0; right: 0; bottom: -10px; height: 12px; background: linear-gradient(-45deg, transparent 8px, #fffdf8 0) 0 0 / 16px 12px, linear-gradient(45deg, transparent 8px, #fffdf8 0) 0 0 / 16px 12px; }
+.fd-btn { width: 100%; gap: 8px; margin-top: auto; flex: none; }
+.fd-off .fd-rb { opacity: .45; pointer-events: none; }
+.fd-off .fd-btn { background: #e9dfe3 !important; color: var(--muted) !important; box-shadow: none !important; }
+
+/* Fiados en el celular (4 dic, propuesta C del usuario: "La C está chéverazo"): la cabecera con el anillo de cuánto te
+   deben, los botones que filtran por estado y cada fiado en su tarjeta con su anillito. Prefijo fdm-. */
+.fdm-hero { padding-bottom: 16px !important; }
+.fdm-rw { position: relative; width: 168px; height: 168px; margin: 6px auto 0; z-index: 1; }
+.fdm-ring { width: 168px; height: 168px; display: block; }
+.fdm-rin { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
+.fdm-rin small { font: 800 11px 'Nunito', sans-serif; letter-spacing: .8px; opacity: .85; }
+.fdm-rin b { font: 700 24px/1.15 'Baloo 2', sans-serif; }
+.fdm-leg { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; color: #fff; font: 700 12.5px 'Nunito', sans-serif; margin-top: 8px; position: relative; z-index: 1; }
+.fdm-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.fdm-leg i { width: 10px; height: 10px; border-radius: 5px; display: inline-block; }
+.fdm-leg i.v { background: #ff8a80; } .fdm-leg i.w { background: #ffc629; }
+.fdm-search { margin-top: 12px; position: relative; z-index: 1; }
+.fdm-pills { display: flex; gap: 8px; overflow-x: auto; margin: 14px -20px 0 0; padding-right: 20px; scrollbar-width: none; position: relative; z-index: 1; }
+.fdm-pills::-webkit-scrollbar { display: none; }
+.fdm-pills button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; background: rgba(255,255,255,.16); color: #fff; font: 800 14px 'Nunito', sans-serif; display: inline-flex; align-items: center; gap: 6px; }
+.fdm-pills button.on { background: #fff; color: var(--brand); }
+.fdm-pills em { font-style: normal; font-size: 12px; background: rgba(255,255,255,.22); border-radius: 9px; padding: 1px 7px; }
+.fdm-pills button.on em { background: #fde7ef; }
+.fdm-list { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px calc(120px + env(safe-area-inset-bottom)); }
+.fdm-c { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 18px; background: #fff; box-shadow: 0 1px 3px rgba(80,20,40,.06); text-align: left; width: 100%; color: var(--ink); }
+.fdm-c:active { transform: scale(.99); }
+.fdm-cav { position: relative; width: 46px; height: 46px; flex: none; }
+.fdm-mini { width: 46px; height: 46px; display: block; }
+.fdm-arc.bad { stroke: var(--bad); } .fdm-arc.wait { stroke: #e0a100; } .fdm-arc.ok { stroke: var(--ok); }
+.fdm-cav i { position: absolute; inset: 0; display: grid; place-items: center; font: 800 13px 'Nunito', sans-serif; font-style: normal; color: var(--brand); }
+.fdm-cav i.e { color: #8a5a00; }
+.fdm-rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.fdm-r1, .fdm-r2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fdm-r1 b { font: 800 15px 'Nunito', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fdm-r1 strong { font: 800 15.5px 'Nunito', sans-serif; white-space: nowrap; flex: none; }
+.fdm-c.bad .fdm-r1 strong { color: var(--bad); } .fdm-c.ok .fdm-r1 strong { color: var(--muted); }
+.fdm-r2 small { color: var(--muted); font: 600 12.5px 'Nunito', sans-serif; white-space: nowrap; flex: none; }
+.fdm-r2 em { font: 800 12px 'Nunito', sans-serif; font-style: normal; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fdm-c.bad .fdm-r2 em { color: var(--bad); } .fdm-c.wait .fdm-r2 em { color: var(--warn); } .fdm-c.ok .fdm-r2 em { color: var(--ok); }
+
+/* La ventana del fiado y "Recibir abono" en el celular: una hoja desde abajo con el panel de color arriba y el recibo
+   debajo, todo en un solo desplazamiento; el botón queda fijo al pie. */
+.fd-next, .fd-mhead { display: none; }
+@media (max-width: 700px) {
+  .dialog:has(> .fd-two) { max-height: calc(92vh - var(--kb, 0px)); }
+  .dialog:has(> .fd-two) > .dlg-grab { display: block; position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 4; background: rgba(255,255,255,.7); }
+  .fd-two { display: flex; flex-direction: column; max-height: calc(92vh - var(--kb, 0px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .fd-two::-webkit-scrollbar { display: none; }
+  .fd-pan { overflow: visible; flex: none; padding: 26px 18px 20px; }
+  .fd-pan .fd-inca { width: 92px; }
+  .fd-der { overflow: visible; flex: none; gap: 18px; padding: 18px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .fd-btn { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; }
+  /* La cabecera de color queda fija arriba (regla general): quién es, aunque se baje hasta el recibo. */
+  .fd-two .fd-pan > .fd-whoami { position: sticky; top: 0; z-index: 3; margin: -26px -18px 0; padding: 26px 18px 12px; background: linear-gradient(160deg, #f0306e, #e3276a); }
+  /* "¿Quién te abona?": primero se elige al cliente; el recibo sale recién con el cliente elegido. */
+  .fd-der.fd-off { display: none; }
+  /* 2 pasos (4 dic, el usuario: "no bajar para pagar"): primero el panel con "Siguiente", luego el recibo con "‹". */
+  .fd-two.paso-panel > .fd-der { display: none; }
+  .fd-two.paso-recibo > .fd-pan { display: none; }
+  .fd-two.paso-panel .fd-pan:has(> .fd-next) > .fd-inca { display: none; }
+  .fd-two .fd-pan > .fd-next { display: flex; align-items: center; justify-content: center; gap: 4px; flex: none; width: 100%; min-height: 52px; border-radius: 16px; background: #fff; color: var(--brand); font: 800 16.5px 'Nunito', sans-serif; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 6px 18px rgba(80,0,30,.25); }
+  .fd-two.paso-panel .fd-pan { min-height: 100%; }
+  .fd-pan > .fd-gap { flex: 1 0 18px; }
+  .fd-pan:has(> .fd-next) > .fd-sel { margin-bottom: 0; }
+  .fd-two .fd-mhead { display: flex; align-items: center; gap: 10px; flex: none; position: sticky; top: 0; z-index: 3; overflow: hidden; margin: -18px -16px 0; padding: 24px 16px 16px 8px; background: linear-gradient(160deg, #f0306e, #e3276a); color: #fff; }
+  .fd-mhead > :not(.stairs) { position: relative; z-index: 1; }
+  .fd-mhead .stairs { position: absolute; right: 0; bottom: 0; width: 300px; height: 188px; pointer-events: none; }
+  .fd-mback { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 14px; background: transparent; color: #fff; }
+  .fd-mhead .fd-pav { width: 44px; height: 44px; border-radius: 14px; font-size: 16px; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
