@@ -5828,8 +5828,9 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .fd-dos .fd-llevo b { font: 800 14.5px 'Nunito', sans-serif; }
 .fd-dos .fd-llevo small { font: 700 12.5px 'Nunito', sans-serif; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* "Sus abonos": el camino del fiado (una línea con un punto por abono), de hoy arriba hasta el día que se fió abajo. */
-.fd-ab { position: relative; display: flex; flex-direction: column; gap: 4px; margin-bottom: 120px; }
-.fd-ab::before { content: ''; position: absolute; left: 15px; top: 22px; bottom: 22px; border-left: 2px dashed rgba(255,255,255,.45); }
+.fd-ab { margin-bottom: 120px; }
+.fd-ab-in { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.fd-ab-in::before { content: ''; position: absolute; left: 15px; top: 22px; bottom: 22px; border-left: 2px dashed rgba(255,255,255,.45); }
 .fd-ab-i { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px 6px 0; }
 .fd-ab-d { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1; box-shadow: 0 0 0 3px rgba(255,255,255,.9); font: 800 12px 'Nunito', sans-serif; color: #fff; }
 .fd-ab-i.hoy .fd-ab-d { background: #FFC629; width: 20px; height: 20px; margin: 0 6px; box-shadow: 0 0 0 5px rgba(255,198,41,.3); }
@@ -5844,6 +5845,17 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .fd-ab-i.hoy .fd-ab-m { color: #FFC629; font-size: 20px; }
 .fd-ab-i:not(.hoy):not(.ini) { background: rgba(255,255,255,.12); border-radius: 16px; padding-left: 0; margin-left: 0; }
 .fd-ab-none { margin: 4px 0 4px 44px; font: 700 13.5px 'Nunito', sans-serif; opacity: .85; }
+
+/* Muchos abonos o productos (5 dic, el usuario: "todo se estira"): la ventana mide lo del recibo y solo la lista corre por
+   dentro; arriba quedan fijos quién es, "Volver" y el título. */
+@media (min-width: 701px) {
+  .fd-two.fd-lista > .fd-pan { contain: size; overflow: hidden; }
+  .fd-two.fd-lista .fd-ab, .fd-two.fd-lista .fd-its { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin-bottom: 0; scrollbar-width: none; }
+  /* Con la lista corriendo por dentro, los círculos de la línea no se cortan en el borde (5 dic, el usuario). */
+  .fd-two.fd-lista .fd-ab { padding: 6px 0 6px 6px; margin-left: -6px; }
+  /* Amaru ya está en el recibo: aquí taparía lo último de la lista. */
+  .fd-two.fd-lista .fd-pan > .fd-inca { display: none; }
+}
 .fd-back { display: flex; align-items: center; gap: 6px; min-height: 40px; color: #fff; font: 800 14px 'Nunito', sans-serif; margin-top: 12px; align-self: flex-start; padding: 0 12px 0 6px; border-radius: 20px; background: rgba(255,255,255,.14); }
 .fd-its { border-radius: 16px; background: rgba(255,255,255,.12); padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 120px; }
 .fd-its div { display: flex; justify-content: space-between; gap: 12px; font: 700 14px 'Nunito', sans-serif; } .fd-its b { font: 800 14.5px 'Nunito', sans-serif; white-space: nowrap; }
@@ -5891,9 +5903,9 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .fd-meds b { font: 800 13px 'Nunito', sans-serif; }
 .fd-meds button.on { border: 2px solid var(--brand); background: #fdf0f5; }
 .fd-cuenta { margin-top: 18px; display: grid; grid-template-columns: 1fr auto; row-gap: 6px; font: 700 14px 'Nunito', sans-serif; color: var(--label); border-top: 2px dashed #eadccf; padding-top: 12px; }
-.fd-cuenta b { font: 800 15px 'Nunito', sans-serif; color: var(--ink); text-align: right; } .fd-cuenta b.ab { color: #1a8f4d; }
+.fd-cuenta b { font: 800 15px 'Nunito', sans-serif; color: var(--ink); text-align: right; } .fd-cuenta b.ab { color: var(--ok); }
 .fd-cuenta .tt { font: 800 15px 'Nunito', sans-serif; color: var(--ink); padding-top: 6px; border-top: 1.5px solid var(--line); } .fd-cuenta b.tt { font: 800 24px 'Baloo 2', sans-serif; }
-.fd-cuenta b.tt.ok { color: #1a8f4d; }
+.fd-cuenta b.tt.ok { color: var(--ok); }
 .fd-zz { position: absolute; left: 0; right: 0; bottom: -10px; height: 12px; background: linear-gradient(-45deg, transparent 8px, #fffdf8 0) 0 0 / 16px 12px, linear-gradient(45deg, transparent 8px, #fffdf8 0) 0 0 / 16px 12px; }
 .fd-btn { width: 100%; gap: 8px; margin-top: auto; flex: none; }
 .fd-off .fd-rb { opacity: .45; pointer-events: none; }
@@ -5937,7 +5949,7 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 
 /* La ventana del fiado y "Recibir abono" en el celular: una hoja desde abajo con el panel de color arriba y el recibo
    debajo, todo en un solo desplazamiento; el botón queda fijo al pie. */
-.fd-next, .fd-mhead { display: none; }
+.fd-pie, .fd-mhead { display: none; }
 @media (max-width: 700px) {
   .dialog:has(> .fd-two) { max-height: calc(92vh - var(--kb, 0px)); }
   .dialog:has(> .fd-two) > .dlg-grab { display: block; position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 4; background: rgba(255,255,255,.7); }
@@ -5948,18 +5960,32 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
   .fd-der { overflow: visible; flex: none; gap: 18px; padding: 18px 16px calc(14px + env(safe-area-inset-bottom)); }
   .fd-btn { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; }
   /* La cabecera de color queda fija arriba (regla general): quién es, aunque se baje hasta el recibo. */
-  .fd-two .fd-pan > .fd-whoami { position: sticky; top: 0; z-index: 3; margin: -26px -18px 0; padding: 26px 18px 12px; background: linear-gradient(160deg, #f0306e, #e3276a); }
+  .fd-two .fd-pan > .fd-whoami { position: sticky; top: 0; z-index: 3; margin: -26px -18px 0; padding: 26px 18px 12px; }
   /* "¿Quién te abona?": primero se elige al cliente; el recibo sale recién con el cliente elegido. */
   .fd-der.fd-off { display: none; }
   /* 2 pasos (4 dic, el usuario: "no bajar para pagar"): primero el panel con "Siguiente", luego el recibo con "‹". */
   .fd-two.paso-panel > .fd-der { display: none; }
   .fd-two.paso-recibo > .fd-pan { display: none; }
-  .fd-two.paso-panel .fd-pan:has(> .fd-next) > .fd-inca { display: none; }
-  .fd-two .fd-pan > .fd-next { display: flex; align-items: center; justify-content: center; gap: 4px; flex: none; width: 100%; min-height: 52px; border-radius: 16px; background: #fff; color: var(--brand); font: 800 16.5px 'Nunito', sans-serif; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 6px 18px rgba(80,0,30,.25); }
+  .fd-two.paso-panel .fd-pan:has(> .fd-pie) > .fd-inca { display: none; }
+  /* El pie de "Siguiente" (5 dic, el usuario: "tiene que tener siquiera un pie de página… que no se vea flotante"; eligió
+     el B en el color 1): fijo abajo, del mismo rosado que la cabecera; a la izquierda las cuotas que paga, a la derecha
+     el botón blanco. En el celular el fondo de la hoja va liso, sin degradado (el usuario: "no debe ser degradado"). */
+  .fd-two .fd-pan { background: var(--brand); }
+  .fd-two .fd-pan > .fd-whoami, .fd-two .fd-mhead { background: #D81B60; }
+  /* Liso, sin degradado, los textos chicos van blanco entero para leerse bien (WCAG 1.4.3, 4.5 a 1). */
+  .fd-two .fd-pan small:not(.on small), .fd-two .fd-pan .fd-lab { color: #fff; opacity: 1; }
+  .fd-two .fd-srch { background: rgba(255,255,255,.1); } .fd-two .fd-srch:focus-within { background: rgba(255,255,255,.14); }
+  .fd-two .fd-camb { background: #fff; color: var(--brand); }
+  .fd-two .fd-rep.nada { opacity: 1; } .fd-two .fd-rep.nada > :not(.fd-t) { opacity: .6; }
+  .fd-two .fd-pan > .fd-pie { display: flex; align-items: center; gap: 12px; flex: none; position: sticky; bottom: 0; z-index: 2; margin: 0 -18px -20px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: #D81B60; box-shadow: 0 -8px 20px rgba(60,0,25,.22); }
+  .fd-pie > .fd-sel { flex: 1; min-width: 0; margin: 0; align-items: flex-start; }
+  .fd-pie > .fd-sel > .ic { display: none; }
+  .fd-pie > .fd-next { flex: 1; gap: 4px; background: #fff; color: var(--brand); box-shadow: none; }
+  .fd-pie > .fd-sel + .fd-next { flex: none; width: auto; padding: 0 22px; }
   .fd-two.paso-panel .fd-pan { min-height: 100%; }
   .fd-pan > .fd-gap { flex: 1 0 18px; }
-  .fd-pan:has(> .fd-next) > .fd-sel { margin-bottom: 0; }
-  .fd-two .fd-mhead { display: flex; align-items: center; gap: 10px; flex: none; position: sticky; top: 0; z-index: 3; overflow: hidden; margin: -18px -16px 0; padding: 24px 16px 16px 8px; background: linear-gradient(160deg, #f0306e, #e3276a); color: #fff; }
+  .fd-pan:has(> .fd-pie) > .fd-sel, .fd-pan:has(> .fd-pie) > .fd-path { margin-bottom: 0; }
+  .fd-two .fd-mhead { display: flex; align-items: center; gap: 10px; flex: none; position: sticky; top: 0; z-index: 3; overflow: hidden; margin: -18px -16px 0; padding: 24px 16px 16px 8px; color: #fff; }
   .fd-mhead > :not(.stairs) { position: relative; z-index: 1; }
   .fd-mhead .stairs { position: absolute; right: 0; bottom: 0; width: 300px; height: 188px; pointer-events: none; }
   .fd-mback { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 14px; background: transparent; color: #fff; }
