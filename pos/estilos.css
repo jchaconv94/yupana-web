@@ -5822,6 +5822,28 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .fd-coin.on { background: #fff; color: var(--ink); box-shadow: 0 8px 20px rgba(60,0,20,.3); } .fd-coin.on .fd-cc { background: var(--brand); color: #fff; box-shadow: none; } .fd-coin.on small { color: var(--label); font-weight: 800; opacity: 1; }
 .fd-sel { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: #FFC629; } .fd-sel span { display: flex; flex-direction: column; color: #fff; } .fd-sel b { font: 800 15px 'Nunito', sans-serif; } .fd-sel small { font: 700 12.5px 'Nunito', sans-serif; opacity: .9; }
 /* Lo que llevó (al tocar el botón). */
+.fd-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.fd-dos .fd-llevo { margin-top: 0; min-height: 56px; padding: 0 8px 0 12px; gap: 8px; }
+.fd-dos .fd-llevo span { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.fd-dos .fd-llevo b { font: 800 14.5px 'Nunito', sans-serif; }
+.fd-dos .fd-llevo small { font: 700 12.5px 'Nunito', sans-serif; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "Sus abonos": el camino del fiado (una línea con un punto por abono), de hoy arriba hasta el día que se fió abajo. */
+.fd-ab { position: relative; display: flex; flex-direction: column; gap: 4px; margin-bottom: 120px; }
+.fd-ab::before { content: ''; position: absolute; left: 15px; top: 22px; bottom: 22px; border-left: 2px dashed rgba(255,255,255,.45); }
+.fd-ab-i { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px 6px 0; }
+.fd-ab-d { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1; box-shadow: 0 0 0 3px rgba(255,255,255,.9); font: 800 12px 'Nunito', sans-serif; color: #fff; }
+.fd-ab-i.hoy .fd-ab-d { background: #FFC629; width: 20px; height: 20px; margin: 0 6px; box-shadow: 0 0 0 5px rgba(255,198,41,.3); }
+.fd-ab-i.hoy.ok .fd-ab-d { background: var(--ok); color: #fff; box-shadow: 0 0 0 5px rgba(255,255,255,.25); }
+.fd-ab-i.ini .fd-ab-d { background: #fff; color: var(--brand); }
+.fd-ab-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fd-ab-t b { font: 800 14.5px 'Nunito', sans-serif; }
+.fd-ab-t small { font: 700 12.5px 'Nunito', sans-serif; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.fd-ab-r { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; } .fd-ab-r small { font: 700 12px 'Nunito', sans-serif; opacity: .85; white-space: nowrap; }
+.fd-ab-m { font: 700 17px 'Baloo 2', sans-serif; white-space: nowrap; }
+.fd-ab-i.hoy .fd-ab-m { color: #FFC629; font-size: 20px; }
+.fd-ab-i:not(.hoy):not(.ini) { background: rgba(255,255,255,.12); border-radius: 16px; padding-left: 0; margin-left: 0; }
+.fd-ab-none { margin: 4px 0 4px 44px; font: 700 13.5px 'Nunito', sans-serif; opacity: .85; }
 .fd-back { display: flex; align-items: center; gap: 6px; min-height: 40px; color: #fff; font: 800 14px 'Nunito', sans-serif; margin-top: 12px; align-self: flex-start; padding: 0 12px 0 6px; border-radius: 20px; background: rgba(255,255,255,.14); }
 .fd-its { border-radius: 16px; background: rgba(255,255,255,.12); padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 120px; }
 .fd-its div { display: flex; justify-content: space-between; gap: 12px; font: 700 14px 'Nunito', sans-serif; } .fd-its b { font: 800 14.5px 'Nunito', sans-serif; white-space: nowrap; }
