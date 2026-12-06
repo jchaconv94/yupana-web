@@ -6021,6 +6021,21 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
   .mtop .ham { margin-right: -8px; }
   .mtop .lh-title { letter-spacing: .4px; }
 }
+
+/* Abono por aprobar (6 dic, aprobado: B con la campanita): la franja del dueño y el abono punteado en "Sus abonos". */
+.fd-revband { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 4px; padding: 12px 14px; border-radius: 16px; background: #fff4dc;
+  color: #6b3f00; font: 700 13.5px/1.4 'Nunito', sans-serif; }
+.fd-revband b { font-weight: 900; }
+.fd-rev-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.fd-rev-si, .fd-rev-no { min-height: 40px; padding: 0 16px; border-radius: 20px; font: 900 14px 'Nunito', sans-serif; }
+.fd-rev-si { background: var(--brand); color: #fff; }
+.fd-rev-no { color: #8a4a00; }
+.fd-rev-si:disabled, .fd-rev-no:disabled { opacity: .6; }
+.fd-ab-i.fd-ab-rev { border: 2px dashed rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .06); }
+.fd-rev-chip { display: inline-block; margin-top: 4px; padding: 2px 9px; border-radius: 10px; background: #ffe9b8; color: #7a4a00; font: 900 12px 'Nunito', sans-serif; }
+/* Campanita (6 dic, el usuario): una línea gris entre aviso y aviso, en la computadora y en el celular. */
+.bellmenu .bi + .bi, .bellsheet .bi + .bi { border-top: 1px solid #e4e0e2; }
+.bellsheet .bi { border-radius: 0; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
