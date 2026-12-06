@@ -3938,6 +3938,9 @@ th.r .th-sort { flex-direction: row-reverse; }
 .sheet-body > .av > .av-acts {
   position: sticky; bottom: -18px; z-index: 3; background: #fff; margin-bottom: -18px; padding-bottom: 18px; }
 .sheet-body > .av > .av-acts { bottom: -16px; margin-bottom: -16px; padding-bottom: 16px; }
+/* "Agregar productos" de Compras (6 dic, el usuario: el botón salía cortado abajo): su ventana no tiene relleno y el pie ya
+   queda fijo dentro de ella (`.cpp-dlg` en columna), así que no se baja los 18 px de la regla de arriba. */
+.dialog .cpp-dlg > .cpp-foot { position: static; margin-bottom: 0; }
 /* La descripción corta del producto (23 nov): entre paréntesis, chica y sin negrita, para que se distinga del nombre. */
 .pdesc { font-weight: 600; font-size: .82em; color: var(--muted); letter-spacing: 0; }
 .vx-tile .pdesc, .ptile .pdesc { display: inline; }
@@ -5783,7 +5786,6 @@ button.mp-row { cursor: pointer; }
 .fd-two { display: grid; grid-template-columns: 380px 1fr; max-height: min(760px, calc(100vh - 48px)); }
 .fd-pan { position: relative; overflow: hidden auto; background: var(--aurora); color: #fff; padding: 24px 22px 22px; display: flex; flex-direction: column; scrollbar-width: none; }
 .fd-pan::-webkit-scrollbar { display: none; }
-.fd-pan .stairs { position: absolute; right: 0; bottom: 0; width: 320px; height: 200px; pointer-events: none; }
 .fd-pan > :not(.stairs):not(.fd-inca) { position: relative; z-index: 1; }
 .fd-inca { position: absolute; right: 10px; bottom: 0; width: 108px; z-index: 0; pointer-events: none; }
 .fd-whoami { display: flex; align-items: center; gap: 12px; }
@@ -5856,7 +5858,9 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
   /* Amaru ya está en el recibo: aquí taparía lo último de la lista. */
   .fd-two.fd-lista .fd-pan > .fd-inca { display: none; }
 }
-.fd-back { display: flex; align-items: center; gap: 6px; min-height: 40px; color: #fff; font: 800 14px 'Nunito', sans-serif; margin-top: 12px; align-self: flex-start; padding: 0 12px 0 6px; border-radius: 20px; background: rgba(255,255,255,.14); }
+/* La flecha de volver de la ventana del fiado (6 dic): al lado de las iniciales, como en toda cabecera. */
+.fd-atras { width: 48px; height: 48px; margin: 0 -6px 0 -8px; border-radius: 24px; display: grid; place-items: center; color: #fff; flex: none; }
+.fd-atras:hover { background: rgba(255,255,255,.16); }
 .fd-its { border-radius: 16px; background: rgba(255,255,255,.12); padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 120px; }
 .fd-its div { display: flex; justify-content: space-between; gap: 12px; font: 700 14px 'Nunito', sans-serif; } .fd-its b { font: 800 14.5px 'Nunito', sans-serif; white-space: nowrap; }
 .fd-its .fd-itt { border-top: 1.5px dashed rgba(255,255,255,.4); padding-top: 8px; margin-top: 2px; } .fd-itt b { font: 800 19px 'Baloo 2', sans-serif !important; }
@@ -5990,6 +5994,32 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
   .fd-mhead .stairs { position: absolute; right: 0; bottom: 0; width: 300px; height: 188px; pointer-events: none; }
   .fd-mback { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 14px; background: transparent; color: #fff; }
   .fd-mhead .fd-pav { width: 44px; height: 44px; border-radius: 14px; font-size: 16px; }
+}
+/* Fiado que pasó el tope (6 dic, aprobado con fotos): la etiqueta ámbar junto a la fecha (tabla y tarjeta del celular)
+   y la franja de la ventana del fiado con quién lo fió y por cuánto. */
+.fd-tope { margin-left: 6px; padding: 1px 7px; vertical-align: middle; white-space: nowrap; }
+.fd-topeband { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: #fff4dc;
+  color: #6b3f00; font: 800 13px/1.35 'Nunito', sans-serif; }
+.fd-topeband > .ic { flex: none; color: #9a5b00; }
+.fd-topeband b { font-weight: 900; white-space: nowrap; }
+/* En la tarjeta del celular solo el triangulito (no empuja "Paga el…" fuera de la tarjeta en 320 px); lo dice la ventana. */
+.fdm-r2 .fd-tope { padding: 2px 5px; }
+.fdm-r2 .fd-tope-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* La campanita del celular (6 dic, el usuario eligió la B): arriba a la derecha en todas las pantallas; los avisos en una hoja. */
+.mtop-act.bellcel { position: relative; }
+.bellcel .dot { position: absolute; top: 7px; right: 8px; width: 10px; height: 10px; border-radius: 5px; background: #e53935; border: 2px solid #fff; }
+.bellsheet { padding: 6px 0 10px; }
+.bellsheet .bi { display: flex; align-items: center; gap: 12px; padding: 12px 18px; min-height: 60px; width: 100%; text-align: left; border-radius: 14px; }
+.bellsheet .bi:active { background: #fff5f8; }
+.bellsheet .bi b { font-size: 15px; font-weight: 900; display: block; }
+.bellsheet .grow > span { font-size: 13px; color: var(--muted); font-weight: 700; }
+.bellsheet .ai.rv-ai { background: #fff4dc; color: #9a5b00; }
+/* Celular angosto (320 px) con la campanita y 2 botones más (Productos): todo entra sin achicar letras ni botones. */
+@media (max-width: 360px) {
+  .mtop { gap: 4px; }
+  .mtop .ham { margin-right: -8px; }
+  .mtop .lh-title { letter-spacing: .4px; }
 }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
