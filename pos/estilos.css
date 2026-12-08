@@ -276,8 +276,8 @@ mark { background: #fff1c7; color: inherit; border-radius: 4px; padding: 0 2px; 
 .linkish { color: #fff; display: inline-block; }
 .pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28);
   border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800; color: #fff; min-height: 34px; }
-.circle { width: 40px; height: 40px; border-radius: 20px; background: rgba(255, 255, 255, .18); display: flex; align-items: center; justify-content: center;
-  font-size: 20px; color: #fff; flex: none; }
+.circle { width: 34px; height: 34px; border-radius: 17px; background: rgba(255, 255, 255, .18); display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #fff; flex: none; }
 .circle:disabled { opacity: .4; cursor: default; }
 .hfil { display: flex; justify-content: center; gap: 14px; margin-top: 16px; font-weight: 800; font-size: 14.5px; position: relative; z-index: 1; }
 .hfil button { opacity: .82; padding-bottom: 6px; border-bottom: 3px solid transparent; display: flex; align-items: center; gap: 5px; color: #fff;
@@ -1108,7 +1108,7 @@ html:has(.mpage.with-cart) { scroll-padding-bottom: 110px; }
 @media (max-width: 899px) {
   .ic2 { width: 48px; height: 48px; margin: -3px -6px; padding: 0 6px; }
   .ham { width: 48px; height: 48px; margin: -3px -12px -3px 0; }
-  .circle { width: 48px; height: 48px; margin: -4px; padding: 4px; border-radius: 24px; background-clip: content-box; }
+  .circle { width: 48px; height: 48px; margin: -7px; padding: 7px; border-radius: 24px; background-clip: content-box; }
   .hfil button { padding-top: 19px; margin-top: -19px; }
   .cats { margin-top: 0; }
   .cats button { padding-top: 14px; min-height: 48px; }
@@ -6185,6 +6185,10 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 @media (prefers-reduced-motion: reduce) {
   .rp-line, .rp-prev, .rp-area, .rp-hc, .rp-donut, .rp-track i, .rp-bar { animation: none; }
 }
+
+/* Reportes en el celular (8 dic, el usuario: "dales más espacio"): Día · Semana · Mes · Año de 52 px o más de ancho. */
+.rp-ptabs { gap: 6px; }
+.rp-ptabs button { min-width: 52px; justify-content: center; padding-left: 8px; padding-right: 8px; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
