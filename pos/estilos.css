@@ -5876,13 +5876,14 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .fd-clis .fd-t b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fd-clis .fd-a { font-size: 16px; }
 .fd-none { font: 700 14px 'Nunito', sans-serif; opacity: .9; padding: 8px 4px; }
 /* Nadie te debe (8 dic, propuesta B del usuario): Amaru celebra con papelitos, "¡Cuentas claras!" y lo abonado. */
-.fd-vacio { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 4px; }
+.fd-vacio { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 48px; }
 .fd-vacio img { position: relative; width: 150px; height: auto; animation: fd-hurra .5s ease-out both; }
 .fd-vacio h4 { margin: 8px 0 0; font: 800 30px/1 'Baloo 2', sans-serif; color: #fff; }
 .fd-vacio p { margin: 6px 0 0; font: 700 15px 'Nunito', sans-serif; opacity: .92; }
 .fd-chip { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 8px 14px; font: 700 14px 'Nunito', sans-serif; }
 .fd-chip b { color: #FFC629; font-weight: 800; }
-.fd-confeti { position: absolute; inset: 0 0 auto; height: 170px; pointer-events: none; }
+.fd-confeti { position: absolute; inset: 44px 0 auto; height: 170px; pointer-events: none; }
+.fd-path:has(> .fd-vacio) { margin-bottom: 0; }
 .fd-confeti i { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: #FFC629; animation: fd-cae .7s ease-out both; }
 .fd-confeti i:nth-child(1) { left: calc(50% - 160px + 258px); top: 6px; transform: rotate(0deg); animation-delay: 0.00s; background: #fff; border-radius: 50%; }
 .fd-confeti i:nth-child(2) { left: calc(50% - 160px + 10px); top: 40px; transform: rotate(29deg); animation-delay: 0.07s; }
