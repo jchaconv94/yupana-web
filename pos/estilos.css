@@ -2772,7 +2772,7 @@ button.field.selfield { width: 100%; text-align: left; cursor: pointer; }
 .av-no:hover { background: var(--field); }
 .av-si { color: #fff; }
 .av-si.av-peligro { background: var(--bad); box-shadow: 0 8px 18px rgba(179, 38, 30, .28); }
-.av-si.av-aviso { background: #b26a00; box-shadow: 0 8px 18px rgba(178, 106, 0, .28); }
+.av-si.av-aviso { background: #9a5b00; box-shadow: 0 8px 18px rgba(154, 91, 0, .28); }
 .av-si.av-exito { background: var(--ok); box-shadow: 0 8px 18px rgba(27, 107, 53, .25); }
 .av-si.av-info { background: var(--button); box-shadow: 0 8px 18px rgba(194, 24, 91, .3); }
 .av-si:hover { filter: brightness(1.06); }
