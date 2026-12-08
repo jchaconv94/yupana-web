@@ -5875,6 +5875,32 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .fd-ini { font-size: 12px; background: rgba(255,255,255,.2); box-shadow: none; width: 34px; height: 34px; border-radius: 17px; }
 .fd-clis .fd-t b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fd-clis .fd-a { font-size: 16px; }
 .fd-none { font: 700 14px 'Nunito', sans-serif; opacity: .9; padding: 8px 4px; }
+/* Nadie te debe (8 dic, propuesta B del usuario): Amaru celebra con papelitos, "¡Cuentas claras!" y lo abonado. */
+.fd-vacio { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 4px; }
+.fd-vacio img { position: relative; width: 150px; height: auto; animation: fd-hurra .5s ease-out both; }
+.fd-vacio h4 { margin: 8px 0 0; font: 800 30px/1 'Baloo 2', sans-serif; color: #fff; }
+.fd-vacio p { margin: 6px 0 0; font: 700 15px 'Nunito', sans-serif; opacity: .92; }
+.fd-chip { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 8px 14px; font: 700 14px 'Nunito', sans-serif; }
+.fd-chip b { color: #FFC629; font-weight: 800; }
+.fd-confeti { position: absolute; inset: 0 0 auto; height: 170px; pointer-events: none; }
+.fd-confeti i { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: #FFC629; animation: fd-cae .7s ease-out both; }
+.fd-confeti i:nth-child(1) { left: calc(50% - 160px + 258px); top: 6px; transform: rotate(0deg); animation-delay: 0.00s; background: #fff; border-radius: 50%; }
+.fd-confeti i:nth-child(2) { left: calc(50% - 160px + 10px); top: 40px; transform: rotate(29deg); animation-delay: 0.07s; }
+.fd-confeti i:nth-child(3) { left: calc(50% - 160px + 290px); top: 18px; transform: rotate(58deg); animation-delay: 0.14s; }
+.fd-confeti i:nth-child(4) { left: calc(50% - 160px + 40px); top: 84px; transform: rotate(87deg); animation-delay: 0.21s; background: #fff; }
+.fd-confeti i:nth-child(5) { left: calc(50% - 160px + 300px); top: 64px; transform: rotate(116deg); animation-delay: 0.28s; border-radius: 50%; }
+.fd-confeti i:nth-child(6) { left: calc(50% - 160px + 70px); top: 10px; transform: rotate(145deg); animation-delay: 0.35s; }
+.fd-confeti i:nth-child(7) { left: calc(50% - 160px + 240px); top: 104px; transform: rotate(174deg); animation-delay: 0.42s; background: #fff; }
+.fd-confeti i:nth-child(8) { left: calc(50% - 160px + 14px); top: 118px; transform: rotate(203deg); animation-delay: 0.00s; }
+.fd-confeti i:nth-child(9) { left: calc(50% - 160px + 276px); top: 140px; transform: rotate(232deg); animation-delay: 0.07s; border-radius: 50%; }
+.fd-confeti i:nth-child(10) { left: calc(50% - 160px + 54px); top: 150px; transform: rotate(261deg); animation-delay: 0.14s; background: #fff; }
+.fd-confeti i:nth-child(11) { left: calc(50% - 160px + 262px); top: 36px; transform: rotate(290deg); animation-delay: 0.21s; }
+.fd-confeti i:nth-child(12) { left: calc(50% - 160px + 84px); top: 60px; transform: rotate(319deg); animation-delay: 0.28s; }
+.fd-confeti i:nth-child(13) { left: calc(50% - 160px + 306px); top: 112px; transform: rotate(348deg); animation-delay: 0.35s; background: #fff; border-radius: 50%; }
+.fd-confeti i:nth-child(14) { left: calc(50% - 160px + 28px); top: 8px; transform: rotate(377deg); animation-delay: 0.42s; }
+@keyframes fd-hurra { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+@keyframes fd-cae { from { opacity: 0; translate: 0 -24px; } }
+@media (prefers-reduced-motion: reduce) { .fd-vacio img, .fd-confeti i { animation: none; } }
 /* Así se reparte. */
 .fd-rep { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px 8px 10px; border-radius: 16px; background: rgba(255,255,255,.12); }
 .fd-rep .fd-t b { font-size: 14px; } .fd-rep .fd-t small { font-size: 12.5px; }
@@ -6036,6 +6062,128 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 /* Campanita (6 dic, el usuario): una línea gris entre aviso y aviso, en la computadora y en el celular. */
 .bellmenu .bi + .bi, .bellsheet .bi + .bi { border-top: 1px solid #e4e0e2; }
 .bellsheet .bi { border-radius: 0; }
+
+/* ===== Reportes (8 dic, propuesta A "El pulso" aprobada; prefijo rp-): los 4 números, lo vendido cada día contra el
+   período de antes, ¿cuándo vendes más?, cómo te pagaron y lo más vendido. Todo se toca y abre su vista. ===== */
+.rp-kpis.pl-strip:not(.compact) { margin: 0; }
+.rp-kpis .pl-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-kn { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; row-gap: 0; }
+.rp-chg { font: 900 12.5px 'Nunito', sans-serif; white-space: nowrap; }
+.rp-chg.up { color: var(--ok); }
+.rp-chg.dn { color: var(--bad); }
+.rp-row { display: grid; gap: 16px; }
+.rp-row > * { min-width: 0; margin: 0; }
+.rp-row1 { grid-template-columns: minmax(0, 1.7fr) minmax(330px, 1fr); }
+.rp-row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.rp-row3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1180px) { .rp-row1 { grid-template-columns: minmax(0, 1fr); } }
+.rp-card { padding: 18px 20px; }
+.rp-cap { margin: 0; font: 900 12px 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--label); }
+.rp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.rp-card > .rp-cap { margin-bottom: 12px; }
+.rp-note { font: 800 12px 'Nunito', sans-serif; color: var(--muted); }
+.rp-legend { display: flex; gap: 14px; font: 800 12px 'Nunito', sans-serif; color: var(--muted); }
+.rp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.rp-legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid #D81B60; border-radius: 2px; }
+.rp-legend i.prev { border-top: 2px dashed #B9A3AC; }
+/* El gráfico de lo vendido: área con su línea que se dibuja sola; la del período de antes, punteada. */
+.rp-pulse { position: relative; cursor: pointer; touch-action: pan-y; border-radius: 12px; outline-offset: 4px; }
+.rp-pulse svg { display: block; overflow: visible; }
+.rp-gl { stroke: #F1E7EB; stroke-width: 1; }
+.rp-yl, .rp-xl { font: 700 11px 'Nunito', sans-serif; fill: var(--label); }
+.rp-vl { font: 900 11.5px 'Nunito', sans-serif; fill: var(--ink); }
+.rp-prev { fill: none; stroke: #B9A3AC; stroke-width: 2; stroke-dasharray: 5 5; animation: rp-fade .8s .2s both; }
+.rp-area { animation: rp-fade .9s .35s both; }
+.rp-line { fill: none; stroke: #D81B60; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: rp-draw 1.1s cubic-bezier(.3, .7, .2, 1) both; }
+.rp-cross { stroke: #D81B60; stroke-opacity: .35; stroke-dasharray: 3 3; }
+.rp-dot { fill: #D81B60; stroke: #fff; stroke-width: 3; }
+@keyframes rp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rp-fade { from { opacity: 0; } }
+.rp-tip { position: absolute; transform: translate(-50%, -100%); background: #2A1F24; color: #fff; border-radius: 12px; padding: 9px 12px; font: 700 12.5px 'Nunito', sans-serif; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); white-space: nowrap; pointer-events: none; display: flex; flex-direction: column; gap: 1px; z-index: 2; }
+.rp-tip span { opacity: .8; }
+.rp-tip b { font: 800 16px 'Baloo 2', sans-serif; }
+.rp-tip em { font-style: normal; font-weight: 900; }
+.rp-tip em.up { color: #7CE0A9; }
+.rp-tip em.dn { color: #FFA3AE; }
+.rp-tip::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #2A1F24; }
+/* ¿Cuándo vendes más?: los cuadritos aparecen uno tras otro. */
+.rp-heat { display: grid; gap: 3px; align-items: center; border-radius: 10px; outline-offset: 4px; }
+.rp-hh { font: 700 10.5px 'Nunito', sans-serif; color: var(--label); text-align: center; }
+.rp-hd { font: 800 11px 'Nunito', sans-serif; color: var(--label); }
+.rp-hc { display: block; height: 22px; border-radius: 5px; cursor: pointer; animation: rp-pop .35s both; transition: transform .12s; }
+.rp-hc:hover, .rp-hc.on { transform: scale(1.12); box-shadow: 0 0 0 2px #2A1F24; }
+.rp-hc.best { box-shadow: 0 0 0 2px #2A1F24; }
+@keyframes rp-pop { from { opacity: 0; transform: scale(.6); } }
+.rp-amaru { display: flex; gap: 10px; align-items: center; margin-top: 16px; }
+.rp-amaru img { width: 66px; height: auto; flex: none; }
+.rp-bubble { margin: 0; background: #fff; border-radius: 16px; padding: 10px 14px; font: 800 13.5px/1.35 'Nunito', sans-serif; color: var(--ink); box-shadow: 0 2px 10px rgba(120, 20, 60, .13); }
+.rp-bubble b { color: var(--brand); }
+/* Cómo te pagaron. */
+.rp-pay { display: flex; gap: 20px; align-items: center; }
+.rp-donut { flex: none; overflow: visible; animation: rp-spin .9s cubic-bezier(.3, .7, .2, 1) both; }
+.rp-donut path, .rp-donut circle + circle { cursor: pointer; transition: stroke-width .15s; }
+.rp-donut path:hover { stroke-width: 30; }
+@keyframes rp-spin { from { opacity: 0; transform: rotate(-90deg) scale(.85); } }
+.rp-dl { font: 700 12px 'Nunito', sans-serif; fill: var(--label); }
+.rp-dv { font: 800 18px 'Baloo 2', sans-serif; fill: var(--ink); }
+.rp-plist { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rp-prow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 6px; border-radius: 12px; text-align: left; color: var(--ink); font: 800 14px 'Nunito', sans-serif; }
+.rp-prow + .rp-prow { border-top: 1px solid var(--line); border-radius: 0; }
+.rp-prow:hover { background: #fdf3f7; }
+.rp-pn { flex: 1; min-width: 0; }
+.rp-prow b { font-weight: 800; white-space: nowrap; }
+.rp-pp { width: 44px; text-align: right; color: var(--muted); font-weight: 800; }
+/* Lo más vendido. */
+.rp-trow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 4px; text-align: left; color: var(--ink); border-radius: 12px; }
+.rp-trow + .rp-trow { border-top: 1px solid var(--line); border-radius: 0; }
+.rp-trow:hover { background: #fdf3f7; }
+.rp-tmain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.rp-tline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rp-tline b { font: 800 14.5px 'Nunito', sans-serif; }
+.rp-tline b:first-child { min-width: 0; }
+.rp-tline b:last-child { white-space: nowrap; }
+.rp-tline small { font: 900 12px 'Nunito', sans-serif; white-space: nowrap; }
+.rp-tline small.ok { color: var(--ok); }
+.rp-tline small.bad { color: var(--bad); }
+.rp-track { flex: 1; min-width: 40px; height: 8px; border-radius: 4px; background: #F6E9EE; overflow: hidden; }
+.rp-track i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #E0306F, #C2185B); transform-origin: left; animation: rp-grow .8s cubic-bezier(.3, .7, .2, 1) both; }
+@keyframes rp-grow { from { transform: scaleX(0); } }
+/* La vista que se abre al tocar. */
+.rp-hico { width: 48px; height: 48px; border-radius: 16px; background: rgba(255, 255, 255, .2); display: inline-flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .85); }
+.mb.rp-hmb { width: 48px; height: 48px; border-radius: 16px; font-size: 20px; flex: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .85); }
+.rp-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rp-mini > div { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(122, 10, 54, .06), 0 0 0 1px var(--line); min-width: 0; }
+.rp-mini small { display: block; font: 900 11px 'Nunito', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--label); }
+.rp-mini b { display: block; font: 800 20px/1.2 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-lead { margin: 0 0 6px; font: 800 13px 'Nunito', sans-serif; color: var(--brand); }
+.rp-bars { margin: 4px 0 8px; }
+.rp-bars svg { display: block; overflow: visible; }
+.rp-bar { fill: #F2B8CC; transform-box: fill-box; transform-origin: bottom; animation: rp-rise .6s cubic-bezier(.3, .7, .2, 1) both; }
+.rp-bar.peak { fill: #D81B60; }
+@keyframes rp-rise { from { transform: scaleY(0); } }
+.rp-srow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 0; text-align: left; color: var(--ink); font: 800 14px 'Nunito', sans-serif; }
+.rp-srow + .rp-srow { border-top: 1px solid var(--line); }
+.rp-srow .rp-track { max-width: 110px; }
+.rp-srow > b { white-space: nowrap; min-width: 64px; text-align: right; }
+.rp-sn { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rp-sn small { font: 700 12.5px 'Nunito', sans-serif; color: var(--muted); }
+.rp-ini { width: 30px; height: 30px; border-radius: 15px; background: var(--field); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; font: 900 11.5px 'Nunito', sans-serif; flex: none; }
+.rp-ini.g { background: #ffc629; color: #5a3a00; }
+.rp-link { min-height: 48px; border-radius: 10px; }
+.rp-link:hover { background: #fdf3f7; }
+/* En el celular: los números de 2 en 2 debajo del color; todo en una columna. */
+.rp-mbody > .pl-strip.rp-kpis { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; gap: 10px; margin: 0; }
+.rp-mbody .pl-stat { padding: 12px; gap: 10px; align-items: flex-start; }
+.rp-mbody .pl-ico { width: 34px; height: 34px; border-radius: 11px; }
+.rp-mbody .pl-txt b { font-size: 19px; }
+.rp-mbody .pl-txt small { white-space: normal; font-size: 12px; line-height: 1.2; }
+.rp-mbody .rp-card { padding: 16px; }
+.rp-mbody .rp-pay { flex-direction: column; align-items: stretch; }
+.rp-mbody .rp-donut { align-self: center; }
+.rp-mbody .rp-hc { height: 18px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .rp-line, .rp-prev, .rp-area, .rp-hc, .rp-donut, .rp-track i, .rp-bar { animation: none; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
