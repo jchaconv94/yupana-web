@@ -993,6 +993,13 @@ td b { font-weight: 800; white-space: nowrap; }
   .print-area { display: block; max-width: 80mm; margin: 0 auto; }
   .print-area .ticket { box-shadow: none; padding: 0; color: #000; }
 }
+/* Ticket de 58 mm (9 dic): lo elige cada computadora en Ajustes › Impresión; la hoja de respaldo queda en 48 mm de contenido
+   (5 mm de margen a cada lado: el margen lo pone `formato-pdf.ts`). */
+@media print {
+  html[data-ticket="58"] .print-area { max-width: 48mm; }
+  html[data-ticket="58"] .print-area .ticket { font-size: 11px; }
+  html[data-ticket="58"] .print-area .ticket .en-unit, html[data-ticket="58"] .print-area .ticket .en-words { font-size: 10.5px; }
+}
 
 /* lo de abajo fijo no tapa lo que se está llenando */
 html:has(.mpage.with-foot), html:has(.mpage.with-foot2) { scroll-padding-bottom: 150px; }
@@ -2373,7 +2380,7 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .dlg-x:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .dialog.withx > .dlg-x + * { margin-right: 40px; }
 
-/* "Formato PDF: Ticket 80 mm · Hoja A4" (21 nov, como el ejemplo del usuario). */
+/* "Formato PDF: Ticket (58 u 80 mm) · Hoja A4" (21 nov, como el ejemplo del usuario). */
 .pf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1.5px solid var(--border);
   border-radius: 16px; padding: 8px 8px 8px 14px; margin: 0 0 12px; font-size: 14.5px; font-weight: 800; color: var(--ink); }
 .pf-seg { display: flex; gap: 4px; background: var(--field); border-radius: 12px; padding: 4px; flex: none; }
