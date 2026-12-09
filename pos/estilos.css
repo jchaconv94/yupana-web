@@ -2437,6 +2437,12 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .vc-seetext { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .vc-seetext b { font: 800 16px 'Nunito', sans-serif; }
 .vc-seetext small { font: 700 12.5px 'Nunito', sans-serif; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 9 dic: texto corto en celular chico, nunca partido ni cortado (NN/g: en el celular, texto más corto).
+   Título: "Ver venta" desde 360 px, "Venta" abajo. Subtítulo: "Productos y cliente" desde 400 px, "Productos" abajo. */
+.vc-seetext b { white-space: nowrap; }
+.vc-tcorto, .vc-scorto { display: none; }
+@media (max-width: 399px) { .vc-slargo { display: none; } .vc-scorto { display: inline; } }
+@media (max-width: 359px) { .vc-tlargo { display: none; } .vc-tcorto { display: inline; } }
 .vc-charge { flex: none; min-width: 112px; height: 60px; border-radius: 16px; background: var(--aurora); color: #fff; display: flex; flex-direction: column; align-items: center;
   justify-content: center; padding: 0 14px; }
 .vc-charge small { font: 900 12.5px 'Nunito', sans-serif; letter-spacing: 1px; }
