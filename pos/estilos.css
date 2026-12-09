@@ -2395,6 +2395,8 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .em-split { display: flex; gap: 10px; align-items: center; }
 .em-split > .btn:first-child { flex: 1; min-width: 0; }
 .em-split .em-more { flex: none; width: 56px; padding: 0; justify-content: center; }
+.em-split .em-corto { display: none; }
+@media (max-width: 359px) { .em-split .em-largo { display: none; } .em-split .em-corto { display: inline; } }
 /* La X del "¡Emitida!" en el celular, arriba a la derecha (21 nov). */
 .hero > .hero-x, .hero-x { position: absolute; left: auto; top: calc(10px + env(safe-area-inset-top)); right: 10px; z-index: 2; width: 48px; height: 48px; border-radius: 24px;
   display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; background: rgba(255, 255, 255, .14); }
