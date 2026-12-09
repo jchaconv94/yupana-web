@@ -6338,6 +6338,16 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 /* Reportes en el celular (8 dic, el usuario: "dales más espacio"): Día · Semana · Mes · Año de 52 px o más de ancho. */
 .rp-ptabs { gap: 6px; }
 .rp-ptabs button { min-width: 52px; justify-content: center; padding-left: 8px; padding-right: 8px; }
+
+/* ===== Atajos de teclado (9 dic): la tecla a la izquierda, lo que hace a la derecha ===== */
+.atj-group + .atj-group { margin-top: 4px !important; }
+.atj-title { margin: 0 0 4px; font: 800 13px 'Nunito', sans-serif; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.atj-list { margin: 0; display: flex; flex-direction: column; }
+.atj-row { display: grid; grid-template-columns: 104px 1fr; align-items: center; gap: 12px; min-height: 36px; border-bottom: 1px solid var(--line); }
+.atj-row:last-child { border-bottom: 0; }
+.atj-row dt { display: flex; gap: 6px; flex-wrap: wrap; }
+.atj-row dd { margin: 0; font: 600 15px 'Nunito', sans-serif; color: var(--ink); }
+.atj-row kbd { min-width: 34px; text-align: center; font: 700 13px 'Nunito', sans-serif; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; background: #fff; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
