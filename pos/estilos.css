@@ -5861,6 +5861,21 @@ button.mp-row { cursor: pointer; }
 .pay.pay2.fco-32c > button:nth-child(n+4) { grid-column: span 3; }
 .pay.pay2.fco-32c .mb { margin: 0; }
 .pay.pay2.fco-32c .vx-nth { top: 6px; right: 6px; transform: none; }
+/* 10 dic (el usuario): Tarjeta y Fiado tienen espacio, así que van en una fila (ícono a la izquierda, nombre a la
+   derecha) y más bajitos; solo Efectivo, Yape y Plin llevan el ícono arriba y el nombre abajo. */
+@container (max-width: 500px) {
+  .fco-32 > .vx-opt:nth-child(n+4) { flex-direction: row; justify-content: center; gap: 10px; padding: 0 30px; height: 64px; }
+  .fco-32 > .vx-opt:nth-child(n+4) .vx-check, .fco-32 > .vx-opt:nth-child(n+4) .vx-nth { top: 50%; transform: translateY(-50%); }
+}
+@container (max-width: 330px) {
+  /* tarjetas de ~126 px (1024): ícono más chico, 12 px a cada lado y el número en la esquina, como arriba */
+  .fco-32 > .vx-opt:nth-child(n+4), .fco-32 > .vx-opt.on:nth-child(n+4) { padding: 0 12px; gap: 8px; height: 60px; }
+  .fco-32 > .vx-opt:nth-child(n+4) .mb.vx-mbo { width: 32px; height: 32px; }
+  .fco-32 > .vx-opt:nth-child(n+4) .vx-check, .fco-32 > .vx-opt:nth-child(n+4) .vx-nth { top: -8px; right: -8px; transform: none; }
+  .fco-32 > .vx-opt:nth-child(n+4) .vx-nth { box-shadow: 0 0 0 2px #fff; }
+}
+.pay.pay2.fco-32c > button:nth-child(n+4) { flex-direction: row; gap: 10px; height: 56px; padding: 0 28px 0 12px; }
+.pay.pay2.fco-32c > button:nth-child(n+4) .vx-nth { top: 50%; transform: translateY(-50%); }
 .foot.fco-foot { padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 20px rgba(120, 20, 60, .08); }
 .foot.fco-foot .taxes { padding-bottom: 6px; }
 .fco-ccard { padding: 14px 16px; }
