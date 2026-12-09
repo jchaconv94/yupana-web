@@ -6364,38 +6364,64 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .atj-row dd { margin: 0; font: 600 15px 'Nunito', sans-serif; color: var(--ink); }
 .atj-row kbd { min-width: 34px; text-align: center; font: 700 13px 'Nunito', sans-serif; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; background: #fff; }
 
-/* ===== "Entrando a…" al cambiar de negocio (9 dic): el telón del color de Yupana con el logo, el nombre y Amaru ===== */
+/* ===== "Entrando a…" al cambiar de negocio (9 dic): telón A "Las puertas" (10 dic, el usuario eligió A) ===== */
 .ent-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ent { position: fixed; inset: 0; z-index: 9999; background: var(--aurora); color: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center;
-  cursor: pointer; animation: ent-lay var(--ent-ms, 1400ms) linear both; }
+.ent { position: fixed; inset: 0; z-index: 9999; color: #fff; overflow: hidden; cursor: pointer; }
 .ent.sale { animation: ent-out 140ms ease-in both; }
+.ent-fg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: ent-fg 1900ms linear both; }
 .ent .ent-st { position: absolute; right: 0; bottom: 0; width: min(390px, 100%); height: auto; pointer-events: none; }
-.ent-c { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 0 24px; max-width: 100%;
-  animation: ent-pop 260ms cubic-bezier(.2, 0, 0, 1) both; }
+.ent-c { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 0 24px; max-width: 100%; }
 .ent-mark { width: 96px; height: 96px; border-radius: 28px; background: #fff4e2; color: #a0124b; font: 800 36px 'Baloo 2', sans-serif;
-  display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
+  display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .ent-mark .bizlogo { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ent-c small { font: 800 14px 'Nunito', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; opacity: .92; }
-.ent-c b { font: 800 clamp(28px, 4vw, 44px) / 1.1 'Baloo 2', sans-serif; max-width: 520px; text-wrap: balance; overflow-wrap: anywhere; }
-.ent-amw { position: absolute; z-index: 1; bottom: 0; right: max(24px, calc(50% - 520px)); display: block; line-height: 0; }
-.ent-amaru { position: relative; z-index: 1; display: block; width: auto; height: min(46vh, 420px); animation: ent-am 420ms cubic-bezier(.2, 0, 0, 1) 120ms both; }
+.ent-ringw { position: relative; width: 136px; height: 136px; margin-bottom: 12px; flex: none; }
+.ent-ringw .ent-mark { position: absolute; inset: 0; margin: auto; }
+.ent-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: ent-ringin 250ms ease-out 400ms both, ent-spin 1400ms linear 400ms infinite; }
+.ent-trk, .ent-arc { fill: none; stroke-width: 2.6; }
+.ent-trk { stroke: rgba(255, 244, 226, .22); }
+.ent-arc { stroke: #ffc629; stroke-linecap: round; stroke-dasharray: 8 124; animation: ent-dash 1400ms ease-in-out infinite; }
+.ent-new small { display: block; font: 800 14px 'Nunito', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; opacity: .92; }
+.ent-new b { display: block; font: 800 clamp(28px, 4vw, 44px) / 1.15 'Baloo 2', sans-serif; max-width: 520px; text-wrap: balance; overflow-wrap: anywhere; }
+.ent-wd { display: inline-block; max-width: 100%; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.ent-wd > span { display: inline-block; animation: ent-word 380ms cubic-bezier(.2, 0, 0, 1) var(--d, 0ms) both; }
+.ent-amw { position: absolute; z-index: 1; bottom: 0; right: max(24px, calc(50% - 520px)); display: block; line-height: 0; padding-bottom: 8px; }
+.ent-walk { position: relative; display: block; }
+.ent-amaru { position: relative; z-index: 1; display: block; width: auto; height: min(46vh, 420px); transform-origin: 50% 100%; }
 .ent-sh { position: absolute; left: 50%; bottom: -8px; width: 80%; height: 16px; transform: translateX(-50%); border-radius: 50%; pointer-events: none;
   background: radial-gradient(ellipse at center, rgba(45, 10, 28, .42) 0%, rgba(45, 10, 28, .22) 42%, rgba(45, 10, 28, 0) 72%); filter: blur(1.5px); }
-.ent-amw { padding-bottom: 8px; }
+
+/* A "Las puertas": el telón son dos mitades que se abren al final (1450 → 1900 ms) */
+.ent-door { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--aurora); background-size: 100vw 100vh; }
+.ent-pl { left: 0; animation: ent-dl 1900ms linear both; }
+.ent-pr { right: 0; background-position: 100% 0; animation: ent-dr 1900ms linear both; }
+.ent-va .ent-old { animation: ent-old 400ms cubic-bezier(.2, 0, 0, 1) 150ms both; }
+.ent-va .ent-nuevo { animation: ent-nue 400ms cubic-bezier(.2, 0, 0, 1) 150ms both; }
+/* A (10 dic, el usuario): Amaru quieto, sin caminar ni rebotar; aparece y se va con el telón. */
+.ent-va .ent-walk, .ent-va .ent-amaru { animation: none; }
+
 @media (max-width: 700px) {
-  .ent { align-items: flex-start; padding-top: 22vh; }
+  .ent-fg { align-items: flex-start; padding-top: 14vh; }
+  .ent-ringw { width: 112px; height: 112px; }
   .ent-mark { width: 80px; height: 80px; border-radius: 24px; font-size: 30px; }
-  .ent-amw { right: 50%; transform: translateX(50%); }
-  .ent-amaru { height: min(30vh, 220px); animation-name: ent-am-cel; }
+  .ent-amw { left: 0; right: 0; display: flex; justify-content: center; }
+  .ent-amaru { height: min(30vh, 220px); }
 }
-@keyframes ent-lay { 0% { opacity: 0; } 18% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 700px) and (max-height: 700px) { .ent-fg { padding-top: 9vh; } .ent-amaru { height: 24vh; } }
+
 @keyframes ent-out { to { opacity: 0; } }
-@keyframes ent-pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
-@keyframes ent-am { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
-@keyframes ent-am-cel { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes ent-fg { 0% { opacity: 0; } 7.9% { opacity: 1; } 76.3% { opacity: 1; } 89.5% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes ent-dl { 0% { opacity: 0; transform: none; } 7.9% { opacity: 1; transform: none; } 76.3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .8, .15); } 100% { opacity: 1; transform: translateX(-100%); } }
+@keyframes ent-dr { 0% { opacity: 0; transform: none; } 7.9% { opacity: 1; transform: none; } 76.3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .8, .15); } 100% { opacity: 1; transform: translateX(100%); } }
+@keyframes ent-old { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.3) rotate(-180deg); } }
+@keyframes ent-nue { from { opacity: 0; transform: scale(.3) rotate(180deg); } to { opacity: 1; transform: none; } }
+@keyframes ent-ringin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ent-spin { to { transform: rotate(360deg); } }
+@keyframes ent-dash { 0% { stroke-dasharray: 8 124; stroke-dashoffset: 0; } 50% { stroke-dasharray: 88 44; stroke-dashoffset: -30; } 100% { stroke-dasharray: 8 124; stroke-dashoffset: -132; } }
+@keyframes ent-word { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .ent { animation-name: ent-fade; }
-  .ent-c, .ent-amaru { animation: none; }
+  .ent { background: var(--aurora); animation: ent-fade var(--ent-ms, 900ms) linear both; }
+  .ent * { animation: none !important; }
+  .ent-door, .ent-old { display: none; }
 }
 @keyframes ent-fade { 0% { opacity: 0; } 22% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
