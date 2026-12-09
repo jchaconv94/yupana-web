@@ -1,48 +1,69 @@
 // Yupana POS sin internet y al instante (service worker a mano, sin Workbox): guarda "la cáscara" de la app (la página, el
-// código, los estilos, la letra de íconos y el inca de la entrada) y la abre desde el celular o la computadora sin esperar a la red.
-// Patrones de web.dev "Service worker caching strategies" y Workbox: precache con versión, cache-first para lo que lleva su
-// versión en el nombre, stale-while-revalidate para la letra de Google y la página (la nueva se usa en la PRÓXIMA apertura:
-// nunca se recarga una venta a medias). `armar.mjs` pone la versión y la lista de archivos al armar.
+// código, los estilos, la letra de íconos y el inca de la entrada) y la abre aunque no haya internet.
+// Patrones publicados: la PÁGINA va "primero la red, y si falla la caché" (web.dev, Offline Cookbook, "Network falling back
+// to cache": https://web.dev/articles/offline-cookbook ; Workbox NetworkFirst con `networkTimeoutSeconds`:
+// https://developer.chrome.com/docs/workbox/modules/workbox-strategies). Así la página siempre es la última publicada y se
+// arregla sola si una versión mala quedó guardada. Lo que lleva su versión en el nombre (app.js?v=, c-HASH.js) no cambia nunca
+// bajo la misma dirección: va de la caché primero (cache-first) y, si falta, de la red. `armar.mjs` pone la versión y la lista.
+//
+// Autoreparación (nadie tiene que hacer nada): (1) la página siempre se pide a la red (revalida; si responde bien se usa esa);
+// (2) al instalar se anota la huella (SHA-256) de cada archivo con versión; cada archivo se comprueba al usarlo (el dañado o a
+// medias se baja de nuevo en ese momento) y, por detrás en cada apertura, se revisa toda la caché; (3) la versión nueva toma el mando al terminar de instalar completa
+// (`skipWaiting` + `clients.claim`), y las cachés viejas se borran solo cuando la nueva está completa.
 //
 // Solo mira la carpeta del POS (su alcance es donde está este archivo). NUNCA toca: la nube (Supabase), los `pos_*`, el inicio
 // de sesión, Mercado Pago ni nada de otro dominio salvo la letra de Google; tampoco POST.
 //
-// Seguro de emergencia (si algo sale mal): publicar `sw.js` en su versión "quitar" (`ARMAR_SW=quitar node pos/armar.mjs`, ver
-// `sw-quitar.js`) o abrir el POS con `?nosw` en la dirección: se borra todo y la página sigue por internet.
+// Seguro de emergencia (solo para quien programa): publicar `sw.js` en su versión "quitar" (`ARMAR_SW=quitar node pos/armar.mjs`,
+// ver `sw-quitar.js`) o abrir el POS con `?nosw` en la dirección: se borra todo y la página sigue por internet.
 'use strict';
 
-const VERSION = 'aa0f079cfa';
+const VERSION = '03ffab2f9a';
 // [dirección, ¿lleva su versión en el nombre?]
-const PRECACHE = [["index.html",false],["app.js?v=b8e385c770",true],["estilos.css?v=b8e385c770",true],["c-2EFZQPMR.js",true],["c-2WBREP72.js",true],["c-3MSNGIVJ.js",true],["c-42PYZTMH.js",true],["c-43F7FU7S.js",true],["c-4CR46JAE.js",true],["c-4HHOPH5Y.js",true],["c-4XO2KBID.js",true],["c-55QR3JB7.js",true],["c-AMSCF3HW.js",true],["c-B2W3GCQE.js",true],["c-BFH6H4A7.js",true],["c-BFQWH6OP.js",true],["c-BNQ346VV.js",true],["c-BQF6V62M.js",true],["c-C2G4WSIV.js",true],["c-DVMRCCE6.js",true],["c-E2LJK27L.js",true],["c-EG7M4TPG.js",true],["c-F6NIH6ES.js",true],["c-GG4AJIQY.js",true],["c-GXAXWPQ2.js",true],["c-HJ3MSCP5.js",true],["c-IEAEDRTD.js",true],["c-IQ4GKJKM.js",true],["c-M3QUYJG3.js",true],["c-MFKVXP6F.js",true],["c-MSOBEJWV.js",true],["c-MYEXX5GD.js",true],["c-N23EEE3S.js",true],["c-N6CKZVGR.js",true],["c-NUPZL2N3.js",true],["c-OJACMSJB.js",true],["c-PHN2OBVK.js",true],["c-PN6UCT3M.js",true],["c-PXODUXT2.js",true],["c-Q32244KX.js",true],["c-Q6XE6UXN.js",true],["c-R3NFZDFP.js",true],["c-SAF27PEZ.js",true],["c-SCS4V7VW.js",true],["c-SGJAPS27.js",true],["c-TKI66EIR.js",true],["c-U57LJ3AX.js",true],["c-U5IZWLDA.js",true],["c-UV37EGG6.js",true],["c-V6MPXNSY.js",true],["c-Y275K5UK.js",true],["c-YBF7OKS6.js",true],["c-YKCW7FK6.js",true],["c-YKFFUTPZ.js",true],["c-Z6H3RNTI.js",true],["mdi.ttf",false],["icono.svg",false],["inca-celular.webp",false],["inca-senala-busto.webp",false],["inca-senala.webp",false]];
+const PRECACHE = [["index.html",false],["app.js?v=a8772be679",true],["estilos.css?v=a8772be679",true],["c-42PYZTMH.js",true],["c-43F7FU7S.js",true],["c-4KCO4ART.js",true],["c-55QR3JB7.js",true],["c-56AUKI7Y.js",true],["c-76EOWG4G.js",true],["c-ACM6QUWM.js",true],["c-AMSCF3HW.js",true],["c-ATVLW7SZ.js",true],["c-AV7QTSKD.js",true],["c-BFH6H4A7.js",true],["c-BNQ346VV.js",true],["c-CXIZHATQ.js",true],["c-DVMRCCE6.js",true],["c-EPG3K6BZ.js",true],["c-GMBWLQKT.js",true],["c-GMLOEF76.js",true],["c-HRFPBXV5.js",true],["c-HSPLMTYR.js",true],["c-IE4NNUJI.js",true],["c-IYGB5DEL.js",true],["c-JS4BPG4I.js",true],["c-M3QUYJG3.js",true],["c-MBX5SVOI.js",true],["c-MFKVXP6F.js",true],["c-MX3GPTQ7.js",true],["c-MYEXX5GD.js",true],["c-O4FDUQWK.js",true],["c-OJACMSJB.js",true],["c-OUIMOFDP.js",true],["c-PAG24QCY.js",true],["c-PHN2OBVK.js",true],["c-PN6UCT3M.js",true],["c-PXODUXT2.js",true],["c-Q32244KX.js",true],["c-Q6XE6UXN.js",true],["c-QF5ARA3P.js",true],["c-R3NFZDFP.js",true],["c-TAYWXLFJ.js",true],["c-TRN4FWJQ.js",true],["c-U57LJ3AX.js",true],["c-U7RLTECG.js",true],["c-V6MPXNSY.js",true],["c-W7H6HRI4.js",true],["c-WOOTHOWR.js",true],["c-XDI25KBM.js",true],["c-XIBG5PBP.js",true],["c-XO3XYOVI.js",true],["c-YBF7OKS6.js",true],["c-YKFFUTPZ.js",true],["c-YYRYOJHD.js",true],["c-ZUKZHTZ2.js",true],["mdi.ttf",false],["icono.svg",false],["inca-celular.webp",false],["inca-senala-busto.webp",false],["inca-senala.webp",false]];
 const PREFIX = 'yupana-pos-';
 const CACHE = PREFIX + VERSION;
-const META = PREFIX + 'meta';
 const FONTS = 'yupana-fonts';
 const ALCANCE = self.registration.scope;
 const BASE = new URL(ALCANCE).pathname;
 const INDEX = new URL('index.html', ALCANCE).href;
+// Dirección inventada (nunca se pide a la red) donde se guarda la huella de cada archivo con versión.
+const HUELLAS = new URL('__huellas.json', ALCANCE).href;
+// Cuánto se espera a la red para la página antes de abrir la guardada (conexión muy lenta).
+const ESPERA_RED = 3000;
 // Lo versionado en el nombre (app.js?v=, c-HASH.js) o precargado se sirve de la caché; lo demás de esta carpeta (los inca,
 // el logo) se guarda al usarlo y se refresca por detrás.
 const NO_GUARDAR = /\/(ia\/|fondo\.js$|sw\.js$)/;
 const ESTATICO = /\.(?:js|css|webp|png|svg|ttf|woff2?|ico|json)$/;
 
+async function sha(buf) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  let s = '';
+  for (const b of h) s += b.toString(16).padStart(2, '0');
+  return s;
+}
+
 self.addEventListener('install', (event) => {
-  // Sin skipWaiting: la versión nueva espera a la próxima apertura (ver `navegar`).
   event.waitUntil(
     (async () => {
+      // Si quedó una caché a medias con este mismo nombre, se empieza limpia.
+      await caches.delete(CACHE);
       const cache = await caches.open(CACHE);
+      const huellas = {};
       await Promise.all(
         PRECACHE.map(async ([url, versionado]) => {
           // Lo que no lleva versión en el nombre (la página, la letra de íconos) se baja saltando la caché del navegador.
           const href = new URL(url, ALCANCE).href;
           const res = await fetch(new Request(href, versionado ? {} : { cache: 'reload' }));
           if (!res.ok) throw new Error(`${url}: ${res.status}`);
+          if (versionado) huellas[href] = await sha(await res.clone().arrayBuffer());
           await cache.put(href, res);
         }),
       );
-      // Ya está completa: si otra pestaña abre la app, la toma de aquí (ver `navegar`).
-      const meta = await caches.open(META);
-      await meta.put('pendiente', new Response(CACHE));
+      // La huella va al final: si falta, la caché no está completa. Si algo falló antes, la instalación falla y sigue la anterior.
+      await cache.put(HUELLAS, new Response(JSON.stringify(huellas), { headers: { 'content-type': 'application/json' } }));
+      // Completa: ya puede tomar el mando (es seguro: la página va primero a la red y lo versionado no cambia).
+      await self.skipWaiting();
     })(),
   );
 });
@@ -50,19 +71,13 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k.startsWith(PREFIX) && k !== CACHE && k !== META) await caches.delete(k);
-      try {
-        await (await caches.open(META)).delete('pendiente');
-      } catch {
-        // nada
+      // Las cachés viejas se borran solo si la nueva está completa (tiene su huella).
+      if (await (await caches.open(CACHE)).match(HUELLAS)) {
+        for (const k of await caches.keys()) if (k.startsWith(PREFIX) && k !== CACHE) await caches.delete(k);
       }
       await self.clients.claim();
     })(),
   );
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data === 'saltar') void self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -86,77 +101,109 @@ self.addEventListener('fetch', (event) => {
   else if (url.hostname === 'fonts.gstatic.com') event.respondWith(letra(event, false));
 });
 
-/** Las cachés de Yupana POS que hay ahora (la actual y, mientras otra pestaña la usa, la anterior). */
-async function nuestras() {
-  return (await caches.keys()).filter((k) => k.startsWith(PREFIX) && k !== META);
-}
-
-async function buscar(req, ignoreSearch) {
-  const own = await caches.open(CACHE);
-  const hit = await own.match(req, { ignoreSearch });
-  if (hit) return hit;
-  for (const k of await nuestras()) {
-    if (k === CACHE) continue;
-    const h = await (await caches.open(k)).match(req, { ignoreSearch });
-    if (h) return h;
+let huellasMem;
+/** Las huellas de la instalación, leídas una vez mientras vive este service worker (se vuelven a leer si faltan). */
+async function leerHuellas(cache) {
+  if (huellasMem) return huellasMem;
+  try {
+    const m = await cache.match(HUELLAS);
+    if (m) huellasMem = await m.json();
+  } catch {
+    // sin huellas legibles
   }
-  return undefined;
+  return huellasMem;
 }
 
 /**
- * Abrir la app: la página sale de la caché al instante (también sin internet). La versión nueva (que ya bajó completa y
- * espera) se usa en la siguiente apertura de la app: hoy se abre la de siempre y, si hay una nueva esperando, se le dice
- * que tome el mando y esta apertura ya sale con ella. Nunca se recarga una pantalla abierta.
+ * Comprueba la caché contra las huellas de la instalación: lo que falte o no coincida (dañado, a medias) se baja de nuevo de la
+ * red; si no se puede arreglar, se quita para que se pida a la red. Nunca falla.
+ */
+async function verificar(cache) {
+  try {
+    const m = await cache.match(HUELLAS);
+    if (!m) return;
+    const huellas = await m.json();
+    await Promise.all(
+      Object.entries(huellas).map(async ([href, h]) => {
+        try {
+          const hit = await cache.match(href);
+          if (hit && (await sha(await hit.clone().arrayBuffer())) === h) return;
+          try {
+            const res = await fetch(new Request(href, { cache: 'reload' }));
+            if (res.ok && (await sha(await res.clone().arrayBuffer())) === h) {
+              await cache.put(href, res);
+              return;
+            }
+          } catch {
+            // sin internet: no se puede arreglar ahora
+          }
+          if (hit) await cache.delete(href);
+        } catch {
+          // un archivo que no se pudo revisar no frena a los demás
+        }
+      }),
+    );
+  } catch {
+    // sin huellas legibles: se sigue
+  }
+}
+
+/**
+ * Abrir la app: primero la red (revalida con el servidor; si responde bien en 3 s, esa página se usa y se guarda); si falla o
+ * tarda más, la guardada (sin internet o conexión muy lenta). Nunca se sirve la guardada si la red respondió bien.
  */
 async function navegar(event) {
-  const req = event.request;
-  const espera = self.registration.waiting;
-  if (espera) {
-    try {
-      const pendiente = await (await caches.open(META)).match('pendiente');
-      const nombre = pendiente ? await pendiente.text() : '';
-      const otra = nombre && nombre !== CACHE && (await caches.has(nombre)) ? await (await caches.open(nombre)).match(INDEX) : undefined;
-      if (otra) {
-        espera.postMessage('saltar');
-        return otra;
-      }
-    } catch {
-      // se sigue con la de siempre
-    }
-  }
-  const hit = await buscar(INDEX, true);
+  const cache = await caches.open(CACHE);
+  const red = fetch(new Request(INDEX, { cache: 'no-cache' })).then((res) => {
+    if (res.ok) event.waitUntil(cache.put(INDEX, res.clone()).catch(() => undefined));
+    return res;
+  });
+  const sinRed = red.catch(() => undefined);
+  const tarde = new Promise((r) => setTimeout(r, ESPERA_RED, undefined));
+  // Abrir nunca espera la revisión de la caché: corre por detrás (lo que se use se repara al usarlo, ver `estatico`).
+  event.waitUntil(verificar(cache));
+  const res = await Promise.race([sinRed, tarde]);
+  if (res && res.ok) return res;
+  const hit = await cache.match(INDEX);
   if (hit) {
-    event.waitUntil(revisar());
+    // Si la red solo tardó, termina por detrás y deja la página nueva guardada.
+    event.waitUntil(sinRed);
     return hit;
   }
-  try {
-    return await fetch(req);
-  } catch {
-    return new Response('Sin internet. Abre Yupana POS con internet una vez para guardarlo.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  }
+  const ultima = res ?? (await sinRed);
+  return ultima ?? new Response('Sin internet. Abre Yupana POS con internet una vez para guardarlo.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 }
 
-/** Por detrás: ¿salió una versión nueva? (la página de internet cambió: se pide al navegador revisar `sw.js`). */
-async function revisar() {
-  try {
-    const res = await fetch(new Request(INDEX, { cache: 'no-cache' }));
-    if (!res.ok) return;
-    const cached = await (await caches.open(CACHE)).match(INDEX);
-    if (cached && (await cached.text()) !== (await res.text())) await self.registration.update();
-  } catch {
-    // sin internet: nada que revisar
-  }
-}
-
-/** Lo de esta carpeta: lo que se baja con versión en el nombre sale de la caché; lo demás, de la caché y se refresca por detrás. */
+/** Lo de esta carpeta: lo que se baja con versión en el nombre sale de la caché (comprobado contra su huella); lo demás, de la caché y se refresca por detrás. */
 async function estatico(event, url) {
   const req = event.request;
-  const hit = await buscar(req, false);
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(req);
   const versionado = url.searchParams.has('v') || /\/c-[A-Z0-9]+\.js$/.test(url.pathname);
-  if (hit && versionado) return hit;
+  if (versionado) {
+    const h = (await leerHuellas(cache))?.[req.url];
+    if (!h) return hit ?? fetch(req).then((res) => res, () => Response.error());
+    // Se comprueba antes de servirlo; si está dañado o falta, se baja de nuevo (reparar al usar).
+    try {
+      if (hit && (await sha(await hit.clone().arrayBuffer())) === h) return hit;
+    } catch {
+      // se trata como dañado
+    }
+    try {
+      const res = await fetch(new Request(req.url, { cache: 'reload' }));
+      if (res.ok && (await sha(await res.clone().arrayBuffer())) === h) {
+        await cache.put(req.url, res.clone());
+        return res;
+      }
+    } catch {
+      // sin internet
+    }
+    if (hit) await cache.delete(req.url).catch(() => undefined);
+    return Response.error();
+  }
   const red = fetch(req)
     .then(async (res) => {
-      if (res.ok && res.type === 'basic') await (await caches.open(CACHE)).put(req, res.clone());
+      if (res.ok && res.type === 'basic') await cache.put(req, res.clone());
       return res;
     })
     .catch(() => undefined);
