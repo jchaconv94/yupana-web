@@ -5712,6 +5712,20 @@ button.mp-row { cursor: pointer; }
 .fco-32 .vx-optx b { font-size: 15px; }
 .fco-32 .mb.vx-mbo { width: 38px; height: 38px; flex: none; }
 .fco-32 .vx-opt .vx-check, .fco-32 .vx-opt .vx-nth { right: 8px; }
+/* 9 dic: angostas → ícono arriba y nombre abajo, como en el celular; el visto en su esquina.
+   Corte 500px: la tarjeta de 3 en fila mide (ancho-20)/3; "Efectivo" (57px) + ícono 38 + espacio 10 + 12 + 30 + borde 3 = 150px, más 8px de aire = 158px → 494px. */
+.vx-opts2c.fco-32 { container-type: inline-size; }
+@container (max-width: 500px) {
+  .fco-32 > .vx-opt { flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 8px 30px; height: 88px; }
+  .fco-32 > .vx-opt.on { padding-left: 29.5px; }
+  .fco-32 .vx-opt .vx-check, .fco-32 .vx-opt .vx-nth { position: absolute; top: 8px; right: 8px; transform: none; }
+}
+/* muy angostas (1024 px): "Efectivo" no cabe entre los 30px de cada lado; el visto queda arriba y el ícono baja para no tocarlo */
+@container (max-width: 330px) {
+  .fco-32 > .vx-opt { padding: 24px 4px 8px; height: 100px; }
+  .fco-32 > .vx-opt.on { padding-left: 3.5px; }
+  .fco-32 .vx-opt .vx-check, .fco-32 .vx-opt .vx-nth { top: 4px; right: 4px; }
+}
 /* celular: centrados, el ícono sobre el nombre */
 .pay.pay2.fco-32c { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .pay.pay2.fco-32c > button { grid-column: span 2; flex-direction: column; justify-content: center; align-items: center; gap: 4px; padding: 6px 4px; height: 70px; font-size: 13.5px; }
