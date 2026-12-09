@@ -5,7 +5,7 @@
   var hash = location.hash;
   // Volvió aquí porque el celular no tiene Khipuy (Chrome usa la dirección de respaldo del intent).
   if (/sin-app/.test(location.search)) {
-    texto.textContent = 'Todavía no tienes Khipuy en este celular. Pídele a quien te invitó que te lo pase para instalarlo, y vuelve a tocar el enlace.';
+    texto.textContent = 'Todavía no tienes Khipuy en este celular. Pídele a quien te invitó que te lo pase o descárgalo de Google Play, y vuelve a tocar el enlace.';
     btn.style.display = 'none';
     return;
   }
