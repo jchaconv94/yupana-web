@@ -1033,6 +1033,22 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-band h2{font:800 25px/1.1 'Baloo 2',sans-serif}
 .ajs-band p{font:700 13.5px/1.35 'Nunito',sans-serif;opacity:.95;margin-top:3px}
 .ajs-band .ajs-amaru{position:absolute;right:26px;bottom:10px;height:116px;width:auto;z-index:2;filter:drop-shadow(0 6px 10px rgba(60,0,20,.3));clip-path:inset(-30px -30px 0 -30px)}
+.ajs-band-t{min-width:0}
+/* Tu equipo, computadora (10 dic, opción C): el dueño como píldora en la cabecera, antes de Amaru. */
+.ajs-band.ajs-band-own{padding-right:120px;container:ajsown/inline-size}
+.ajs-own{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0;max-width:300px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 18px 8px 8px}
+.ajs-own .ava{width:44px;height:44px;border-radius:22px;font-size:16px;flex:none}
+.ajs-own-t{min-width:0;display:flex;flex-direction:column}
+.ajs-own-t b{font:800 16px/1.15 'Baloo 2',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ajs-own-t span{font:700 12.5px/1.3 'Nunito',sans-serif;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ajs-own-sk{margin-left:auto;flex:none;width:200px;height:62px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:0;position:relative;overflow:hidden}
+/* Cabecera angosta (computadora chica): sin el ícono y, más angosta, solo el avatar del dueño: nunca corta el título. */
+@container ajsown (max-width:480px){.ajs-band-own .bi{display:none}}
+@container ajsown (max-width:415px){
+.ajs-own{padding:4px;gap:0}
+.ajs-own-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ajs-own-sk{width:52px;height:52px}
+}
 .ajs-f-body{flex:1;min-height:0;background:#fff;border-radius:0 0 20px 20px;padding:18px 22px 20px;display:flex;flex-direction:column;gap:12px}
 .ajs-cel .ajs-blk{background:#fff;box-shadow:0 6px 18px rgba(80,20,40,.08);border-radius:20px;padding:16px}
 .ajs-cel .ajs-blk .ajs-kvs .kv{padding:7px 0}
