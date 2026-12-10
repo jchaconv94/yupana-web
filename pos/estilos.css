@@ -6476,6 +6476,178 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 /* En el celular el primer subtítulo cae sobre la cabecera de color: va en blanco */
 .ajs-cel .ajs-eq > .ajs-eq-sec:first-of-type .ajs-gt{color:#fff}
 .ajs-eq-row .t span .ajs-eq-nw{white-space:nowrap}
+
+/* Caja (11 dic): la MISMA caja de la app, con el diseño aprobado "Propuesta 2 · Lista" y "Cerrar caja" paso a paso. Prefijo cj-. */
+.cj-col { width: 100%; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.cj-band { position: relative; overflow: hidden; background: var(--aurora); color: #fff; border-radius: 28px; padding: 14px 28px; min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cj-band .stairs { position: absolute; right: 0; bottom: 0; width: 390px; height: 244px; pointer-events: none; }
+.cj-band > :not(.stairs) { position: relative; z-index: 1; }
+.cj-bandl { display: flex; align-items: center; gap: 16px; min-width: 0; flex-wrap: wrap; }
+.cj-bandl h2 { display: flex; align-items: center; gap: 12px; font: 800 30px/1.1 'Baloo 2', sans-serif; min-width: 0; }
+.cj-gana .cj-bandl { align-items: baseline; gap: 18px; }
+.cj-gana .cj-num { font-size: 50px; }
+.cj-hlab { font: 800 15px/1.2 'Nunito', sans-serif; color: #fff; opacity: .92; }
+.cj-gana .cj-hlab { font-size: 22px; }
+.cj-back { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 24px; background: rgba(255, 255, 255, .18); color: #fff; flex: none; }
+.cj-back48 { width: 48px; height: 48px; border-radius: 24px; background: rgba(255, 255, 255, .18); color: #fff; display: grid; place-items: center; flex: none; }
+.cj-sp { width: 48px; flex: none; }
+.cj-wchip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 15px; background: rgba(255, 255, 255, .2); color: #fff; font: 800 13.5px/1 'Nunito', sans-serif; white-space: nowrap; }
+.cj-pt { width: 8px; height: 8px; border-radius: 50%; background: #46e08a; box-shadow: 0 0 0 3px rgba(70, 224, 138, .3); }
+.cj-dev { flex: none; }
+.cj-num { font-family: 'Baloo 2', sans-serif; font-weight: 800; line-height: 1; white-space: nowrap; }
+.cj-num small { font-size: .52em; margin-right: .12em; }
+.cj-num .cj-num { font-size: 1em; }
+.cj-num.bad, .cj-main .bad { color: var(--bad); } .cj-num.warn, .cj-main .warn { color: #975a00; } .cj-num.ok, .cj-main .ok { color: var(--ok); } .cj-num.mut { color: #8d7c83; }
+/* La lista M3 de dos líneas */
+.cj-lst { list-style: none; margin: 0; padding: 6px 8px; display: flex; flex-direction: column; }
+.cj-lst li + li { border-top: 1px solid var(--line); }
+.cj-li { display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 12px 16px; width: 100%; background: none; text-align: left; font-family: inherit; cursor: pointer; border-radius: 18px; }
+.cj-li:hover { background: #fdf0f5; }
+.cj-tico { width: 48px; height: 48px; border-radius: 50%; background: #fdf0f5; color: var(--brand); display: grid; place-items: center; flex: none; }
+.cj-lt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.cj-lt b { font: 800 20px/1.2 'Baloo 2', sans-serif; color: var(--ink); }
+.cj-es { display: flex; align-items: center; gap: 7px; font: 700 14px/1 'Nunito', sans-serif; color: var(--muted); }
+.cj-dot { width: 9px; height: 9px; border-radius: 50%; background: #cdbcc4; flex: none; }
+.cj-dot.abierta { background: #1b9a4c; box-shadow: 0 0 0 3px rgba(27, 154, 76, .2); } .cj-dot.sin { background: #ffc629; }
+.cj-vr { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 3px; text-align: right; }
+.cj-vr small { font: 700 12px/1 'Nunito', sans-serif; }
+.cj-vr small.bad { color: var(--bad); } .cj-vr small.warn { color: #975a00; } .cj-vr small.ok { color: var(--ok); }
+.cj-vr b { font: 800 21px/1 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.cj-vr b.mut { color: #8d7c83; }
+.cj-chv { color: var(--muted); flex: none; margin-left: -4px; }
+/* La página de una caja */
+.cj-main { padding: 14px 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.cj-lab { font: 800 14px/1.2 'Nunito', sans-serif; color: var(--muted); }
+.cj-main > .cj-num { font-size: 64px; }
+.cj-cap { font: 700 14.5px/1.2 'Nunito', sans-serif; color: var(--muted); }
+.cj-fbtn { height: 56px; width: 320px; max-width: 100%; margin-top: 10px; border-radius: 28px; background: var(--button); color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font: 900 17px/1 'Nunito', sans-serif; padding: 0 24px; box-shadow: 0 6px 14px rgba(194, 24, 91, .28); white-space: nowrap; }
+.cj-text { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; color: var(--brand); font: 800 15px/1 'Nunito', sans-serif; }
+.cj-closed .cj-lock { align-self: stretch; margin-top: 6px; text-align: left; }
+.cj-lock { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 12px 14px; background: #f1ecee; color: var(--muted); font: 600 13px/1.4 'Nunito', sans-serif; }
+.cj-lock .ic { flex: none; }
+.cj-late { display: flex; flex-direction: column; gap: 6px; border-radius: 16px; padding: 12px 14px; background: var(--warnSoft); color: var(--warn); font: 600 13px 'Nunito', sans-serif; }
+.cj-late b { display: flex; align-items: center; gap: 8px; font: 800 14.5px 'Nunito', sans-serif; }
+.cj-plgs { display: flex; flex-direction: column; gap: 8px; }
+.cj-plgs .plg-head { min-height: 60px; }
+.cj-rws { padding: 2px 16px 14px; display: flex; flex-direction: column; }
+.cj-rws > div { display: flex; align-items: center; gap: 10px; min-height: 34px; font: 700 14.5px/1.2 'Nunito', sans-serif; color: var(--muted); }
+.cj-rws > div + div { border-top: 1px solid var(--line); }
+.cj-rws > div > b { margin-left: auto; font: 800 15.5px/1 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; }
+.cj-rws > div.tot { color: var(--ink); font-weight: 800; border-top: 2px solid var(--ink); margin-top: 2px; }
+.cj-rws > div.tot > b { font: 800 21px/1 'Baloo 2', sans-serif; }
+.cj-rws > div.pr { min-height: 56px; gap: 12px; }
+.cj-rws .pn { display: flex; flex-direction: column; gap: 4px; font: 800 15px/1.1 'Nunito', sans-serif; color: var(--ink); }
+.cj-rws .pn small { font: 700 13px/1 'Nunito', sans-serif; color: var(--muted); }
+.cj-rws em { font-style: normal; font-size: 12.5px; }
+.cj-av { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c, #0b6fa8); color: #fff; font: 800 14px/1 'Baloo 2', sans-serif; flex: none; }
+.mb.cj-yp { width: 22px; height: 22px; border-radius: 7px; font-size: 12px; flex: none; display: inline-grid; place-items: center; }
+/* El celular: la cabecera de color y, abajo, la lista o la página */
+.cj-m { overflow-x: clip; }
+.cj-hero { padding-bottom: 22px; }
+.cj-hday { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.cj-hday .cj-num { font-size: 40px; }
+.cj-hname { display: flex; align-items: center; justify-content: center; gap: 10px; font: 800 24px/1.1 'Baloo 2', sans-serif; margin-top: 6px; text-align: center; }
+.cj-hrow { display: flex; justify-content: center; margin-top: 10px; }
+.cj-body { margin-top: 18px; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+.cj-m .cj-lst { padding: 0; }
+.cj-m .cj-li { min-height: 76px; padding: 10px 12px; gap: 12px; border-radius: 0; }
+.cj-m .cj-tico { width: 40px; height: 40px; }
+.cj-m .cj-lt b { font-size: 17px; }
+.cj-m .cj-es { font-size: 13.5px; }
+.cj-m .cj-vr b { font-size: 18px; }
+.cj-m .cj-chv { margin-left: -6px; }
+.cj-m .cj-main { padding: 22px 16px 20px; gap: 8px; }
+.cj-m .cj-main > .cj-num { font-size: 60px; margin-top: 2px; }
+.cj-m .cj-closed > .cj-num { font-size: 52px; }
+.cj-m .cj-fbtn { width: 100%; margin-top: 12px; }
+/* Las ventanas de Cerrar caja */
+.cj-steps { display: flex; flex-direction: column; gap: 18px; }
+.cj-bars { display: flex; gap: 6px; }
+.cj-bars i { flex: 1; height: 4px; border-radius: 2px; background: var(--border); }
+.cj-bars i.on { background: var(--brand); }
+.cj-p { font: 600 15px/1.4 'Nunito', sans-serif; color: var(--muted); }
+.cj-box { background: var(--field); border-radius: 18px; padding: 4px 14px; display: flex; flex-direction: column; }
+.cj-box.green { background: #eef8f1; padding-bottom: 8px; }
+.cj-over { display: block; font: 900 11px/1 'Nunito', sans-serif; letter-spacing: 1.2px; color: var(--label); padding: 12px 0 4px; }
+.cj-over.bad { color: var(--bad); }
+.cj-ln { display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--line); font: 700 15.5px/1.2 'Nunito', sans-serif; color: var(--muted); }
+.cj-over + .cj-ln, .cj-box > .cj-ln:first-child { border-top: 0; }
+.cj-ln .lb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cj-ln .lb small { font: 700 12.5px/1.1 'Nunito', sans-serif; color: var(--label); }
+.cj-ln .lb.inl { display: block; }
+.cj-ln .lb.inl small { display: inline; margin-left: 8px; }
+.cj-ln .v { flex: none; font: 800 16px/1 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; }
+.cj-ln .v.in { color: var(--ok); } .cj-ln .v.out { color: var(--bad); } .cj-ln .v.mu { color: #6b5a62; }
+.cj-ln.strong .lb { color: var(--ink); font-weight: 800; }
+.cj-note { font: 600 13px/1.4 'Nunito', sans-serif; color: var(--label); }
+.cj-help { margin-top: 6px; font: 600 13px/1.4 'Nunito', sans-serif; color: var(--muted); }
+.cj-err { margin-top: 6px; font: 700 13.5px/1.4 'Nunito', sans-serif; color: var(--bad); }
+.cj-exp { text-align: center; font: 700 15px/1.2 'Nunito', sans-serif; color: var(--muted); }
+.cj-count .pre, .cj-count input { font: 800 34px/1.1 'Baloo 2', sans-serif; }
+.cj-steps .seg button { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.cj-steps .cj-link { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; font: 800 15px/1 'Nunito', sans-serif; color: var(--brand); }
+.cj-stat { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 10px 14px; }
+.cj-stat b { display: block; font: 800 16px/1.2 'Nunito', sans-serif; }
+.cj-stat span { display: block; font: 600 13px/1.35 'Nunito', sans-serif; color: var(--muted); }
+.cj-stat.falta { background: var(--badSoft); } .cj-stat.falta b, .cj-stat.falta .ic { color: var(--bad); }
+.cj-stat.sobra { background: var(--warnSoft); } .cj-stat.sobra b, .cj-stat.sobra .ic { color: var(--warn); }
+.cj-stat.cuadra { background: var(--okSoft); } .cj-stat.cuadra b, .cj-stat.cuadra .ic { color: var(--ok); }
+.cj-den { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); font: 800 15.5px/1 'Nunito', sans-serif; color: var(--ink); }
+.cj-den:first-child { border-top: 0; }
+.cj-den .nm { flex: 1; }
+.cj-den .qb { width: 36px; height: 36px; border-radius: 18px; background: #fdf0f5; color: var(--brand); display: grid; place-items: center; flex: none; }
+.cj-den .qb:disabled { opacity: .4; }
+.cj-den .q { width: 34px; text-align: center; font: 800 17px/1 'Nunito', sans-serif; }
+.cj-den.z .q { color: #8d7c83; }
+.cj-tot { display: flex; justify-content: space-between; align-items: baseline; min-height: 44px; padding-top: 6px; border-top: 1px solid var(--line); }
+.cj-tot b { font: 800 16px/1 'Nunito', sans-serif; color: var(--ink); }
+.cj-tot span { font: 800 24px/1 'Baloo 2', sans-serif; color: var(--brand); }
+.cj-tot span.out { color: var(--bad); }
+.cj-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 16px; background: #fff; text-align: left; }
+.cj-opt.on { border: 2px solid var(--brand); background: #fff5f8; padding: 11.5px 13.5px; }
+.cj-opt .oi { width: 40px; height: 40px; border-radius: 50%; background: #fdf0f5; color: var(--brand); display: grid; place-items: center; flex: none; }
+.cj-opt b { display: block; font: 800 15.5px/1.2 'Nunito', sans-serif; color: var(--ink); }
+.cj-opt span > span { display: block; font: 600 13.5px/1.3 'Nunito', sans-serif; color: var(--muted); margin-top: 2px; }
+.cj-leftf { margin-top: 18px; }
+.cj-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.cj-prev { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 48px; font: 800 15px/1 'Nunito', sans-serif; color: var(--muted); }
+/* ¡Caja cerrada! */
+.cj-done { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 4px; text-align: center; }
+.cj-check { width: 84px; height: 84px; border-radius: 50%; background: #1b9a4c; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(27, 154, 76, .15); animation: cj-pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes cj-pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cj-check { animation: none; } }
+.cj-done h3 { font: 800 28px/1.1 'Baloo 2', sans-serif; color: var(--ink); margin-top: 10px; text-transform: none; letter-spacing: 0; }
+.cj-done .dl { font: 700 15px/1.2 'Nunito', sans-serif; color: var(--muted); }
+.cj-done .dl.soft { font-weight: 600; }
+.cj-earn { align-self: stretch; background: var(--field); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; margin-top: 6px; }
+.cj-earn small { font: 900 12px/1 'Nunito', sans-serif; letter-spacing: 1.2px; color: var(--label); }
+.cj-earn b { font: 800 36px/1 'Baloo 2', sans-serif; color: var(--brand); }
+.cj-earn b.out { color: var(--bad); }
+.cj-bt { display: flex; gap: 10px; align-self: stretch; margin-top: 8px; }
+.cj-bt button { flex: 1; height: 48px; border-radius: 24px; border: 1.5px solid var(--border); background: #fff; color: var(--brand); font: 900 15px/1 'Nunito', sans-serif; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+/* Reabrir caja: el motivo y la clave */
+.cj-blk { display: flex; flex-direction: column; gap: 12px; }
+.cj-chp { display: flex; flex-wrap: wrap; gap: 8px; }
+.cj-chp button { border: 1.5px solid var(--border); border-radius: 20px; padding: 0 16px; min-height: 44px; font: 800 14px 'Nunito', sans-serif; color: var(--ink); background: #fff; }
+.cj-chp button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.cj-dots { display: flex; justify-content: center; gap: 14px; }
+.cj-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brand); }
+.cj-dots i.on { background: var(--brand); }
+.cj-keys { display: grid; grid-template-columns: repeat(3, 64px); justify-content: center; gap: 10px 18px; }
+.cj-keys button { width: 64px; height: 56px; border-radius: 28px; background: var(--field); color: var(--ink); font: 800 22px 'Baloo 2', sans-serif; display: grid; place-items: center; }
+.cj-keys button:disabled { opacity: .45; }
+.cj-keys span { width: 64px; }
+/* "¡Buenos días!" */
+.cj-open { display: flex; flex-direction: column; gap: 18px; }
+.cj-amt .pre { font: 800 30px/1.2 'Baloo 2', sans-serif; }
+.cj-amt input { font: 800 30px/1.2 'Baloo 2', sans-serif; }
+.cj-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cj-chips button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--border); color: var(--ink); font: 800 14px 'Nunito', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+.cj-chips button .ic { color: var(--brand); }
+.cj-always { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.cj-always small { color: var(--muted); font: 600 13px 'Nunito', sans-serif; }
+.cj-link { color: var(--brand); font: 900 13px 'Nunito', sans-serif; min-height: 28px; padding: 0; }
+.cj-link.big { font-size: 15px; text-decoration: underline; min-height: 44px; padding: 0 12px; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
