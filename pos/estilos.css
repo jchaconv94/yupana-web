@@ -976,6 +976,17 @@ td b { font-weight: 800; white-space: nowrap; }
 /* Tu equipo en la computadora: recuadros cuadrados y chicos (9 dic, el usuario); sobra espacio abajo */
 .ajs-f-body > .ajs-fich{grid-template-columns:repeat(auto-fill,minmax(160px,180px));align-content:start}
 .ajs-f-body .ajs-fi{aspect-ratio:1/1;padding:12px 10px;gap:8px}
+.ajs-fi .ajs-nota{font-size:11px;line-height:1.15;margin-top:-1px}
+.ajs-f-body .ajs-fi{padding:10px 8px;gap:6px}
+.ajs-f-body .ajs-fi .t{gap:2px}
+.ajs-sk .t{width:100%}
+.ajs-fi.ajs-sk .ajs-sk-b{display:block;background:var(--field);color:transparent;padding:0;position:relative;overflow:hidden}
+.ajs-sk-b::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:ajs-sk-brillo 1.4s ease-in-out infinite}
+.ajs-sk-l1{height:16px;width:70%;border-radius:8px}
+.ajs-sk-l2{height:20px;width:44%;border-radius:999px}
+.ajs-sk-l3{height:12px;width:56%;border-radius:6px}
+@keyframes ajs-sk-brillo{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.ajs-sk-b::after{animation:none;display:none}}
 .ajs-f-body .ajs-fi .ava{width:56px;height:56px;border-radius:28px;font-size:19px}
 .ajs-imp{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:stretch}
 .ajs-prp{position:relative;overflow:hidden;background:var(--aurora);border-radius:18px;display:flex;justify-content:center;align-items:flex-end}
@@ -1030,6 +1041,7 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-cel .ajs-bt .s{width:84px}.ajs-cel .ajs-bt .s span{font-size:22px}
 .ajs-cel .ajs-bt .l b{font-size:26px}
 .ajs-cel .ajs-fich{grid-template-columns:1fr;gap:10px;flex:none}
+.ajs-cel > .mp-failed{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);padding:22px 16px}
 .ajs-cel .ajs-fi{flex-direction:row;text-align:left;padding:12px 14px;gap:14px;box-shadow:0 6px 18px rgba(80,20,40,.08);border-color:transparent}
 .ajs-cel .ajs-fi.on{border:2px solid var(--brand)}
 .ajs-cel .ajs-fi .ava{width:52px;height:52px;border-radius:26px;font-size:18px;flex:none}
@@ -2171,8 +2183,11 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .hero .ne-cap { color: rgba(255, 255, 255, .9); justify-content: center; }
 .hero .ne-ticket { max-width: 300px; width: 100%; margin: 0 auto; box-shadow: 0 10px 30px rgba(60, 0, 30, .25); border: none; }
 .field .static.ne-lock { display: flex; width: 100%; }
-.bizmark { overflow: hidden; }
-.bizmark .bizlogo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bizm { overflow: hidden; }
+.bizm > .bizlogo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ajs-fi-vacio { grid-column: 1 / -1; }
+.ajs-fi-vacio .empty { padding: 22px 12px; }
+.ajs-fi-vacio .empty span { font-size: 14px; font-weight: 700; line-height: 1.4; max-width: 420px; }
 
 /* Escáner de productos: cámara local y celular como lector de la computadora. */
 .sc-camera-body { width: 100%; }
