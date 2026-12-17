@@ -925,7 +925,6 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-pr .body .mm{position:absolute;left:0;right:0;top:34px;text-align:center;color:#fff;font:900 22px 'Baloo 2',sans-serif;letter-spacing:.5px}
 .ajs-pr .body .led{position:absolute;right:22px;bottom:16px;width:10px;height:10px;border-radius:5px;background:#5be38a;box-shadow:0 0 0 3px rgba(91,227,138,.28)}
 .ajs-pr .body .bt{position:absolute;left:22px;bottom:14px;width:30px;height:14px;border-radius:7px;background:#ffc629}
-.ajs-c-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font:800 13px/1 'Nunito',sans-serif;color:#fff}
 .ajs-logo{width:52px;height:52px;border-radius:16px;background:#fce4ec;color:#c2185b;font:800 19px 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
 .ajs-blk{background:var(--field);border-radius:16px;padding:14px 16px}
 .ajs-blk .kv{padding:7px 0;border-top:1px solid var(--line);align-items:center}.ajs-blk .kv:first-child{border-top:none}
@@ -945,6 +944,8 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-bt .l b{font:800 30px/1.05 'Baloo 2',sans-serif;color:var(--brand);letter-spacing:.3px;white-space:nowrap}
 .ajs-bt .s{width:104px;flex:none;background:var(--aurora);color:#fff;display:flex;align-items:center;justify-content:center;border-left:2px dashed #fff}
 .ajs-bt .s span{font:800 26px 'Baloo 2',sans-serif}
+/* Celular angosto (≤360): el número entero entra en su boleto (antes F001-00000046 pasaba el borde a 320). */
+@media (max-width:360px){.ajs-bt .l{padding:12px 14px}.ajs-bt .l b{font-size:22px;letter-spacing:0}.ajs-bt .s{width:72px}.ajs-bt .s span{font-size:21px}}
 .ajs-f-body > .ajs-imp,.ajs-f-body > .ajs-seg{flex:1}
 .ajs-imp{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:stretch}
 .ajs-prp{position:relative;overflow:hidden;background:var(--aurora);border-radius:18px;display:flex;justify-content:center;align-items:flex-end}
@@ -960,22 +961,37 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-pin .dots{display:flex;gap:12px}
 .ajs-pin .dots i{width:16px;height:16px;border-radius:8px;border:2px solid var(--border);background:#fff}
 .ajs-pin .dots i.f{background:var(--brand);border-color:var(--brand)}
-.ajs-f{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:stretch}
-.ajs-f-l{display:flex;flex-direction:column;gap:12px}
-.ajs-id{position:relative;border-radius:20px;background:var(--aurora);color:#fff;padding:16px 18px;height:136px;flex:none;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(80,20,40,.08)}
+/* Ajustes en la computadora (16 dic, propuesta A aprobada). REGLA DEL DUEÑO — mismo alto SIEMPRE: la columna de la izquierda (lista o riel) y
+   la del panel terminan a la misma altura. La fila mide lo del más alto de los dos, con tope en el alto de la pantalla (`Escritorio fit`:
+   la página no corre); lo que sobra corre DENTRO de su recuadro (`.ajs-lst`, `.ajs-f-body`, las columnas de Mi equipo). */
+.ajs-f{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:24px;align-items:stretch;flex:0 1 auto;min-height:0;transition:grid-template-columns .24s ease}
+.ajs-f.rail{grid-template-columns:88px minmax(0,1fr)}
+@media (prefers-reduced-motion:reduce){.ajs-f{transition:none}}
+.ajs-f-l{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.ajs-id{position:relative;border-radius:20px;background:var(--aurora);color:#fff;padding:10px 16px;min-height:68px;flex:none;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(80,20,40,.08)}
 .ajs-clip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
 .ajs-clip .stairs{position:absolute;right:0;bottom:0;width:100%;height:auto}
 .ajs-id > :not(.ajs-clip){position:relative;z-index:1}
-.ajs-id .tp{display:flex;gap:12px;align-items:center}
-.ajs-id .lg{width:46px;height:46px;border-radius:14px;background:#fff4e2;color:#a0124b;font:800 18px 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
-.ajs-id b{font:800 20px/1.15 'Baloo 2',sans-serif;display:block}
-.ajs-id .ruc{font:800 13.5px 'Nunito',sans-serif;opacity:.92}
-.ajs-id .chs{display:flex;gap:8px;flex-wrap:wrap}
-.ajs-lst{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);padding:6px 8px 8px}
-.ajs-lst .ajs-gt{padding:11px 12px 3px}
-.ajs-lst .ajs-row{min-height:52px;padding:6px 12px}
-.ajs-lst .ajs-row small{margin-top:1px}
-.ajs-f-r{display:flex;flex-direction:column;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);min-width:0}
+.ajs-id .lg{width:40px;height:40px;border-radius:12px;background:#fff4e2;color:#a0124b;font:800 16px 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.ajs-id b{font:800 17px/1.15 'Baloo 2',sans-serif;display:block;overflow-wrap:anywhere}
+.ajs-id .pl{font:800 13px 'Nunito',sans-serif;opacity:.92;display:block;margin-top:1px}
+.ajs-lst{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);padding:6px 8px 10px;flex:1 1 auto;min-height:0;overflow-y:auto}
+.ajs-lst .ajs-gt{padding:20px 12px 4px}
+.ajs-lst .ajs-gt:first-child{padding-top:10px}
+.ajs-lst .ajs-row{min-height:56px;padding:0 12px}
+.ajs-lst .ajs-row .ajs-ic{font-size:20px;border-radius:11px}
+.ajs-lst .ajs-row b{font-size:15.5px}
+.ajs-d{margin-left:auto;display:inline-flex;align-items:center;flex:none}
+.ajs-d .ajs-dot{margin:0}
+/* el riel: la lista encogida mientras Mi equipo ocupa el panel */
+.ajs-rail{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto}
+.ajs-rail .lg{width:44px;height:44px;border-radius:14px;background:#fce4ec;color:#c2185b;font:800 17px 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;margin-bottom:2px;flex:none}
+.ajs-rl{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px 6px;border-radius:14px;color:var(--ink);font:800 12px/1.1 'Nunito',sans-serif;text-align:center;flex:1 1 auto;max-height:104px}
+.ajs-rl .ajs-ic{width:36px;height:36px;border-radius:12px;font-size:21px}
+.ajs-rl:hover{background:#fdf6f9}
+.ajs-rl.on{background:#fff5f8;color:var(--brand)}
+.ajs-sep{width:28px;height:1px;background:var(--line);margin:3px 0;flex:none}
+.ajs-f-r{display:flex;flex-direction:column;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);min-width:0;min-height:0;background:#fff}
 .ajs-band{position:relative;height:136px;flex:none;border-radius:20px 20px 0 0;background:var(--aurora);color:#fff;padding:0 200px 0 22px;display:flex;align-items:center;gap:14px}
 .ajs-band > :not(.ajs-clip):not(.ajs-amaru){position:relative;z-index:1}
 .ajs-band .bi{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
@@ -983,7 +999,57 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-band p{font:700 13.5px/1.35 'Nunito',sans-serif;opacity:.95;margin-top:3px}
 .ajs-band .ajs-amaru{position:absolute;right:26px;bottom:10px;height:116px;width:auto;z-index:2;filter:drop-shadow(0 6px 10px rgba(60,0,20,.3));clip-path:inset(-30px -30px 0 -30px)}
 .ajs-band-t{min-width:0}
-.ajs-f-body{flex:1;min-height:0;background:#fff;border-radius:0 0 20px 20px;padding:18px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.ajs-f-body{flex:1 1 auto;min-height:0;overflow-y:auto;background:#fff;border-radius:0 0 20px 20px;padding:18px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.ajs-f-body:not(.eq) > :not(.ajs-imp):not(.ajs-seg){flex-shrink:0}
+.ajs-f-body.eq{overflow:hidden;gap:0}
+/* Mi equipo dentro del panel: dos columnas (accesos y personas | ficha) o, si el panel es angosto, una a la vez con su miga */
+.ajs-eq{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+.ajs-eq2,.ajs-eq1{flex:1 1 auto;min-height:0}
+.ajs-eq2{display:grid;grid-template-columns:minmax(340px,420px) minmax(340px,1fr);grid-template-rows:minmax(0,1fr);gap:22px}
+.ajs-eq2.uno{grid-template-columns:minmax(0,1fr)}
+.ajs-eq1{display:flex;flex-direction:column;gap:12px}
+.ajs-eq-l{padding:3px;margin:-3px;min-width:0;min-height:0;overflow-y:auto}
+.ajs-eq-r{min-width:0;min-height:0;display:flex;flex-direction:column}
+.ajs-ficha{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+.ajs-ficha-sc{flex:1 1 auto;min-height:0;overflow-y:auto;padding:3px;margin:-3px}
+.ajs-fh{display:flex;align-items:center;gap:14px;padding:0 2px 12px}
+.ajs-fh .sk-htext b{font:800 20px/1.15 'Baloo 2',sans-serif;color:var(--ink)}
+.ajs-fh .sk-htext small{font:700 13px 'Nunito',sans-serif;color:var(--muted)}
+.ajs-ficha .meq-hav{background:#fdf0f5}
+.ajs-ficha .meq-hnum b{color:var(--ink)}
+.ajs-ficha .meq-hnum small{color:var(--muted);opacity:1}
+.ajs-ficha .meq-hchips{margin:0 2px 4px}
+.ajs-ficha .meq-wchip{background:#efe9ec;color:var(--muted)}
+.ajs-ficha .meq-wchip.on,.ajs-ficha .meq-wchip.wa{background:#e6f4ea;color:#1b6e3a}
+.ajs-ficha .meq-wchip.away{background:#fff1c7;color:#8a5a00}
+.ajs-fcards{display:flex;flex-direction:column;gap:8px;padding:8px 2px 12px}
+.ajs-fcards > *{flex-shrink:0}
+.ajs-ficha .plg-head{min-height:56px;padding:8px 14px;gap:12px}
+.ajs-ficha .meq-foot{position:static;flex:none;padding:6px 0 0}
+/* subpáginas (Horarios, Avisos, Cierre de turno, Lo de hoy) en el mismo cuerpo, con su miga arriba */
+.ajs-pg{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+.ajs-pg-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:3px;margin:-3px;display:flex;flex-direction:column;gap:14px}
+.ajs-pg-body > *{flex-shrink:0}
+.ajs-pg-foot{flex:none;display:flex;justify-content:center;border-top:1px solid var(--line);margin:0 -22px -2px;padding:12px 22px 0}
+.ajs-pg-foot .btn{width:100%;max-width:420px}
+.ajs-miga{display:flex;align-items:center;gap:8px;flex:none;min-height:40px}
+.ajs-miga-bk{width:40px;height:40px;border-radius:20px;background:var(--field);color:var(--brand);display:grid;place-items:center;flex:none}
+.ajs-miga ol{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;min-width:0;font:700 13.5px 'Nunito',sans-serif;color:var(--ink)}
+.ajs-miga li{display:flex;align-items:center;gap:4px;min-width:0}
+.ajs-miga li a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;color:var(--muted)}
+.ajs-miga-sep{color:var(--label)}
+.ajs-miga li b{font:800 13.5px 'Nunito',sans-serif;color:var(--ink)}
+/* Lo de hoy: pestañas primarias de M3 (m3.material.io/components/tabs): ícono + texto + número, indicador de 3 px abajo */
+.ajs-tabs{display:flex;flex:none;border-bottom:1px solid var(--border)}
+.ajs-tabs button{flex:1 1 0;min-width:0;height:56px;display:flex;align-items:center;justify-content:center;padding:0 16px;font:800 16px/1 'Nunito',sans-serif;color:var(--muted);white-space:nowrap}
+.ajs-tabs button.on{color:var(--brand)}
+.ajs-tab-in{position:relative;display:inline-flex;align-items:center;gap:10px;height:56px}
+.ajs-tabs button.on .ajs-tab-in::after{content:'';position:absolute;left:-6px;right:-6px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
+.ajs-tab-n{font:800 12.5px/1 'Nunito',sans-serif;border-radius:999px;padding:5px 9px;background:var(--field);color:var(--muted)}
+.ajs-tabs button.on .ajs-tab-n{background:#fde3ec;color:#b3134f}
+.ajs-tab-n.cero{background:var(--field);color:var(--muted)}
+.ajs-tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:-3px;border-radius:12px}
+@media (max-width:520px){.ajs-tabs button{padding:0 8px}.ajs-tab-in{gap:6px}}
 .ajs-cel .ajs-blk{background:#fff;box-shadow:0 6px 18px rgba(80,20,40,.08);border-radius:20px;padding:16px}
 .ajs-cel .ajs-blk .ajs-kvs .kv{padding:7px 0}
 .ajs-cel .ajs-bt .l{background:#fff}
@@ -1028,7 +1094,6 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-dot.bad{background:#ff8a80;box-shadow:0 0 0 3px rgba(255,138,128,.35)}
 .ajs-row .ajs-dot.ok{background:#1e9e4a;box-shadow:0 0 0 3px #d7f0de}
 .ajs-row .ajs-dot.bad{background:#d93025;box-shadow:0 0 0 3px #fbd7d3}
-.ajs-c-chip .ajs-dot{margin:0}
 .ajs-guia .btn{width:auto;padding:0 20px;align-self:flex-start}
 .ajs-guia .sg-resume{margin:2px 0 8px}
 .ajs-am{display:flex;justify-content:center;margin:2px 0 14px;overflow:visible}
@@ -6615,11 +6680,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meq-vacio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px 24px 30px;margin:auto}
 .meq-vacio b{font:800 22px/1.2 'Baloo 2',sans-serif}.meq-vacio p{font:700 15px/1.4 'Nunito';color:var(--muted);max-width:360px;margin-bottom:8px}
 .btn.outsm.meq-wa{color:#1b7f43}
-.meq-a{display:grid;grid-template-columns:430px minmax(0,1fr);gap:16px;align-items:stretch;min-height:calc(100vh - 150px)}
-.meq-l{display:flex;flex-direction:column;padding:16px;min-width:0}
-.meq-r{padding:0;display:flex;flex-direction:column;overflow:hidden;min-width:0;position:relative}
-.meq-r .pv-cards{padding:14px 16px;gap:10px}
-.meq-r .plg-head{min-height:58px;padding:10px 14px;gap:10px}
 .meq-foot{padding:8px 14px 10px;border-top:1px solid var(--line);flex:none;position:sticky;bottom:0;background:#fff}
 .meq-list{list-style:none;margin:0;padding:0}
 .meq-list li{margin:0}
@@ -6629,8 +6689,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meq-who{min-width:0}
 .meq-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meq-add{height:42px;border-radius:12px}
-.meq-vacio-card{display:flex;min-width:0}
-.meq-vacio-card .meq-vacio{width:100%}
 .meq-ver{border-radius:24px;padding:0 34px}
 .meq-solo{display:block;width:100%;min-height:48px;margin-top:4px;color:var(--brand);font:800 15px 'Nunito',sans-serif;text-align:center}
 .meq-aviso{display:flex;gap:10px;align-items:flex-start;background:var(--warnSoft);color:var(--warn);border-radius:14px;padding:12px 14px;font:700 13.5px/1.35 'Nunito',sans-serif;margin-top:12px}
@@ -6674,7 +6732,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meq-split .btn{flex:1;min-width:0;border-radius:28px 0 0 28px;box-shadow:none;height:56px;margin:0}
 .meq-more{width:60px;flex:none;display:grid;place-items:center;background:#17863f;color:#fff;border-left:1.5px solid rgba(255,255,255,.55);border-radius:0 28px 28px 0}
 .meq-baja-m{width:100%;height:56px;border-radius:28px}
-@media (max-width:899px){.meq-a{display:block}}
 .meq-chk{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;text-align:left}
 .meq-chk .ic{color:var(--brand)}
 .meq-chk.fijo .ic{color:var(--muted)}
@@ -6688,7 +6745,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meq-more{background:#0f6530}
 .meq-pwa .meq-c{display:none}
 @media (max-width:359px){.meq-pwa .meq-l{display:none}.meq-pwa .meq-c{display:inline}}
-
 /* ===== Mi equipo, fase 2 (14 dic): horario, no viene, avisos y los 4 accesos. Prefijo meqh- ===== */
 .meqh-rot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 8px}
 .meqh-rot:first-child{margin-top:4px}
@@ -6768,11 +6824,7 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meqh-fila+.meqh-fila{border-top:1px solid var(--line)}
 .meqh-clic{cursor:pointer}
 /* páginas de los accesos */
-.meqh-pag{max-width:860px;margin:0 auto;min-height:calc(100vh - 150px)}
-.meqh-back{display:grid;place-items:center;width:48px;height:48px;border-radius:24px;color:#fff;flex:none}
 .meqh-cards{gap:14px}
-.meqh-pgfoot{display:flex;justify-content:center}
-.meqh-pgfoot .btn{width:100%;max-width:420px}
 .meqh-days7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .meqh-days7 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--border);color:var(--ink)}
 .meqh-days7 button small{font:700 11.5px 'Nunito',sans-serif;color:var(--muted);text-transform:capitalize}
@@ -6790,14 +6842,22 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meqh-hfila+.meqh-hfila,.meq-list li+li .meqh-hfila{border-top:1px solid var(--line)}
 .meqh-monto{font:800 17px 'Baloo 2',sans-serif;white-space:nowrap}
 .meqh-medios{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.meqh-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.meqh-res{margin:0;font:600 14px/1.35 'Nunito',sans-serif;color:var(--muted)}
+.meqh-res b{font-weight:800;color:var(--ink)}
+.meqh-res .warn{font-weight:800;color:var(--warn)}
 .meqh-medio{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:16px;background:var(--field);font:800 12.5px 'Nunito',sans-serif;color:var(--ink)}
 .meqh-pick{min-height:44px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--border);font-size:14px}
 .meqh-dar{padding:8px 0 12px}.meqh-dar+.meqh-dar{border-top:1px solid var(--line)}
 .meqh-dar>b{display:block;margin-bottom:8px;font:800 14.5px 'Nunito',sans-serif}
-.meqh-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:16px;padding:4px;box-shadow:0 1px 2px rgba(122,10,54,.06),0 0 0 1px var(--line)}
-.meqh-nav b{font:800 15.5px 'Nunito',sans-serif;text-transform:capitalize;text-align:center}
-.meqh-nav button{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:var(--brand)}
+.meqh-fechafila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.meqh-fechafila .meq-p{margin:0}
+.meqh-nav{display:inline-flex;align-items:center;gap:8px;max-width:100%}
+.meqh-fecha{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--border);font:800 15.5px 'Nunito',sans-serif;text-transform:capitalize;white-space:nowrap;color:var(--ink)}
+.meqh-fecha .ic{color:var(--brand)}
+.meqh-nav button{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--field);color:var(--brand)}
 .meqh-nav button:disabled{opacity:.35}
+@media (max-width:899px){.meqh-fechafila{justify-content:center;text-align:center}}
 .meqh-aviso{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--field)}
 .meqh-sw{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 0}
 .meqh-sw+.meqh-sw{border-top:1px solid var(--line)}
@@ -6814,8 +6874,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meqh-shgrid.meqh-shed{grid-template-columns:1fr}
 .meqh-shed .meqh-ctrs{flex-direction:column}
 .meqh-days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;overflow:visible;padding:0}
-.meq-r .pv-cards{overflow-y:auto;min-height:0}
-.meqh-pag{width:100%}
 .meqh-days{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;overflow:visible}
 @media (max-width:420px){.meqh-rrow{flex-wrap:wrap}.meqh-rrow .meqh-time{flex:1 1 100%}}
 .meqh-step{flex:none}
@@ -6849,21 +6907,12 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meqh-lista{padding:4px 16px}
 .meqh-lfila{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 0;text-align:left;color:var(--ink)}
 .meqh-lfila+.meqh-lfila,.meqh-lfila+.meqh-lno{border-top:1px solid var(--line)}
-.meqh-lmed{font:600 13px 'Nunito',sans-serif;color:var(--muted);white-space:nowrap}
 .meqh-lbtn{width:auto;margin-left:auto;padding:0 18px}
 .meqh-lfila .meqh-lbtn+.meqh-monto{min-width:96px;text-align:right}
 .meqh-lfila .meqh-otxt{flex:1}
 .meqh-lno{margin:0;padding:12px 0;font:600 14px/1.4 'Nunito',sans-serif;color:var(--muted)}
 .meqh-lno .meq-kick{margin-right:8px}
 }
-/* computadora (15 dic, el dueño: "no se estira, una sola barra"): la página de cada acceso de Mi equipo llena el alto que hay
-   entre la cabecera y el borde de abajo (`Escritorio fit`: la página no corre); su cabecera de color y su pie quedan fijos y
-   SOLO corre lo de en medio, dentro del recuadro (la barra fina de Yupana de la regla general). Nada sale del fondo blanco. */
-.meqh-pag{flex:1 1 auto;min-height:0;height:auto;align-self:center;overflow:hidden;display:flex;flex-direction:column}
-.meqh-pag .pv{flex:1 1 auto!important;min-height:0!important;overflow:hidden}
-.meqh-pag .pv-hero{flex:none;border-radius:18px 18px 0 0}
-.meqh-pag .pv-cards{flex:1 1 auto;overflow-y:auto;min-height:0;padding-bottom:18px}
-.meqh-pag .meqh-pgfoot{flex:none;position:static;border-radius:0 0 18px 18px}
 /* ventana Turnos: lista y ventana chica (propuesta A) */
 .meqh-tarriba{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .meqh-tarriba .meq-p{flex:1;margin:0}
