@@ -906,9 +906,6 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-opt.on .ic{color:var(--brand)}
 .ajs-card{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);padding:18px}
 .ajs-card .flabel{margin-bottom:10px}
-.ajs-kvs .kv{padding:10px 0;border-top:1px solid var(--line);align-items:center}
-.ajs-kvs .kv:first-child{border-top:none}
-.ajs-kvs .kv > span:first-child{white-space:nowrap}
 .ajs-mrows{display:flex;flex-direction:column}
 .ajs-mrows .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .ajs-mrows .it:first-child{border-top:none;padding-top:2px}
@@ -936,16 +933,6 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-guia b{font:800 19px/1.2 'Baloo 2',sans-serif}
 .ajs-guia span{font:700 13.5px 'Nunito',sans-serif;color:var(--muted)}
 .ajs-guia em{font:800 14px/1.35 'Nunito',sans-serif;font-style:normal;color:var(--brand);margin:6px 0 8px}
-.ajs-bts{display:flex;flex-direction:column;gap:10px}
-.ajs-bt{display:flex;border-radius:18px;overflow:hidden;min-height:88px}
-.ajs-bt .l{flex:1;min-width:0;background:var(--field);padding:12px 18px;display:flex;flex-direction:column;justify-content:center;gap:1px}
-.ajs-bt .l span{font:800 14px/1.25 'Nunito',sans-serif;color:var(--ink)}
-.ajs-bt .l small{font:700 12px 'Nunito',sans-serif;color:var(--label)}
-.ajs-bt .l b{font:800 30px/1.05 'Baloo 2',sans-serif;color:var(--brand);letter-spacing:.3px;white-space:nowrap}
-.ajs-bt .s{width:104px;flex:none;background:var(--aurora);color:#fff;display:flex;align-items:center;justify-content:center;border-left:2px dashed #fff}
-.ajs-bt .s span{font:800 26px 'Baloo 2',sans-serif}
-/* Celular angosto (≤360): el número entero entra en su boleto (antes F001-00000046 pasaba el borde a 320). */
-@media (max-width:360px){.ajs-bt .l{padding:12px 14px}.ajs-bt .l b{font-size:22px;letter-spacing:0}.ajs-bt .s{width:72px}.ajs-bt .s span{font-size:21px}}
 .ajs-f-body > .ajs-imp,.ajs-f-body > .ajs-seg{flex:1}
 .ajs-imp{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:stretch}
 .ajs-prp{position:relative;overflow:hidden;background:var(--aurora);border-radius:18px;display:flex;justify-content:center;align-items:flex-end}
@@ -1000,7 +987,7 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-band .ajs-amaru{position:absolute;right:26px;bottom:10px;height:116px;width:auto;z-index:2;filter:drop-shadow(0 6px 10px rgba(60,0,20,.3));clip-path:inset(-30px -30px 0 -30px)}
 .ajs-band-t{min-width:0}
 .ajs-f-body{flex:1 1 auto;min-height:0;overflow-y:auto;background:#fff;border-radius:0 0 20px 20px;padding:18px 22px 20px;display:flex;flex-direction:column;gap:12px}
-.ajs-f-body:not(.eq) > :not(.ajs-imp):not(.ajs-seg){flex-shrink:0}
+.ajs-f-body:not(.eq) > :not(.ajs-imp):not(.ajs-seg):not(.ajsr){flex-shrink:0}
 .ajs-f-body.eq{overflow:hidden;gap:0}
 /* Mi equipo dentro del panel: dos columnas (accesos y personas | ficha) o, si el panel es angosto, una a la vez con su miga */
 .ajs-eq{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
@@ -1051,11 +1038,6 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:-3px;border-radius:12px}
 @media (max-width:520px){.ajs-tabs button{padding:0 8px}.ajs-tab-in{gap:6px}}
 .ajs-cel .ajs-blk{background:#fff;box-shadow:0 6px 18px rgba(80,20,40,.08);border-radius:20px;padding:16px}
-.ajs-cel .ajs-blk .ajs-kvs .kv{padding:7px 0}
-.ajs-cel .ajs-bt .l{background:#fff}
-.ajs-cel .ajs-bt{box-shadow:0 6px 18px rgba(80,20,40,.08)}
-.ajs-cel .ajs-bt .s{width:84px}.ajs-cel .ajs-bt .s span{font-size:22px}
-.ajs-cel .ajs-bt .l b{font-size:26px}
 .ajs-cel > .mp-failed{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);padding:22px 16px}
 .ajs-cel .ajs-imp{display:flex;flex-direction:column;gap:0;background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);overflow:hidden}
 .ajs-cel .ajs-pr{--ph:300px !important}
@@ -1075,9 +1057,39 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-ml2 .ajs-gt:first-child{padding-top:8px}
 .ajs-ml2 .ajs-row{min-height:58px;padding:7px 8px}
 .ajs-cel{display:flex;flex-direction:column;gap:18px}
+
+/* Ajustes › Tu negocio (propuesta A, 17 dic): "Así sale en tu boleta" y los datos en 3 grupos con su lápiz. */
+.ajn{display:flex;flex-direction:column;gap:12px;flex:1 0 auto;min-width:0}
+.ajn-top{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:20px;flex:1 0 auto;align-items:stretch}
+.ajn-stage{background:var(--field);border-radius:16px;padding:14px 16px 12px;display:flex;flex-direction:column;min-width:0}
+.ajn-cap,.ajn-sec{font:900 12.5px/1.2 'Nunito',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ajn-cap{margin-bottom:10px}
+.ajn-paper{flex:1 1 auto;background:#fff;padding:12px 16px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;filter:drop-shadow(0 4px 8px rgba(80,20,40,.12));--z:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - var(--z)*.5) no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - var(--z)*.5) no-repeat}
+.ajn-lg{width:38px;height:38px;border-radius:12px;background:#fce4ec;color:#c2185b;font:800 14px 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;flex:none;margin-bottom:6px}
+.ajn-nm{font:800 17px/1.15 'Baloo 2',sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.ajn-sm{font:700 12px/1.45 'Nunito',sans-serif;color:#4a3d43;overflow-wrap:anywhere}
+.ajn-box{margin-top:8px;width:100%;border-top:1.5px dashed #d9ced2;border-bottom:1.5px dashed #d9ced2;padding:7px 0;font:900 12px/1.4 'Nunito',sans-serif;letter-spacing:.04em;color:var(--ink)}
+.ajn-box small{display:block;font:800 13px 'Baloo 2',sans-serif;letter-spacing:.06em}
+.ajn-sk{width:100%;margin:10px 0;display:flex;gap:10px}
+.ajn-sk i{display:block;height:8px;border-radius:4px;background:#efe6ea}.ajn-sk i:first-child{flex:1}.ajn-sk i:last-child{width:34px}
+.ajn-tot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:center;font:900 13px 'Nunito',sans-serif;color:var(--ink);border-top:1.5px dashed #d9ced2;padding-top:10px}
+.ajn-tot i{display:block;width:60px;height:10px;border-radius:5px;background:#efe6ea}
+.ajn-btn{margin-top:10px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #f3bcd0;background:#fff;color:#c2185b;font:900 15px 'Nunito',sans-serif;white-space:nowrap}
+.ajn-list{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ajn-g{background:var(--field);border-radius:16px;padding:10px 8px 10px 16px;display:flex;align-items:center;gap:10px;flex:1 1 0;min-width:0}
+.ajn-g .in{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.ajn-kv{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ajn-lb{font:800 12.5px/1.2 'Nunito',sans-serif;color:var(--muted)}
+.ajn-v{font:800 15px/1.3 'Nunito',sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.ajn-pen{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff1f5;color:#c2185b;flex:none}
+.ajn.cel .ajn-top{display:flex;flex-direction:column;gap:14px}
+.ajn.cel .ajn-paper{flex:none}
+.ajn.cel .ajn-stage{padding:16px}
+.ajn.cel .ajn-g{flex:none;background:#fff;box-shadow:0 6px 18px rgba(80,20,40,.08);border-radius:20px;padding:14px 8px 14px 16px}
+.ajn.cel{gap:14px}
+@media (max-width:1180px){.ajn-top{display:flex;flex-direction:column;gap:14px}.ajn-paper{flex:none}.ajn-g{flex:none}}
 .ajs-cel .ajs-warn b{font:800 17px/1.25 'Baloo 2',sans-serif}
 .ajs-cel .ajs-guia b{font-size:18px;font:800 19px/1.2 'Baloo 2',sans-serif}
-.ajs-cel .ajs-bt .l small,.ajs-cel .ajs-mrows .it small{font-size:14px}
 .ajs-cel .ajs-impr .flabel{margin-bottom:18px}
 .ajs-cel .ajs-prp{border-radius:0;height:150px}
 .ajs-cel .ajs-prp .in{zoom:.42;margin-bottom:12px}
@@ -1089,7 +1101,6 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-h{font-size:16px;font-weight:900;display:block}
 .ajs-nm{font-size:17px;font-weight:900;display:block}
 .ajs-nt{font-size:13px;font-weight:700;color:var(--muted)}
-.ajs-kvb,.ajs-kvs .kv > .ajs-kvb{white-space:normal;text-align:right;min-width:0}
 .ajs-dot.ok{background:#5be38a;box-shadow:0 0 0 3px rgba(91,227,138,.25)}
 .ajs-dot.bad{background:#ff8a80;box-shadow:0 0 0 3px rgba(255,138,128,.35)}
 .ajs-row .ajs-dot.ok{background:#1e9e4a;box-shadow:0 0 0 3px #d7f0de}
@@ -7094,6 +7105,53 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
   .ini-m .ini-sub { font-size: 14px; max-width: 44%; }
   .ini-m .ini-amaru img { height: 150px; }
 }
+
+/* ---- Ajustes › Series y numeración (17 dic, "Tabla de series" aprobada): la lista, las otras computadoras y la ventana ---- */
+.ajsr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}
+.ajsr-list{flex:1;min-height:0;display:flex;flex-direction:column}
+.ajsr-row{flex:1;min-height:56px;max-height:68px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.ajsr-row:last-child{border-bottom:0}
+.ajsr-chip{width:40px;height:40px;border-radius:13px;background:#fdf0f5;color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.ajsr-t{flex:1 1 150px;min-width:0;display:flex;flex-direction:column}
+.ajsr-t b{font:800 15px/1.25 'Nunito',sans-serif;color:var(--ink)}
+.ajsr-t small{font:700 13px/1.3 'Nunito',sans-serif;color:var(--label)}
+.ajsr-ser{height:36px;min-width:72px;padding:0 14px;border-radius:12px;background:var(--field);color:var(--brand);font:800 20px/36px 'Baloo 2',sans-serif;text-align:center;letter-spacing:.5px;flex:none}
+.ajsr-btn{height:48px;padding:0 16px;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--brand);font:800 14.5px 'Nunito',sans-serif;background:transparent;flex:none}
+.ajsr-btn:hover{background:var(--field)}
+.ajsr-btn:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.ajsr-otras{flex:none;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ajsr-lab{display:block;font:900 11px/1 'Nunito',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--label)}
+.ajsr-card{background:var(--field);border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ajsr-card .ajsr-chip{background:#fff;color:var(--label)}
+.ajsr-pills{display:flex;gap:6px;flex-wrap:wrap}
+.ajsr-pills i{font:800 14px/26px 'Baloo 2',sans-serif;font-style:normal;background:#fff;color:var(--ink);border-radius:10px;padding:0 9px;height:26px;letter-spacing:.3px}
+.ajsr.cel{flex:none;gap:14px}
+.ajsr.cel .ajsr-list{flex:none;background:#fff;border-radius:20px;padding:6px 16px;box-shadow:0 6px 18px rgba(80,20,40,.08)}
+.ajsr.cel .ajsr-row{max-height:none;min-height:64px;gap:12px;padding:6px 0}
+.ajsr.cel .ajsr-ser{min-width:64px;padding:0 10px;font-size:19px}
+.ajsr.cel .ajsr-btn{padding:0;width:48px}
+.ajsr.cel .ajsr-t small{font-size:14px}
+.ajsr.cel .ajsr-otras{margin-top:0}
+.ajsr.cel .ajsr-card{background:#fff;box-shadow:0 6px 18px rgba(80,20,40,.08);border-radius:20px;padding:14px 16px}
+.ajsr.cel .ajsr-card .ajsr-chip{background:#fdf0f5;color:var(--brand)}
+.ajsr.cel .ajsr-pills{flex-basis:100%}
+.ajsr.cel .ajsr-pills i{background:var(--field)}
+@media (max-width:360px){.ajsr.cel .ajsr-list{padding:6px 12px}.ajsr.cel .ajsr-row{gap:8px}.ajsr.cel .ajsr-chip{width:36px;height:36px}.ajsr.cel .ajsr-ser{min-width:56px;font-size:17px}}
+.ajsr-form{display:flex;flex-direction:column;gap:18px}
+.ajsr-form .field{margin-top:0 !important}
+.ajsr-sub{display:flex;flex-direction:column;gap:12px}
+.ajsr-serie input{font:800 24px 'Baloo 2',sans-serif !important;letter-spacing:4px;text-transform:uppercase}
+.ajsr-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ajsr-rules li{display:flex;align-items:center;gap:9px;font:800 14px/1.3 'Nunito',sans-serif}
+.ajsr-rules li.ok{color:var(--ok)}
+.ajsr-rules li.bad{color:var(--bad)}
+.ajsr-rules li.wait{color:var(--label);font-weight:700}
+.ajsr-qty{display:flex;flex-direction:column;gap:8px}
+.ajsr-qty .qf{width:290px;max-width:100%}
+.ajsr-qty > p{font:700 13px/1.35 'Nunito',sans-serif;color:var(--muted);margin:0}
+.ajsr-qty .hint{margin-top:0}
+.ajsr-keep{display:flex;gap:8px;align-items:flex-start;font:700 13px/1.35 'Nunito',sans-serif;color:var(--muted);margin:0}
+.ajsr-keep .ic{color:var(--brand);line-height:1.1}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
