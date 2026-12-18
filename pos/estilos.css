@@ -7152,6 +7152,125 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .ajsr-qty .hint{margin-top:0}
 .ajsr-keep{display:flex;gap:8px;align-items:flex-start;font:700 13px/1.35 'Nunito',sans-serif;color:var(--muted);margin:0}
 .ajsr-keep .ic{color:var(--brand);line-height:1.1}
+
+/* Cajas por plan (17 dic 2026, fotos aprobadas "tarjetas limpias" y "Panel con pestañas"). Prefijo cjp-. */
+.cjp-col { width: 100%; max-width: 1188px; margin: 0 auto; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; container-type: inline-size; container-name: cjp; }
+.cjp-strip { position: relative; flex: none; border-radius: 20px; background: var(--aurora); color: #fff; padding: 10px 14px 10px 22px; display: flex; align-items: center; gap: 8px 28px; overflow: hidden; min-height: 72px; box-sizing: border-box; }
+.cjp-strip > .stairs { position: absolute; right: 0; bottom: 0; width: 390px; height: 244px; pointer-events: none; }
+.cjp-strip > :not(.stairs) { position: relative; z-index: 1; }
+.cjp-sm { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cjp-sg { font: 800 17px/1.2 'Nunito', sans-serif; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 8px; }
+.cjp-sg b { font: 800 32px/1 'Baloo 2', sans-serif; }
+.cjp-sm small { font: 800 13.5px/1.2 'Nunito', sans-serif; opacity: .95; }
+.cjp-buy { margin-left: auto; height: 48px; padding: 0 20px; border-radius: 24px; background: #fff; color: var(--brand); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 900 15.5px/1 'Nunito', sans-serif; white-space: nowrap; cursor: pointer; flex: none; }
+.cjp-buy small { font: 800 13.5px 'Nunito', sans-serif; color: var(--muted); }
+.cjp-buy:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px #8e0f43; }
+.cjp-buy.out { margin: 0; width: 100%; background: #fff; border: 1.5px solid var(--border); box-shadow: none; }
+@container cjp (max-width: 760px) { .cjp-buy small { display: none; } .cjp-sg b { font-size: 26px; } }
+.cjp-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px; margin: -4px; }
+.cjp-scroll:hover { scrollbar-width: thin; scrollbar-color: #e3b9ca transparent; }
+.cjp-scroll::-webkit-scrollbar { width: 0; } .cjp-scroll:hover::-webkit-scrollbar { width: 6px; } .cjp-scroll:hover::-webkit-scrollbar-thumb { background: #e3b9ca; border-radius: 3px; }
+.cjp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .cjp-grid { grid-template-columns: 1fr; } }
+.cj-m .cjp-grid { grid-template-columns: 1fr; gap: 12px; }
+.cjp-tj { position: relative; overflow: hidden; width: 100%; min-height: 96px; display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 20px; box-shadow: 0 4px 14px rgba(80, 20, 40, .08); padding: 16px; text-align: left; font-family: inherit; cursor: pointer; transition: box-shadow .15s; box-sizing: border-box; }
+.cjp-tj:hover { background: #fff; box-shadow: 0 8px 20px rgba(80, 20, 40, .14); }
+.cjp-tj:focus-visible { outline: 3px solid #8e0f43; outline-offset: 2px; }
+.cjp-tj > * { position: relative; }
+.cjp-tj::before { content: attr(data-wm) / ''; font-family: 'MDI'; position: absolute; right: -14px; top: -22px; font-size: 104px; line-height: 1; color: rgba(194, 24, 91, .05); pointer-events: none; }
+.cjp-tj.cerrada::before, .cjp-tj.sin_abrir::before { color: rgba(94, 79, 85, .07); }
+.cjp-tj.libre::before { top: auto; bottom: -24px; color: rgba(255, 198, 41, .2); }
+.cjp-n { width: 56px; height: 56px; flex: none; display: grid; place-items: center; font: 800 30px/1 'Baloo 2', sans-serif; background: #fde7ef; color: #c2185b; border-radius: 16px; box-sizing: border-box; }
+.cjp-tj.cerrada .cjp-n, .cjp-tj.sin_abrir .cjp-n { background: #f1ebee; color: #6b5a61; }
+.cjp-tj.libre .cjp-n { background: transparent; border: 2px dashed #d2bcc6; color: #a8979f; }
+.cjp-nm { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.cjp-nm b { font: 800 20px/1 'Baloo 2', sans-serif; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cjp-mt { margin-left: auto; font: 800 24px/1 'Baloo 2', sans-serif; white-space: nowrap; color: var(--ink); }
+.cj-m .cjp-tj { padding: 14px; }
+.cj-m .cjp-n { width: 52px; height: 52px; font-size: 28px; }
+.cj-m .cjp-tj::before { right: -12px; top: -18px; }
+.cj-m .cjp-tj.libre::before { top: auto; }
+.cjp-chip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 11px; border-radius: 13px; font: 900 12.5px/1 'Nunito', sans-serif; white-space: nowrap; background: #f1ebee; color: #6b5a61; }
+.cjp-chip.abierta { background: var(--okSoft); color: var(--ok); }
+.cjp-chip.libre { background: #ffc629; color: #5a1030; }
+.cjp-dot { width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; flex: none; }
+.cjp-hsub { text-align: center; color: #fff; font: 800 13.5px/1 'Nunito', sans-serif; opacity: .95; margin-top: 6px; }
+.cj-m .cj-body > .cjp-buy { flex: none; }
+.cjp-pronto { font: 700 15.5px/1.4 'Nunito', sans-serif; color: var(--muted); text-align: center; padding: 8px 0 4px; }
+.cj-wchip.libre { background: #ffc629; color: #5a1030; }
+
+/* El detalle de una caja */
+.cjp-col > .cjp-det { flex: 0 1 auto; min-height: 0; width: 100%; max-width: 900px; margin: 0 auto; }
+.cjp-det .ajs-band { padding-right: 200px; }
+.cjp-det .ajs-band .cj-back { margin-right: -4px; }
+.cjp-bm { margin-left: auto; margin-right: 8px; text-align: right; min-width: 0; }
+.cjp-bm small { display: block; font: 800 13px/1.2 'Nunito', sans-serif; opacity: .95; }
+.cjp-bm b { display: block; font: 800 44px/1 'Baloo 2', sans-serif; white-space: nowrap; }
+.cjp-det .cj-wchip { margin-top: 2px; }
+.cjp-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; background: var(--bg); padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+.cjp-body:hover { scrollbar-width: thin; scrollbar-color: #e3b9ca transparent; }
+.cjp-body::-webkit-scrollbar { width: 0; } .cjp-body:hover::-webkit-scrollbar { width: 6px; } .cjp-body:hover::-webkit-scrollbar-thumb { background: #e3b9ca; border-radius: 3px; }
+.cjp-body > * { flex: none; }
+.cjp-foot { flex: none; padding: 12px 22px; border-top: 1px solid var(--line); background: #fff; border-radius: 0 0 20px 20px; }
+.cjp-tabs { background: #fff; }
+.cjp-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+.cjp-dos.uno { grid-template-columns: 1fr; }
+.cjp-card { background: #fff; box-shadow: 0 4px 14px rgba(80, 20, 40, .08); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cjp-card h3 { font: 900 12px/1 'Nunito', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; color: var(--label); margin: 0; }
+.cjp-vacio { font: 700 14.5px/1.4 'Nunito', sans-serif; color: var(--muted); text-align: center; padding: 10px 0; }
+.cjp-bar-empezo { background: #ece4e8; } .cjp-bar-empezo i { background: #8f7f86; }
+.cjp-qr { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.cjp-qr + .cjp-qr, .cjp-pg + .cjp-pg { border-top: 1px solid var(--line); }
+.cjp-qr .meq-who, .cjp-pg .meq-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cjp-qr .meq-who b, .cjp-pg .meq-who b, .cjp-pr .meq-who b { white-space: normal; overflow: visible; text-overflow: clip; }
+.cjp-qr .cj-av { width: 40px; height: 40px; }
+.cjp-sh { display: flex; align-items: center; min-height: 48px; gap: 12px; }
+.cjp-sh-linea { border-bottom: 1px solid var(--line); padding-bottom: 12px; min-height: 0; }
+.cjp-st { font: 900 12px/1.2 'Nunito', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; color: var(--label); }
+.cjp-st em { font-style: normal; display: inline-block; white-space: nowrap; text-transform: none; letter-spacing: 0; font-weight: 800; font-size: 13px; color: var(--muted); }
+.cjp-tot { margin-left: auto; font: 800 24px/1 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.cjp-plus { margin-left: auto; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--border); background: #fff; color: var(--brand); display: grid; place-items: center; cursor: pointer; flex: none; }
+.cjp-lena { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 800 13.5px 'Nunito', sans-serif; color: var(--muted); }
+.cjp-libre { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 0 8px; }
+.cjp-pr { position: relative; display: flex; align-items: center; gap: 4px; }
+.cjp-pr + .cjp-pr { border-top: 1px solid var(--line); }
+.cjp-pr .meq-row { flex: 1; min-width: 0; }
+.cjp-kw { position: relative; flex: none; }
+.cjp-kb { width: 48px; height: 48px; border-radius: 50%; color: var(--label); display: grid; place-items: center; cursor: pointer; }
+.cjp-kb:hover { background: #fdf6f9; }
+.cjp-scrim { position: fixed; inset: 0; z-index: 40; background: transparent; }
+.cjp-menu { position: absolute; right: 8px; top: 44px; z-index: 41; background: #fff; border-radius: 16px; box-shadow: 0 10px 28px rgba(60, 20, 40, .22); padding: 6px; min-width: 230px; }
+.cjp-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; font: 800 15px 'Nunito', sans-serif; color: var(--ink); text-align: left; }
+.cjp-menu button:hover { background: #fdf6f9; }
+.cjp-menu button .ic { color: var(--label); } .cjp-menu button.bad, .cjp-menu button.bad .ic { color: var(--bad); }
+.cjp-pg { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.mb.cjp-mb { width: 36px; height: 36px; border-radius: 11px; font-size: 17px; display: inline-grid; place-items: center; flex: none; }
+.cjp-vd { display: flex; flex-direction: column; }
+.cjp-vb { text-align: center; padding: 6px 0 16px; }
+.cjp-vb small { display: block; font: 800 14px 'Nunito', sans-serif; color: var(--muted); }
+.cjp-vb b { font: 800 44px/1.1 'Baloo 2', sans-serif; color: var(--ink); }
+.cjp-vr { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); font: 700 15.5px 'Nunito', sans-serif; color: var(--muted); }
+.cjp-vr b { color: var(--ink); font-weight: 800; text-align: right; }
+.cjp-as { display: flex; flex-direction: column; gap: 18px; }
+.cjp-lista { display: flex; flex-direction: column; gap: 8px; padding: 3px; }
+.cjp-nota { font: 700 14px/1.4 'Nunito', sans-serif; color: var(--warn); background: var(--warnSoft); border-radius: 12px; padding: 10px 12px; }
+.cjp-cn { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #fde7ef; color: #c2185b; font: 800 20px/1 'Baloo 2', sans-serif; }
+
+/* Celular: pestañas, cuerpo y pie fijo sobre la barra de abajo */
+.cjp-m { display: flex; flex-direction: column; gap: 12px; padding-bottom: 76px; }
+.cjp-m .cjp-tabs { border-radius: 18px; box-shadow: 0 4px 14px rgba(80, 20, 40, .08); overflow: hidden; border-bottom: 0; }
+.cjp-m .ajs-tabs button { font-size: 14px; padding: 0 4px; }
+.cjp-m .ajs-tab-in { gap: 5px; }
+.cjp-mbody { display: flex; flex-direction: column; gap: 12px; }
+.cjp-m .cjp-dos { display: contents; }
+.cjp-foot-m { position: fixed; left: 0; right: 0; bottom: calc(77px + env(safe-area-inset-bottom)); z-index: 20; border-radius: 0; background: rgba(251, 247, 248, .96); padding: 10px 16px; max-width: 600px; margin: 0 auto; }
+@media (max-width: 420px) { .cjp-m .ajs-tab-in .ic { display: none; } .cjp-m .ajs-tabs button { padding: 0 6px; font-size: 15px; } }
+@media (max-width: 340px) { .cjp-m .ajs-tab-n { display: none; } .cjp-m .ajs-tabs button { font-size: 14px; } }
+.cjp-cap { text-align: center; margin: 0; }
+.cjp-alc { flex-direction: row; align-items: center; justify-content: space-between; font: 800 15px 'Nunito', sans-serif; color: var(--muted); }
+.cjp-alc b { font: 800 24px/1 'Baloo 2', sans-serif; color: var(--ink); }
+@media (max-width: 359px) { .cj-m .cjp-buy small { display: none; } .cj-m .cjp-tj { gap: 10px; padding: 12px; } .cj-m .cjp-n { width: 46px; height: 46px; font-size: 24px; } .cj-m .cjp-mt { font-size: 21px; } .cj-m .cjp-nm b { font-size: 18px; } }
+.cjp-card { --ina-ok: #2f9e57; --ina-warn: #f0a500; --ina-gris: #8f7f86; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
