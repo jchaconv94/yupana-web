@@ -7193,11 +7193,15 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .cjp-chip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 11px; border-radius: 13px; font: 900 12.5px/1 'Nunito', sans-serif; white-space: nowrap; background: #f1ebee; color: #6b5a61; }
 .cjp-chip.abierta { background: var(--okSoft); color: var(--ok); }
 .cjp-chip.libre { background: #ffc629; color: #5a1030; }
+.cj-wchip.libre { background: #ffc629; color: #5a1030; }
+/* Libre (21 dic, el usuario: "un puntito verde… se ve más dinámico"): el punto verde late; con menos movimiento, quieto. */
+.cjp-chip.libre .cjp-dot, .cj-wchip.libre .cj-pt { animation: cjp-late 1.8s ease-out infinite; }
+@keyframes cjp-late { 0% { box-shadow: 0 0 0 0 rgba(31, 157, 85, .55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(31, 157, 85, 0); } }
+@media (prefers-reduced-motion: reduce) { .cjp-chip.libre .cjp-dot, .cj-wchip.libre .cj-pt { animation: none; } }
 .cjp-dot { width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; flex: none; }
 .cjp-hsub { text-align: center; color: #fff; font: 800 13.5px/1 'Nunito', sans-serif; opacity: .95; margin-top: 6px; }
 .cj-m .cj-body > .cjp-buy { flex: none; }
 .cjp-pronto { font: 700 15.5px/1.4 'Nunito', sans-serif; color: var(--muted); text-align: center; padding: 8px 0 4px; }
-.cj-wchip.libre { background: #ffc629; color: #5a1030; }
 
 /* El detalle de una caja */
 .cjp-col > .cjp-det { flex: 0 1 auto; min-height: 0; width: 100%; max-width: 900px; margin: 0 auto; }
