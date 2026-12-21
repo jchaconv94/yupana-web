@@ -7190,14 +7190,8 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .cj-m .cjp-n { width: 52px; height: 52px; font-size: 28px; }
 .cj-m .cjp-tj::before { right: -12px; top: -18px; }
 .cj-m .cjp-tj.libre::before { top: auto; }
-.cjp-chip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 11px; border-radius: 13px; font: 900 12.5px/1 'Nunito', sans-serif; white-space: nowrap; background: #f1ebee; color: #6b5a61; }
+.cjp-chip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 12px; border-radius: 13px; font: 900 12.5px/1 'Nunito', sans-serif; white-space: nowrap; background: #f1ebee; color: #6b5a61; }
 .cjp-chip.abierta { background: var(--okSoft); color: var(--ok); }
-.cjp-chip.libre { background: #ffc629; color: #5a1030; }
-.cj-wchip.libre { background: #ffc629; color: #5a1030; }
-/* Libre (21 dic, el usuario: "un puntito verde… se ve más dinámico"): el punto verde late; con menos movimiento, quieto. */
-.cjp-chip.libre .cjp-dot, .cj-wchip.libre .cj-pt { animation: cjp-late 1.8s ease-out infinite; }
-@keyframes cjp-late { 0% { box-shadow: 0 0 0 0 rgba(31, 157, 85, .55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(31, 157, 85, 0); } }
-@media (prefers-reduced-motion: reduce) { .cjp-chip.libre .cjp-dot, .cj-wchip.libre .cj-pt { animation: none; } }
 .cjp-dot { width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; flex: none; }
 .cjp-hsub { text-align: center; color: #fff; font: 800 13.5px/1 'Nunito', sans-serif; opacity: .95; margin-top: 6px; }
 .cj-m .cj-body > .cjp-buy { flex: none; }
@@ -7275,6 +7269,72 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .cjp-alc b { font: 800 24px/1 'Baloo 2', sans-serif; color: var(--ink); }
 @media (max-width: 359px) { .cj-m .cjp-buy small { display: none; } .cj-m .cjp-tj { gap: 10px; padding: 12px; } .cj-m .cjp-n { width: 46px; height: 46px; font-size: 24px; } .cj-m .cjp-mt { font-size: 21px; } .cj-m .cjp-nm b { font-size: 18px; } }
 .cjp-card { --ina-ok: #2f9e57; --ina-warn: #f0a500; --ina-gris: #8f7f86; }
+
+/* Caja en el celular (21 dic, aprobado con fotos): un solo botón ⋮ con su menú (el de la app, `fab-menu.tsx`), el recibo
+   "Efectivo de la caja" con la caja cerrada (`cash-box-card.tsx`) y el reporte de cierre (`reporte.tsx`). */
+.cjp-m.crc-pad { padding-bottom: 160px; }
+.crc-fab { position: fixed; right: 16px; bottom: calc(77px + 10px + env(safe-area-inset-bottom)); width: 60px; height: 60px; border-radius: 30px; z-index: 19; display: flex; align-items: center; justify-content: center; color: #fff; background: var(--button); box-shadow: 0 8px 20px rgba(31, 26, 28, .22); }
+.crc-fab.crc-x { z-index: 62; background: #fff; color: var(--brand); border: 3px solid #ffc629; box-sizing: border-box; box-shadow: none; }
+.crc-fab:focus-visible { outline: 3px solid #ffc629; outline-offset: 2px; }
+.crc-scrim { position: fixed; inset: 0; z-index: 60; background: rgba(20, 10, 16, .55); }
+.crc-col { position: fixed; right: 16px; bottom: calc(77px + 10px + 60px + 12px + env(safe-area-inset-bottom)); z-index: 61; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.crc-item { width: 260px; max-width: calc(100vw - 32px); min-height: 60px; border-radius: 30px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; background: #fff; text-align: left; box-sizing: border-box; }
+.crc-item.prim { background: linear-gradient(145deg, #f0306e, #a0124b); }
+.crc-ico { flex: none; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: #fce4ec; color: var(--brand); }
+.crc-item.prim .crc-ico { background: rgba(255, 255, 255, .22); color: #fff; }
+.crc-itx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.crc-itx b { font: 800 17px/22px 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crc-itx span { font: 700 13px/18px 'Nunito', sans-serif; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crc-item.prim .crc-itx b { color: #fff; } .crc-item.prim .crc-itx span { color: rgba(255, 255, 255, .88); }
+.crc-item:focus-visible { outline: 3px solid #ffc629; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .crc-col { animation: crc-in .18s ease-out; } @keyframes crc-in { from { opacity: 0; transform: translateY(12px); } } }
+/* El recibo */
+.crc { gap: 0; }
+.crc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.crc-head b { font: 800 17px/1.2 'Nunito', sans-serif; }
+.crc-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; min-height: 48px; }
+.crc-ic { flex: none; width: 34px; height: 34px; border-radius: 17px; display: flex; align-items: center; justify-content: center; background: #fbeff3; color: var(--muted); }
+.crc-ic.in { background: var(--okSoft); color: var(--ok); } .crc-ic.out { background: var(--badSoft); color: var(--bad); }
+.crc-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.crc-tx b { font: 600 16px/22px 'Nunito', sans-serif; }
+.crc-tx span { font: 600 12.5px/17px 'Nunito', sans-serif; color: var(--muted); }
+.crc-v { font: 800 16px/1.2 'Nunito', sans-serif; white-space: nowrap; }
+.crc-v.in { color: var(--ok); } .crc-v.out { color: var(--bad); }
+.crc-dash { border-top: 1px dashed #c9b8bf; margin: 6px 0; }
+.crc-tot { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; gap: 8px; }
+.crc-tot b { font: 800 16px/1.2 'Nunito', sans-serif; white-space: nowrap; }
+.crc-tot .big { font: 700 24px/30px 'Baloo 2', sans-serif; color: var(--brand); white-space: nowrap; }
+.crc-tot .m { font: 600 14.5px/1.2 'Nunito', sans-serif; color: var(--muted); }
+.crc-unk { font: 600 14.5px/1.4 'Nunito', sans-serif; color: var(--muted); padding: 4px 0; margin: 0; }
+.crc-stat { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 10px 14px; margin-top: 12px; background: var(--okSoft); color: var(--ok); }
+.crc-stat.falta { background: var(--badSoft); color: var(--bad); } .crc-stat.sobra { background: var(--warnSoft); color: var(--warn); }
+.crc-stat div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.crc-stat b { font: 800 16px/1.2 'Nunito', sans-serif; }
+.crc-stat span { font: 600 12.5px/17px 'Nunito', sans-serif; color: var(--muted); }
+/* El reporte de cierre */
+.crp { display: flex; flex-direction: column; gap: 12px; }
+.crp-st { margin: 0; font: 700 14px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.crp-earn { border-radius: 16px; background: var(--field); padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+.crp-earn small { font: 900 12px/1 'Nunito', sans-serif; letter-spacing: 1.2px; color: var(--label); }
+.crp-earn b { font: 800 34px/1.1 'Baloo 2', sans-serif; color: var(--brand); } .crp-earn b.bad { color: var(--bad); }
+.crp-t { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 6px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font: 700 14px/1.2 'Nunito', sans-serif; min-width: 0; }
+.crp-t.crp-h { border-top: 0; padding: 0 0 4px; font: 900 11px/1 'Nunito', sans-serif; letter-spacing: .8px; color: var(--label); }
+.crp-t > span { min-width: 0; display: flex; flex-direction: column; }
+.crp-t .crp-m { flex-direction: row; align-items: center; gap: 6px; font-weight: 800; }
+.crp-t b { font: 800 14px/1.2 'Nunito', sans-serif; white-space: nowrap; }
+.crp-t small { font: 600 11.5px/1.3 'Nunito', sans-serif; color: var(--label); }
+.crp-t .in b { color: var(--ok); } .crp-t .out b { color: var(--bad); } .crp-t .br b { color: var(--brand); }
+.crp-tot { border-top: 2px solid var(--border); }
+.crp-l { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; font: 700 14.5px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.crp-l b { color: var(--ink); font-weight: 800; white-space: nowrap; }
+.crp-l.strong span, .crp-l.strong b { color: var(--ink); font-weight: 800; }
+.crp-note { margin: 0; font: 600 13.5px/1.4 'Nunito', sans-serif; color: var(--muted); }
+.crp-ev { display: flex; align-items: center; gap: 10px; font: 700 14px/1.3 'Nunito', sans-serif; }
+.crp-ev small { color: var(--label); font: 700 13px 'Nunito', sans-serif; white-space: nowrap; }
+@media (max-width: 359px) {
+  .crp-t { grid-template-columns: 1fr 1fr 1fr; row-gap: 2px; } .crp-t.crp-h { display: none; }
+  .crp-t .crp-m { grid-column: 1 / -1; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
