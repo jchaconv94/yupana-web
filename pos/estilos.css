@@ -1060,7 +1060,8 @@ td b { font-weight: 800; white-space: nowrap; }
 
 /* Ajustes › Tu negocio (propuesta A, 17 dic): "Así sale en tu boleta" y los datos en 3 grupos con su lápiz. */
 .ajn{display:flex;flex-direction:column;gap:12px;flex:1 0 auto;min-width:0}
-.ajn-top{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:20px;flex:1 0 auto;align-items:stretch}
+/* 22 dic (propuesta A): la boleta a la izquierda (más angosta desde 1300 px) y en cada grupo los datos lado a lado. */
+.ajn-top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;flex:1 0 auto;align-items:stretch}
 .ajn-stage{background:var(--field);border-radius:16px;padding:14px 16px 12px;display:flex;flex-direction:column;min-width:0}
 .ajn-cap,.ajn-sec{font:900 12.5px/1.2 'Nunito',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .ajn-cap{margin-bottom:10px}
@@ -1076,18 +1077,25 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajn-tot i{display:block;width:60px;height:10px;border-radius:5px;background:#efe6ea}
 .ajn-btn{margin-top:10px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #f3bcd0;background:#fff;color:#c2185b;font:900 15px 'Nunito',sans-serif;white-space:nowrap}
 .ajn-list{display:flex;flex-direction:column;gap:12px;min-width:0}
-.ajn-g{background:var(--field);border-radius:16px;padding:10px 8px 10px 16px;display:flex;align-items:center;gap:10px;flex:1 1 0;min-width:0}
-.ajn-g .in{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.ajn-g{background:var(--field);border-radius:16px;padding:10px 10px 12px 16px;display:flex;align-items:center;flex:1 1 0;min-width:0}
+.ajn-g .in{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ajn-h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
+.ajn-d{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;align-items:start}
+.ajn-d.sunat{grid-template-columns:max-content minmax(0,1fr)}
+.ajn-d.donde{grid-template-columns:minmax(0,max-content) max-content;justify-content:start;padding-right:26px}
 .ajn-kv{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ajn-lb{font:800 12.5px/1.2 'Nunito',sans-serif;color:var(--muted)}
 .ajn-v{font:800 15px/1.3 'Nunito',sans-serif;color:var(--ink);overflow-wrap:anywhere}
 .ajn-pen{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff1f5;color:#c2185b;flex:none}
+.ajn-h .ajn-pen{margin:-4px 0}
 .ajn.cel .ajn-top{display:flex;flex-direction:column;gap:14px}
 .ajn.cel .ajn-paper{flex:none}
 .ajn.cel .ajn-stage{padding:16px}
-.ajn.cel .ajn-g{flex:none;background:#fff;box-shadow:0 6px 18px rgba(80,20,40,.08);border-radius:20px;padding:14px 8px 14px 16px}
+.ajn.cel .ajn-g{flex:none;background:#fff;box-shadow:0 6px 18px rgba(80,20,40,.08);border-radius:20px}
 .ajn.cel{gap:14px}
-@media (max-width:1180px){.ajn-top{display:flex;flex-direction:column;gap:14px}.ajn-paper{flex:none}.ajn-g{flex:none}}
+@media (max-width:1300px){.ajn-top{grid-template-columns:264px minmax(0,1fr)}}
+/* Más angosto que 1100 px no entran los dos lado a lado: la boleta va arriba. */
+@media (max-width:1099px){.ajn-top{display:flex;flex-direction:column;gap:14px}.ajn-paper{flex:none}.ajn-g{flex:none}}
 .ajs-cel .ajs-warn b{font:800 17px/1.25 'Baloo 2',sans-serif}
 .ajs-cel .ajs-guia b{font-size:18px;font:800 19px/1.2 'Baloo 2',sans-serif}
 .ajs-cel .ajs-impr .flabel{margin-bottom:18px}
