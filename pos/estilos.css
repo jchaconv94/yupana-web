@@ -7540,6 +7540,73 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
   .cjq-cj[aria-pressed='true'] { padding: 11px 11px 9px; }
   .cjq-cj .cjq-pill { font-size: 10.5px; padding: 4px 5px; }
 }
+
+/* El filtro de días de la caja (22 dic): el de Cierre en la app (‹ · "CIERRE DE CAJA · HOY" y la fecha · ›) y "Tus cajas". Prefijo dn-. */
+.dn-nav { display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; }
+.dn-r { position: relative; width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); cursor: pointer; padding: 0; box-sizing: border-box; }
+.dn-r:disabled { opacity: .4; cursor: default; }
+/* Flecha chica a la vista (22 dic, el usuario), pero se toca en 48 px (M3: área táctil de 48 dp). */
+.dn-r::before { content: ''; position: absolute; inset: -8px; }
+.dn-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.dn-over { font: 800 12px/1.2 'Nunito', sans-serif; letter-spacing: 1.2px; white-space: nowrap; }
+.dn-fecha { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; max-width: 100%; padding: 0 14px; border-radius: 20px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .32); color: #fff; font: 800 15px/1 'Nunito', sans-serif; white-space: nowrap; cursor: pointer; box-sizing: border-box; }
+.dn-r:focus-visible, .dn-fecha:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.dn-corto { display: none; }
+@media (max-width: 359px) { .dn-largo { display: none; } .dn-corto { display: inline; } .dn-over { letter-spacing: .6px; } }
+.cj-m .cj-hero .dn-nav { justify-content: space-between; margin-top: 8px; }
+.cj-m .cj-hero .dn-nav + .cj-hname { margin-top: 16px; }
+.cj-hday.dn-hday { flex-direction: column; align-items: center; gap: 4px; margin-top: 14px; }
+.cj-hday.dn-hday .cj-hlab { font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dn-fecha.izq, .dn-hday.izq { animation: dn-izq .26s ease-out; }
+  .dn-fecha.der, .dn-hday.der { animation: dn-der .26s ease-out; }
+}
+@keyframes dn-izq { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes dn-der { from { opacity: 0; transform: translateX(40px); } }
+/* Computadora: dentro de la franja de "Ganaste hoy"; si no entra, el filtro va en su propia fila arriba. */
+.cjp-strip > .dn-nav { flex: 1 1 auto; }
+.cjp-strip > .dn-nav + .cjp-buy { margin-left: 0; }
+.dn-nav .dn-mid { min-width: 200px; }
+.cj-m .dn-nav .dn-mid { min-width: 0; flex: 1; }
+@container cjp (max-width: 820px) { .cjp-strip { flex-wrap: wrap; } .cjp-strip > .dn-nav { order: -1; flex-basis: 100%; } .cjp-strip > .dn-nav + .cjp-buy { margin-left: auto; } }
+.cjp-strip.dn-sola { width: 100%; max-width: 900px; margin: 0 auto; padding: 10px 14px; justify-content: center; }
+.dn-rotulo { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 0 10px; height: 24px; border-radius: 12px; background: rgba(255, 255, 255, .2); font: 900 12px/24px 'Nunito', sans-serif; letter-spacing: 1px; white-space: nowrap; }
+.cjp-chip.por_cerrar { background: var(--warnSoft); color: var(--warn); }
+.cjp-tj.sola::before { color: rgba(94, 79, 85, .07); }
+.cjp-tj.sola .cjp-n, .cjp-tj.por_cerrar .cjp-n { background: #f1ebee; color: #6b5a61; }
+/* El pie de un día que quedó sin cerrar (computadora): botón dividido con su menú hacia arriba. */
+.dn-split { position: relative; }
+.cjp-menu.dn-menupie { right: 0; top: auto; bottom: 58px; }
+/* "Tus cajas": el aviso y los filtros quedan arriba; solo corren los días. */
+.dn-tc { display: flex; flex-direction: column; gap: 10px; }
+.cpm-sbody:has(.dn-tc) { padding-top: 6px; }
+.dn-fijo { position: sticky; top: -6px; z-index: 2; display: flex; flex-direction: column; gap: 10px; background: #fff; padding: 6px 0; }
+.dn-aviso { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px; border-radius: 16px; background: var(--warnSoft); color: var(--warn); font: 800 14px/1.3 'Nunito', sans-serif; }
+.dn-semana { font: 900 12px/1 'Nunito', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 6px 0 2px; }
+.dn-lista { list-style: none; margin: 0; padding: 0; }
+.dn-fila { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 4px; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; font-family: inherit; color: var(--ink); box-sizing: border-box; }
+.dn-fila:hover { background: #fdf6f9; }
+.dn-fila:focus-visible { outline: 3px solid #8e0f43; outline-offset: -2px; border-radius: 12px; }
+.dn-cal { width: 48px; height: 52px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 14px; background: var(--field); box-sizing: border-box; }
+.dn-cal small { font: 800 11px/13px 'Nunito', sans-serif; text-transform: uppercase; color: var(--muted); }
+.dn-cal b { font: 800 21px/24px 'Baloo 2', sans-serif; }
+.dn-cal.sel { box-shadow: inset 0 0 0 2px var(--brand); }
+.dn-cal.hoy { background: var(--button); color: #fff; }
+.dn-cal.hoy small { color: #fff; }
+.dn-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.dn-tx > b { font: 800 15px/1.25 'Nunito', sans-serif; }
+.dn-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 10px; font: 800 12px/1.2 'Nunito', sans-serif; background: #f1ebee; color: #6b5a61; }
+.dn-chip i { width: 7px; height: 7px; border-radius: 50%; background: #8d7b83; flex: none; }
+.dn-chip.pend { background: var(--warnSoft); color: var(--warn); }
+.dn-chip.pend i { background: #ffc629; }
+.dn-chip.ok { background: var(--okSoft); color: var(--ok); }
+.dn-chip.ok i { background: #2e9e55; }
+.dn-monto { flex: none; font: 800 15px 'Nunito', sans-serif; color: var(--ok); white-space: nowrap; }
+.dn-monto.bad { color: var(--bad); }
+.dn-monto.mu { color: var(--muted); }
+.dn-fila > .ic { flex: none; color: var(--muted); }
+.dn-inicio { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; padding: 12px; border: 1.5px dashed var(--border); border-radius: 16px; font: 700 14px/1.4 'Nunito', sans-serif; color: var(--muted); }
+.dn-inicio .ic { color: var(--brand); flex: none; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
