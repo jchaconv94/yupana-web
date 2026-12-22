@@ -7216,12 +7216,34 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .cjp-card { background: #fff; box-shadow: 0 4px 14px rgba(80, 20, 40, .08); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .cjp-card h3 { font: 900 12px/1 'Nunito', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; color: var(--label); margin: 0; }
 .cjp-vacio { font: 700 14.5px/1.4 'Nunito', sans-serif; color: var(--muted); text-align: center; padding: 10px 0; }
-.cjp-bar-empezo { background: #ece4e8; } .cjp-bar-empezo i { background: #8f7f86; }
 .cjp-qr { display: flex; align-items: center; gap: 12px; min-height: 60px; }
 .cjp-qr + .cjp-qr, .cjp-pg + .cjp-pg { border-top: 1px solid var(--line); }
 .cjp-qr .meq-who, .cjp-pg .meq-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .cjp-qr .meq-who b, .cjp-pg .meq-who b, .cjp-pr .meq-who b { white-space: normal; overflow: visible; text-overflow: clip; }
 .cjp-qr .cj-av { width: 40px; height: 40px; }
+/* Computadora (22 dic): a la derecha del recibo, "Quiénes vendieron" y "Cómo te pagaron", que crece hasta la misma altura. */
+.cjp-der { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cjp-der > .cjp-card { flex: none; }
+.cjp-der > .cjp-pag { flex: 1 1 auto; }
+.cjp-mps { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 8px; }
+.cjp-mp { display: grid; grid-template-columns: 32px 1fr auto; column-gap: 12px; row-gap: 6px; align-items: center; }
+.cjp-mp .crc-tx b { font: 700 16px/22px 'Nunito', sans-serif; }
+.cjp-mpb { grid-column: 2 / 4; display: block; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--c) 16%, #fff); }
+.cjp-mpb i { display: block; height: 100%; border-radius: 5px; background: var(--c); }
+/* El carrusel de "Quiénes vendieron": solo si hay más de una persona. */
+.cjp-hd { display: flex; align-items: center; justify-content: space-between; height: 12px; }
+.cjp-ctl { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; font: 800 12px/1 'Nunito', sans-serif; color: var(--muted); }
+.cjp-ctl button { position: relative; display: grid; place-items: center; width: 24px; height: 24px; margin: -6px 0; border-radius: 50%; border: 0; background: #fdf0f5; color: var(--brand); cursor: pointer; padding: 0; }
+/* Área de toque de 40 px sin cambiar lo que se ve: cada una crece hacia su lado para no pisarse. */
+.cjp-ctl button::after { content: ''; position: absolute; inset: -8px -3px -8px -13px; }
+.cjp-ctl button + button::after { inset: -8px -13px -8px -3px; }
+.cjp-ctl button[aria-disabled='true'] { opacity: .4; cursor: default; }
+.cjp-ctl button:focus-visible { outline: 3px solid #8e0f43; outline-offset: 2px; }
+.cjp-win { overflow: hidden; }
+.cjp-trk { display: flex; }
+.cjp-trk > .cjp-qr { flex: 0 0 100%; min-width: 0; border-top: 0; }
+.cjp-trk > .cjp-qr.fuera { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .cjp-trk { transition: transform .3s ease; } .cjp-trk > .cjp-qr { transition: visibility .3s; } }
 .cjp-sh { display: flex; align-items: center; min-height: 48px; gap: 12px; }
 .cjp-sh-linea { border-bottom: 1px solid var(--line); padding-bottom: 12px; min-height: 0; }
 .cjp-st { font: 900 12px/1.2 'Nunito', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; color: var(--label); }
@@ -7268,7 +7290,6 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .cjp-alc { flex-direction: row; align-items: center; justify-content: space-between; font: 800 15px 'Nunito', sans-serif; color: var(--muted); }
 .cjp-alc b { font: 800 24px/1 'Baloo 2', sans-serif; color: var(--ink); }
 @media (max-width: 359px) { .cj-m .cjp-buy small { display: none; } .cj-m .cjp-tj { gap: 10px; padding: 12px; } .cj-m .cjp-n { width: 46px; height: 46px; font-size: 24px; } .cj-m .cjp-mt { font-size: 21px; } .cj-m .cjp-nm b { font-size: 18px; } }
-.cjp-card { --ina-ok: #2f9e57; --ina-warn: #f0a500; --ina-gris: #8f7f86; }
 
 /* Caja en el celular (21 dic, aprobado con fotos): un solo botón ⋮ con su menú (el de la app, `fab-menu.tsx`), el recibo
    "Efectivo de la caja" con la caja cerrada (`cash-box-card.tsx`) y el reporte de cierre (`reporte.tsx`). */
@@ -7307,6 +7328,8 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .crc-tot .m { font: 600 14.5px/1.2 'Nunito', sans-serif; color: var(--muted); }
 .crc-unk { font: 600 14.5px/1.4 'Nunito', sans-serif; color: var(--muted); padding: 4px 0; margin: 0; }
 .crc-stat { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 10px 14px; margin-top: 12px; background: var(--okSoft); color: var(--ok); }
+.crc-tot b.crc-falta { color: var(--muted); font-weight: 700; }
+.crc-stat.espera { background: #fdf0f5; color: var(--ink); } .crc-stat.espera > .ic { color: var(--brand); }
 .crc-stat.falta { background: var(--badSoft); color: var(--bad); } .crc-stat.sobra { background: var(--warnSoft); color: var(--warn); }
 .crc-stat div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .crc-stat b { font: 800 16px/1.2 'Nunito', sans-serif; }
