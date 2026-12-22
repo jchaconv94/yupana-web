@@ -988,7 +988,7 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-band .ajs-amaru{position:absolute;right:26px;bottom:10px;height:116px;width:auto;z-index:2;filter:drop-shadow(0 6px 10px rgba(60,0,20,.3));clip-path:inset(-30px -30px 0 -30px)}
 .ajs-band-t{min-width:0}
 .ajs-f-body{flex:1 1 auto;min-height:0;overflow-y:auto;background:#fff;border-radius:0 0 20px 20px;padding:18px 22px 20px;display:flex;flex-direction:column;gap:12px}
-.ajs-f-body:not(.eq) > :not(.ajs-imp):not(.ajs-seg):not(.ajsr){flex-shrink:0}
+.ajs-f-body:not(.eq) > :not(.ajs-imp):not(.ajs-seg):not(.ajsr):not(.ajc){flex-shrink:0}
 .ajs-f-body.eq{overflow:hidden;gap:0}
 /* Mi equipo dentro del panel: dos columnas (accesos y personas | ficha) o, si el panel es angosto, una a la vez con su miga */
 .ajs-eq{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
@@ -1058,6 +1058,18 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-ml2 .ajs-gt:first-child{padding-top:8px}
 .ajs-ml2 .ajs-row{min-height:58px;padding:7px 8px}
 .ajs-cel{display:flex;flex-direction:column;gap:18px}
+
+/* Ajustes › Categorías (22 dic): la lista dentro de su tarjeta blanca. En la computadora solo corre la lista (el buscador y
+   "Nueva categoría" quedan arriba); en el celular corre la página y el botón queda fijo encima de la barra de abajo. */
+.ajc{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);display:flex;flex-direction:column;min-width:0}
+.ajs-f-body > .ajc{flex:1 1 auto;min-height:240px;overflow:hidden}
+.ajc > .lsrch{padding:14px 14px 8px}
+.ajs-f-body > .ajc > .cav-list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 8px 8px}
+.ajc > .cav-list > *{flex-shrink:0}
+.ajc.cel{padding:12px 8px;gap:10px}
+.ajc.cel > .pk-search{margin:0 4px}
+.mpage.with-nav.ajc-page{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
+.foot.ajc-foot{bottom:max(var(--kb, 0px), calc(77px + env(safe-area-inset-bottom)));padding-bottom:12px}
 
 /* Ajustes › Tu negocio (propuesta A, 17 dic): "Así sale en tu boleta" y los datos en 3 grupos con su lápiz. */
 .ajn{display:flex;flex-direction:column;gap:12px;flex:1 0 auto;min-width:0}
