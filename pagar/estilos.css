@@ -545,6 +545,103 @@ button.nx-bol:focus-visible { outline: 3px solid rgba(194, 24, 91, .35); outline
 @media (max-width: 899px) {
   .cx-fila-pie > .nx-sombra { flex: 1 1 100%; }
 }
+
+/* ===== "Suma otra caja" (22 dic, diseño aprobado "A"; prefijo ccaj-): las cajitas en fila con la "En venta" y Amaru; a la
+   izquierda cómo pagas y a la derecha el recibo, con las medidas y colores del recibo "Efectivo de la caja" del POS. ===== */
+.ccaj-calle { position: relative; z-index: 1; height: 84px; margin-top: 2px; }
+.ccaj-suelo { position: absolute; left: -20px; right: -20px; bottom: 0; height: 18px; background: rgba(70, 0, 28, .30); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .16); }
+.ccaj-fila { position: absolute; left: -8px; bottom: 18px; display: flex; align-items: flex-end; width: max-content; transform-origin: left bottom; }
+.ccaj-fila svg { display: block; filter: drop-shadow(0 8px 8px rgba(60, 0, 25, .25)); }
+.ccaj-cajas { display: grid; align-items: end; }
+.ccaj-n { width: 31px; height: 30px; }
+.ccaj-venta { display: flex; align-items: flex-end; gap: 8px; margin-left: 12px; }
+.ccaj-venta > svg { width: 60px; height: 58px; }
+.ccaj-cartel { order: -1; width: 90px; margin: 0 0 6px; padding: 5px 3px 4px; border-radius: 10px; background: #ffc629; color: #5a1030; text-align: center; transform: rotate(-5deg); box-shadow: 0 10px 20px rgba(60, 0, 25, .3); }
+.ccaj-cartel b { display: block; font: 800 11.5px/1.1 'Baloo 2', sans-serif; text-transform: uppercase; letter-spacing: .4px; }
+.ccaj-cartel span { display: block; margin-top: 3px; font: 900 10px 'Nunito', sans-serif; white-space: nowrap; }
+.ccaj-inca { display: none; }
+.ccaj-res { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; color: var(--ink); border-radius: 18px; box-shadow: 0 4px 14px rgba(80, 20, 40, .08); }
+.ccaj-head { display: flex; align-items: center; gap: 10px; }
+.ccaj-mb { flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--brand); color: #fff; display: grid; place-items: center; }
+.ccaj-head b { font: 800 17px/1.2 'Nunito', sans-serif; }
+.ccaj-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; min-height: 48px; }
+.ccaj-ic { flex: none; width: 34px; height: 34px; border-radius: 17px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fbeff3; color: #5e4f55; }
+.ccaj-ic.crema { background: #fff4e2; color: #8a5a00; }
+.ccaj-ic.rosa { background: #fce4ec; color: var(--brand); }
+.ccaj-ic > div { width: 34px !important; height: 34px !important; border-radius: 17px !important; box-shadow: none !important; }
+.ccaj-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ccaj-tx > b { font: 600 16px/22px 'Nunito', sans-serif; }
+.ccaj-tx > span { font: 600 12.5px/17px 'Nunito', sans-serif; color: #5e4f55; }
+.ccaj-v { font: 800 16px/1.2 'Nunito', sans-serif; white-space: nowrap; text-align: right; min-width: 68px; }
+.ccaj-sel { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 6px; margin-top: 6px; }
+.ccaj-pill { display: inline-flex; align-items: center; box-sizing: border-box; height: 36px; padding: 0 1px; border: 1px solid #e5d6db; border-radius: 18px; background: #fff; }
+.ccaj-pill button { position: relative; width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; background: #fdf0f5; color: var(--brand); padding: 0; }
+.ccaj-pill button::after { content: ''; position: absolute; inset: -6px; }
+.ccaj-pill button:disabled { opacity: .4; }
+.ccaj-pill b { min-width: 30px; text-align: center; font: 800 16px/1 'Nunito', sans-serif; }
+.ccaj-sel > span { font: 600 12.5px/17px 'Nunito', sans-serif; color: #5e4f55; white-space: nowrap; }
+.ccaj-dash { border-top: 1px dashed #c9b8bf; margin: 6px 0; }
+.ccaj-tot { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; gap: 8px; }
+.ccaj-tot > b { font: 800 16px/1.2 'Nunito', sans-serif; }
+.ccaj-tot > b br { display: none; }
+.ccaj-tot .big { font: 700 24px/30px 'Baloo 2', sans-serif; color: var(--brand); white-space: nowrap; }
+.ccaj-igv { font: 600 12.5px/17px 'Nunito', sans-serif; color: #5e4f55; }
+.ccaj-stat { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 10px 14px; margin-top: 0; background: #fdf0f5; }
+.ccaj-stat > svg { color: var(--brand); }
+.ccaj-stat div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ccaj-stat b { font: 800 16px/1.2 'Nunito', sans-serif; }
+.ccaj-stat span { font: 600 12.5px/17px 'Nunito', sans-serif; color: #5e4f55; }
+.ccaj-pie { display: flex; flex-direction: column; gap: 6px; }
+.ccaj-pie > .btn { width: 100%; }
+.ccaj-cel { padding-bottom: 130px; }
+.ccaj-cel .nx-head h1 { font-size: 28px; }
+.ccaj-nota { margin-top: 6px; text-wrap: balance; }
+@media (max-width: 360px) {
+  .ccaj-res { padding: 16px 14px; }
+  .ccaj-row { gap: 8px; }
+  .ccaj-ic { width: 30px; height: 30px; }
+  .ccaj-ic > div { width: 30px !important; height: 30px !important; }
+  .ccaj-tx > b { font-size: 14.5px; }
+  .ccaj-v { min-width: 0; font-size: 15px; }
+  .ccaj-tot > b br { display: inline; }
+  .ccaj-tot > b { font-size: 15px; }
+  .ccaj-stat { padding: 10px 12px; gap: 10px; }
+  .ccaj-fila { left: -10px; }
+  .ccaj-n { width: 27px; height: 26px; }
+  .ccaj-venta { margin-left: 4px; gap: 6px; }
+  .ccaj-venta > svg { width: 50px; height: 48px; }
+  .ccaj-cartel { width: 80px; margin: 0 0 4px; }
+}
+@media (min-width: 900px) {
+  .ccaj-hero .nx-head { padding-bottom: 54px; flex: 1 0 auto; }
+  .ccaj-hero .nx-head h1 { white-space: nowrap; }
+  .ccaj-cajas { column-gap: 2px; }
+  .ccaj-calle { flex: 0 1 700px; min-width: 0; height: 196px; margin: 0; align-self: flex-end; }
+  .ccaj-suelo { left: 0; right: 0; height: 22px; }
+  .ccaj-fila { left: 0; bottom: 22px; gap: 2px; }
+  .ccaj-n { width: 70px; height: 67px; }
+  .ccaj-venta { display: block; position: relative; margin-left: 22px; }
+  .ccaj-venta > svg { width: 108px; height: 104px; }
+  .ccaj-cartel { position: absolute; left: 50%; bottom: 6px; width: 104px; margin: 0 0 0 -52px; padding: 6px 4px 5px; }
+  .ccaj-cartel b { font-size: 13.5px; }
+  .ccaj-cartel span { font-size: 11px; }
+  .ccaj-inca { display: block; position: absolute; right: -24px; bottom: 6px; height: 150px; width: auto; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(60, 0, 25, .28)); }
+  /* Las dos columnas terminan a la misma altura. */
+  .nx-body.ccaj-body { max-width: 1131px; grid-template-columns: minmax(0, 1fr) 331px; align-items: stretch; }
+  .ccaj-pagas { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .ccaj-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .ccaj-ayuda { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .ccaj-pasos { flex: 1; display: flex; justify-content: space-around; align-items: center; gap: 16px; }
+  .ccaj-pasos > div { flex-direction: row !important; align-items: center !important; gap: 14px; width: auto !important; }
+  .ccaj-pasos > div > div { margin-top: 0 !important; max-width: 130px; text-align: left !important; }
+  .ccaj-side { display: flex; flex-direction: column; }
+  .ccaj-side > .ccaj-res { flex: 1; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  /* Ventana angosta: los campos de la tarjeta a lo ancho y el dibujo debajo. */
+  .ccaj-campos.tarjeta { grid-template-columns: 1fr; justify-items: center; }
+  .ccaj-campos.tarjeta > div { justify-self: stretch; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }

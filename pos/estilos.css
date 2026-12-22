@@ -7358,6 +7358,121 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
   .crp-t { grid-template-columns: 1fr 1fr 1fr; row-gap: 2px; } .crp-t.crp-h { display: none; }
   .crp-t .crp-m { grid-column: 1 / -1; }
 }
+
+/* "Comprar otra caja" (22 dic, diseño aprobado "A"): el panel de color con las cajas en estantes y, al lado, cómo se compra.
+   Prefijo ccj-. En el celular, hoja desde abajo: el panel y el pie quedan fijos y baja solo lo del medio. */
+.dialog:has(> .ccj) { padding: 0; overflow: hidden; display: flex; flex-direction: column; max-width: 94vw; }
+.ccj { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); min-height: 0; max-height: inherit; }
+.ccj-left { position: relative; overflow: hidden; background: var(--aurora); color: #fff; padding: 26px 24px 0; display: flex; flex-direction: column; min-height: 0; }
+.ccj-left > .ccj-stairs { position: absolute; right: 0; top: 0; width: 300px; height: 190px; pointer-events: none; }
+.ccj-left h2 { margin: 0; font: 800 24px/1.15 'Baloo 2', sans-serif; color: #fff; position: relative; }
+.ccj-meter { display: block; margin-top: 6px; font: 800 14.5px/1.3 'Nunito', sans-serif; position: relative; }
+.ccj-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font: 800 12.5px 'Nunito', sans-serif; position: relative; }
+.ccj-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; background: #fff4e2; }
+.ccj-legend i.e { background: #f48fb1; }
+.ccj-shelves { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; margin-top: 16px; position: relative; }
+.ccj-shelf { display: grid; align-items: end; position: relative; padding-bottom: 12px; }
+.ccj-shelf::after { content: ''; position: absolute; left: -24px; right: -24px; bottom: 0; height: 12px; background: rgba(70, 0, 28, .30); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .16); }
+.ccj-shelf.cel { display: none; }
+.ccj-cj { display: flex; justify-content: center; min-width: 0; }
+.ccj-cj svg, .ccj-venta svg { display: block; filter: drop-shadow(0 8px 8px rgba(60, 0, 25, .25)); }
+.ccj-cj svg { width: 100%; max-width: 104px; height: auto; }
+.ccj-last { height: 142px; position: relative; margin: 0 -24px; flex: none; }
+.ccj-last::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: rgba(70, 0, 28, .30); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .16); }
+.ccj-venta { position: absolute; left: 34px; bottom: 26px; z-index: 1; }
+.ccj-cartel { position: absolute; left: 104px; bottom: 40px; z-index: 2; width: 136px; padding: 10px 8px 9px; border-radius: 12px; background: #ffc629; color: #5a1030; text-align: center; transform: rotate(-5deg); box-shadow: 0 10px 20px rgba(60, 0, 25, .3); }
+.ccj-cartel b { display: block; font: 800 18px/1 'Baloo 2', sans-serif; text-transform: uppercase; letter-spacing: .6px; }
+.ccj-cartel span { display: block; margin-top: 5px; font: 900 13px 'Nunito', sans-serif; white-space: nowrap; }
+.ccj-inca { position: absolute; right: 22px; bottom: 8px; height: 134px; z-index: 2; filter: drop-shadow(0 8px 10px rgba(60, 0, 25, .28)); }
+.ccj-right { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #fff; position: relative; }
+.ccj-x { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border-radius: 22px; background: #f7eef1; color: #5a4a50; display: grid; place-items: center; padding: 0; }
+.ccj-x:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ccj-body { padding: 30px 30px 20px; display: flex; flex-direction: column; gap: 22px; flex: 1; min-height: 0; overflow-y: auto; }
+.ccj-body > * { flex: none; }
+.ccj-kick { display: block; font: 900 11.5px/1.3 'Nunito', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--label); }
+.ccj-pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.ccj-pasos li { display: flex; gap: 12px; }
+.ccj-pasos i { flex: none; width: 30px; height: 30px; border-radius: 15px; display: grid; place-items: center; background: #fce4ec; color: var(--brand); font: 800 15px/1 'Baloo 2', sans-serif; font-style: normal; }
+.ccj-pasos b { display: block; font: 800 15.5px/1.25 'Nunito', sans-serif; color: var(--ink); }
+.ccj-pasos span { display: block; margin-top: 2px; font: 600 13.5px/1.35 'Nunito', sans-serif; color: #6b5a61; }
+.ccj-sel { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.ccj-sel > .field.qf { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; border: 0; background: none; box-shadow: none; padding: 0; min-height: 0; flex: none; }
+.ccj-sel > .field.qf > .flabel { position: static; max-width: none; padding: 0; background: none; font: 900 11.5px/1.3 'Nunito', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--label); }
+.ccj-sel .qf-in { border: 1.5px solid var(--border); border-radius: 32px; padding: 4px; gap: 6px; background: #fff; }
+.ccj-sel .qf-btn { width: 48px; height: 48px; border-radius: 24px; }
+.ccj-sel .qf-btn:disabled { opacity: .4; }
+.ccj-sel .qf-in input { flex: none; width: 46px; height: 44px; border: 0; background: none; font: 800 26px/1 'Baloo 2', sans-serif; color: var(--ink); text-align: center; padding: 0; }
+.ccj-tot { margin-left: auto; text-align: right; min-width: 0; }
+.ccj-tot b { display: block; font: 800 32px/1.1 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.ccj-tot b small { font-size: 18px; color: var(--brand); margin-right: 2px; }
+.ccj-tot span { font: 700 13px 'Nunito', sans-serif; color: #6b5a61; }
+.ccj-foot { flex: none; border-top: 1px solid var(--line); padding: 16px 30px 22px; }
+.ccj-recibo { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.ccj-hoy b { display: block; font: 800 30px/1.05 'Baloo 2', sans-serif; color: var(--ink); white-space: nowrap; }
+.ccj-hoy b small { font-size: 17px; color: var(--brand); margin-right: 2px; }
+.ccj-luego { flex: 1; min-width: 0; padding-left: 16px; box-shadow: inset 1.5px 0 0 var(--line); font: 700 13.5px/1.45 'Nunito', sans-serif; color: #6b5a61; }
+.ccj-luego b { color: var(--ink); }
+.ccj-foot > .btn { width: 100%; height: 52px; border-radius: 26px; font-size: 16px; padding: 0 20px; box-shadow: 0 8px 18px rgba(122, 10, 54, .25); }
+.ccj-foot > .btn:disabled { opacity: .5; box-shadow: none; }
+/* Tableta: las dos mitades iguales, para que el botón no quede apretado. */
+@media (min-width: 701px) and (max-width: 899px) { .ccj { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ccj-cartel { left: 84px; } .ccj-venta { left: 20px; } }
+@media (max-height: 700px) and (min-width: 701px) { .ccj-shelves { gap: 4px; margin-top: 8px; } .ccj-cj svg { max-width: 76px; } .ccj-last { height: 120px; } .ccj-body { gap: 14px; padding-top: 20px; } }
+@media (max-width: 700px) {
+  .dialog:has(> .ccj) { padding: 0; max-width: 600px; max-height: calc(94vh - var(--kb, 0px)); }
+  .dialog:has(> .ccj) > .dlg-grab { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 5; background: rgba(255, 255, 255, .7); }
+  .ccj { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .ccj-left { flex: none; padding: 30px 18px 0; }
+  .ccj-left h2 { font-size: 21px; padding-right: 50px; }
+  .ccj-meter { font-size: 13px; }
+  .ccj-legend { margin-top: 5px; font-size: 12px; }
+  .ccj-shelves { flex: none; margin-top: 8px; gap: 0; }
+  .ccj-shelf.pc { display: none; }
+  .ccj-shelf.cel { display: grid; padding-bottom: 10px; }
+  .ccj-shelf::after { left: -18px; right: -18px; height: 10px; }
+  .ccj-cj svg { max-width: 54px; }
+  .ccj-last { height: 100px; margin: 0 -18px; }
+  .ccj-last::after { height: 16px; }
+  .ccj-venta { left: 22px; bottom: 16px; }
+  .ccj-venta svg { width: 80px; height: 77px; }
+  .ccj-cartel { left: 82px; bottom: 26px; width: 128px; padding: 8px 6px; }
+  .ccj-cartel b { font-size: 15px; }
+  .ccj-cartel span { font-size: 12px; }
+  .ccj-inca { height: 92px; right: 16px; bottom: 6px; }
+  .ccj-x { position: absolute; top: 20px; right: 12px; background: rgba(255, 255, 255, .18); color: #fff; }
+  /* La ✕ va sobre el panel de color: la columna de la derecha no la encierra. */
+  .ccj-right { position: static; flex: 1; }
+  .ccj:has(.ccj-right) { position: relative; }
+  .ccj-body { padding: 16px 18px 12px; gap: 14px; }
+  .ccj-kick.pc { display: none; }
+  .ccj-pasos { gap: 9px; }
+  .ccj-pasos i { width: 26px; height: 26px; border-radius: 13px; font-size: 13.5px; }
+  .ccj-pasos b { font-size: 14.5px; }
+  .ccj-pasos span { font-size: 12.5px; }
+  .ccj-sel { padding-top: 14px; gap: 10px; }
+  .ccj-tot b { font-size: 27px; }
+  .ccj-foot { padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); }
+  .ccj-hoy b { font-size: 26px; }
+  .ccj-luego { font-size: 12.5px; padding-left: 12px; }
+  .ccj-recibo { margin-bottom: 10px; gap: 12px; }
+}
+/* Celular bajito: el panel de arriba se achica para que se vea lo de abajo. */
+@media (max-width: 700px) and (max-height: 700px) {
+  .ccj-left { padding-top: 22px; }
+  .ccj-legend { margin-top: 3px; }
+  .ccj-shelves { margin-top: 4px; }
+  .ccj-last { height: 72px; }
+  .ccj-venta { bottom: 10px; }
+  .ccj-venta svg { width: 58px; height: 56px; }
+  .ccj-cartel { left: 64px; bottom: 14px; width: 118px; padding: 5px 6px; }
+  .ccj-cartel b { font-size: 13px; }
+  .ccj-cartel span { margin-top: 2px; font-size: 11px; }
+  .ccj-inca { height: 66px; }
+}
+@media (max-width: 360px) {
+  .ccj-sel .qf-btn { width: 44px; height: 44px; }
+  .ccj-sel .qf-in input { width: 36px; }
+  .ccj-tot b { font-size: 23px; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
