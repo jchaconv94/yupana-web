@@ -1991,6 +1991,9 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .sg-dnav .btn { height: 48px; font-size: 15.5px; gap: 6px; }
 .sg-dnav .sg-back { width: auto; flex: none; padding: 0 20px; }
 .sg-dnav .sg-nextd { width: auto; flex: 1; border-radius: 24px; }
+/* La guía dentro del panel de Ajustes: Atrás y Siguiente pegados al pie del panel (sin franja debajo por donde se asome lo que corre). */
+.ajs-f-body.ajg-body { padding-bottom: 0; }
+.ajg-body > .sg-desk { padding-bottom: 20px; }
 @container (max-width: 740px) {
   .sg-main { grid-template-columns: minmax(0, 1fr); }
   .sg-right { order: -1; }
@@ -7346,6 +7349,11 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .crc-tx span { font: 600 12.5px/17px 'Nunito', sans-serif; color: var(--muted); }
 .crc-v { font: 800 16px/1.2 'Nunito', sans-serif; white-space: nowrap; }
 .crc-v.in { color: var(--ok); } .crc-v.out { color: var(--bad); }
+/* "Anotar" / "Cambiar" bajo "Empezaste con" (app: cash-box-card): toda la fila se toca, de borde a borde del recuadro. */
+.crc-toca { width: calc(100% + 36px); margin: 0 -18px; padding: 8px 18px; text-align: left; box-sizing: border-box; cursor: pointer; }
+.crc-toca:focus-visible { outline: 3px solid #ffc629; outline-offset: -3px; }
+.crc-der { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.crc-link { font: 800 13px/18px 'Nunito', sans-serif; color: var(--brand); }
 .crc-dash { border-top: 1px dashed #c9b8bf; margin: 6px 0; }
 .crc-tot { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; gap: 8px; }
 .crc-tot b { font: 800 16px/1.2 'Nunito', sans-serif; white-space: nowrap; }
