@@ -7627,6 +7627,20 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .dn-fila > .ic { flex: none; color: var(--muted); }
 .dn-inicio { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; padding: 12px; border: 1.5px dashed var(--border); border-radius: 16px; font: 700 14px/1.4 'Nunito', sans-serif; color: var(--muted); }
 .dn-inicio .ic { color: var(--brand); flex: none; }
+/* Guía de SUNAT dentro de Ajustes: "Salir/Atrás" y "Siguiente" en la banda, junto a Amaru (23 dic). */
+.ajs-band.ajg-band { padding-right: 22px; }
+.ajs-band .ajg-nav { margin-left: auto; display: flex; gap: 10px; flex: none; }
+.ajg-nav .btn { height: 48px; font-size: 15.5px; gap: 6px; width: auto; padding: 0 22px; border-radius: 24px; }
+.ajg-nav .sg-back { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .55); }
+.ajg-nav .sg-nextd { background: #fff; color: var(--brand); box-shadow: none; }
+/* Si el panel es angosto (pantallas chicas), los botones bajan a su propia fila dentro de la banda:
+   así el título nunca se parte ni se encima (23 dic). */
+.ajs-f-r:has(.ajg-band) { container: ajgr / inline-size; }
+@container ajgr (max-width: 900px) {
+  .ajs-band.ajg-band { flex-wrap: wrap; height: auto; padding: 16px 22px; row-gap: 12px; }
+  .ajs-band.ajg-band .ajg-nav { margin-left: 0; width: 100%; }
+  .ajs-band.ajg-band .ajg-nav .sg-nextd { flex: 1; }
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
