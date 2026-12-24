@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#c2185b">
+<title>Khipuy</title>
+<meta name="description" content="Khipuy es una app de Android para controlar tus finanzas personales: lo que ganas, lo que gastas y cómo repartes tus ingresos, solo o en pareja.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="letras/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabeza">
+  <svg class="escaleras" viewBox="0 0 390 244" aria-hidden="true"><path d="M226 244V198H258V166H290V134H322V102H354V70H386V38H418"/><path d="M270 244V220H302V188H334V156H366V124H398"/></svg>
+  <div class="ancho barra">
+    <a class="marca" href="./"><img src="icono.svg" alt="" width="40" height="40">Khipuy</a>
+    <nav aria-label="Páginas">
+      <a class="ancha" href="#permisos">Permisos</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a class="ancha" href="condiciones.html">Condiciones</a>
+    </nav>
+  </div>
+  <div class="ancho portada">
+    <div>
+      <h1>Tus cuentas claras con Khipuy</h1>
+      <p class="lead">Controla tus finanzas personales: lo que ganas, lo que gastas y cómo repartes tus ingresos. Solo o en pareja.</p>
+      <p class="de">Un producto de Yupana</p>
+    </div>
+    <div class="telefono"><img src="img/inicio.webp" width="600" height="1231" alt="El inicio de Khipuy con datos de ejemplo: cuánto dinero hay, lo que entró y lo que salió."></div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="parte">
+    <div class="ancho">
+      <h2>Para qué sirve</h2>
+      <div class="rejilla dos cuatro">
+        <article class="tarjeta">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#account-balance-wallet"/></svg></span>
+          <h3>Tus finanzas personales</h3>
+          <p>Anota tus ingresos y tus gastos, reparte tus ingresos, ponte metas de ahorro y mira en qué se fue tu dinero.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#groups"/></svg></span>
+          <h3>En pareja</h3>
+          <p>Lleven juntos las finanzas de la casa: lo que anota uno, lo ve el otro.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#notifications"/></svg></span>
+          <h3>Avisos</h3>
+          <p>Te recuerda lo que tienes pendiente, a la hora que tú elijas.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#handshake"/></svg></span>
+          <h3>Préstamos</h3>
+          <p>Si prestas dinero, lleva a tus clientes, sus cuotas y sus pagos, y mándales recordatorios por WhatsApp o por correo.</p>
+          <span class="etiqueta">Opcional</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="parte">
+    <div class="ancho">
+      <h2>Dónde se guarda lo que anotas</h2>
+      <div class="rejilla tres">
+        <article class="tarjeta">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#smartphone"/></svg></span>
+          <h3>En tu celular</h3>
+          <p>Para que puedas anotar también sin internet.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#folder"/></svg></span>
+          <h3>En tu Google Drive</h3>
+          <p>En una carpeta llamada «Khipuy», como un archivo de Google Sheets que puedes abrir cuando quieras.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#cloud"/></svg></span>
+          <h3>En la nube de Khipuy, casi nada</h3>
+          <p>Solo lo que hace falta para invitar, avisar y enviar. Tus movimientos y tus clientes no se guardan ahí.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="parte" id="permisos">
+    <div class="ancho">
+      <h2>Por qué pide permisos de Google</h2>
+      <p class="sub">Google te los muestra antes de entrar. Esto es lo que Khipuy hace con cada uno, y nada más.</p>
+      <div class="rejilla dos">
+        <article class="tarjeta permiso">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#person"/></svg></span>
+          <div>
+            <h3>Tu nombre, tu correo y tu foto</h3>
+            <p class="codigo"><code>userinfo.email</code> <code>userinfo.profile</code></p>
+            <p>Para saber quién eres y mostrar quién anotó cada cosa en un espacio compartido.</p>
+          </div>
+        </article>
+        <article class="tarjeta permiso">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#folder"/></svg></span>
+          <div>
+            <h3>Los archivos que Khipuy crea en tu Google Drive</h3>
+            <p class="codigo"><code>drive.file</code></p>
+            <p>Para crear la carpeta «Khipuy» y tus espacios, y compartirlos con quien tú aceptes. Con este permiso no ve tus demás archivos.</p>
+          </div>
+        </article>
+        <article class="tarjeta permiso">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#inventory-2"/></svg></span>
+          <div>
+            <h3>La carpeta escondida de Khipuy en tu Google Drive</h3>
+            <p class="codigo"><code>drive.appdata</code></p>
+            <p>Para guardar la lista de tus espacios compartidos y que vuelvan solos si cambias de celular.</p>
+          </div>
+        </article>
+        <article class="tarjeta permiso">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#send"/></svg></span>
+          <div>
+            <h3>Enviar correos desde tu Gmail</h3>
+            <p class="codigo"><code>gmail.send</code></p>
+            <p>Si usas la parte de préstamos, para mandarles a tus clientes los recordatorios que tú configuras. Khipuy no puede leer tus correos.</p>
+            <span class="etiqueta">Solo si lo prendes</span>
+          </div>
+        </article>
+        <article class="tarjeta permiso entera">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#table-chart"/></svg></span>
+          <div>
+            <h3>Tus archivos de Google Sheets</h3>
+            <p class="codigo"><code>spreadsheets</code></p>
+            <p>Para guardar y leer lo que anotas, y para abrir el espacio que otra persona compartió contigo: ese archivo es de esa persona, y <code>drive.file</code> no alcanza para abrirlo.</p>
+            <p>Google lo da para todos tus archivos de Google Sheets. Khipuy solo abre los que creó Khipuy.</p>
+          </div>
+        </article>
+      </div>
+      <p class="nota">Khipuy cumple los requisitos de Uso Limitado de Google. <a href="privacidad.html#uso-limitado">Mira qué quiere decir</a></p>
+    </div>
+  </section>
+
+  <section class="parte">
+    <div class="ancho">
+      <h2>Lo que Khipuy no hace</h2>
+      <ul class="checks">
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#close"/></svg><span>No vende tus datos ni muestra publicidad.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#close"/></svg><span>No lee tus correos ni tus otros archivos.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#close"/></svg><span>No usa tus datos para entrenar inteligencia artificial.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#close"/></svg><span>No presta dinero ni decide préstamos: es para llevar tus cuentas.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="parte">
+    <div class="ancho">
+      <h2>Léelo antes de usar Khipuy</h2>
+      <div class="leer">
+        <a href="privacidad.html">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#lock"/></svg></span>
+          <span><b>Política de privacidad</b><small>Qué datos usa, dónde se guardan y cómo borrarlos</small></span>
+          <svg class="ico" aria-hidden="true"><use href="iconos.svg#chevron-right"/></svg>
+        </a>
+        <a href="condiciones.html">
+          <span class="cuadro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#description"/></svg></span>
+          <span><b>Condiciones de uso</b><small>Lo que aceptas al usar Khipuy</small></span>
+          <svg class="ico" aria-hidden="true"><use href="iconos.svg#chevron-right"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="parte" id="contacto">
+    <div class="ancho">
+      <div class="contacto">
+        <img src="img/amaru-saludo.webp" width="251" height="390" alt="">
+        <h2>¿Tienes una duda?</h2>
+        <p>Escríbenos a <a href="mailto:jchaconvillacis@gmail.com">jchaconvillacis@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <span class="de">Khipuy, un producto de Yupana</span>
+    <a href="privacidad.html">Política de privacidad</a>
+    <a href="condiciones.html">Condiciones de uso</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</footer>
+</body>
+</html>
