@@ -940,14 +940,33 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-impr{display:flex;flex-direction:column;gap:14px;min-width:0;justify-content:flex-start}
 .ajs-f-body .ajs-impr .btn{margin-top:auto}
 .ajs-impr .ajs-opt{min-height:56px;font-size:17px;padding:0 10px}
-.ajs-seg{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:stretch}
-.ajs-segl{display:flex;flex-direction:column;gap:14px;min-width:0}
-.ajs-pin{background:var(--field);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px 16px}
-.ajs-pin .lk{width:64px;height:64px;border-radius:32px;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(80,20,40,.1)}
-.ajs-pin b{font:800 22px 'Baloo 2',sans-serif}
-.ajs-pin .dots{display:flex;gap:12px}
-.ajs-pin .dots i{width:16px;height:16px;border-radius:8px;border:2px solid var(--border);background:#fff}
-.ajs-pin .dots i.f{background:var(--brand);border-color:var(--brand)}
+/* Seguridad (cld-, 23 dic, "Tu clave" = propuesta B): "Tu clave" y "Cerrar la sesión sola" lado a lado, del mismo alto; la nota, dentro de la segunda, abajo. */
+.ajs-seg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:1fr;gap:14px 20px;align-items:stretch}
+.ajs-seg > .cld{grid-column:1;grid-row:1}
+.ajs-seg > .ajs-sola{grid-column:2;grid-row:1}
+.ajs-sola{display:flex;flex-direction:column}
+.ajs-sola > .ajs-sola-nt{margin:auto 0 0;padding-top:16px}
+.cld{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cld{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cld-estado{display:flex;align-items:center;gap:16px;padding:4px 0 18px;border-bottom:1px solid var(--border)}
+.cld-circulo{width:60px;height:60px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--brand);color:var(--brand);display:grid;place-items:center}
+.cld-circulo .ic{font-size:27px}
+.cld-circulo.falta{box-shadow:inset 0 0 0 1.5px #a8969d;color:var(--muted)}
+.cld-grow{flex:1;min-width:0}
+.cld-grow > *{display:block}
+.cld-grow b{font:700 22px/1.25 'Baloo 2','Nunito',sans-serif;color:var(--ink)}
+.cld-grow span{font:700 13.5px 'Nunito',sans-serif;color:var(--muted)}
+.cld-rot{display:block;margin-bottom:4px;font:800 12.5px 'Nunito',sans-serif;color:var(--muted)}
+.cld-usos{list-style:none;margin:0;padding:0}
+.cld-usos li{display:flex;align-items:center;gap:12px;min-height:44px;font:700 14.5px/1.35 'Nunito',sans-serif;color:var(--ink)}
+.cld-usos li .ic{font-size:20px;color:var(--muted);flex:none}
+.cld-pie{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.cld-btn{width:100%;min-height:48px;padding:0 16px}
+.btn.cld-linea{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.5px #c9a9b5}
+.cld-olvido{align-self:center;min-height:48px;padding:0 16px;background:none;border:0;color:var(--brand);font:800 14px 'Nunito',sans-serif;cursor:pointer}
+.cld-nota{margin:0;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--muted)}
+.cld-pad{display:flex;flex-direction:column;align-items:center;gap:18px;padding:6px 0}
+.cld-link{min-height:48px;padding:0 16px;color:var(--brand);font:800 14px "Nunito",sans-serif;text-decoration:underline}
 /* Ajustes en la computadora (16 dic, propuesta A aprobada). REGLA DEL DUEÑO — mismo alto SIEMPRE: la columna de la izquierda (lista o riel) y
    la del panel terminan a la misma altura. La fila mide lo del más alto de los dos, con tope en el alto de la pantalla (`Escritorio fit`:
    la página no corre); lo que sobra corre DENTRO de su recuadro (`.ajs-lst`, `.ajs-f-body`, las columnas de Mi equipo).
@@ -959,6 +978,8 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-id{position:relative;border-radius:20px;background:var(--aurora);color:#fff;padding:10px 16px;min-height:68px;flex:none;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(80,20,40,.08)}
 .ajs-clip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
 .ajs-clip .stairs{position:absolute;right:0;bottom:0;width:100%;height:auto}
+/* Las escaleras de la banda de Ajustes: a la derecha, del alto de la banda (23 dic). */
+.ajs-band > .ajs-clip .stairs{width:218px;height:136px}
 .ajs-id > :not(.ajs-clip){position:relative;z-index:1}
 .ajs-id .lg{width:40px;height:40px;border-radius:12px;background:#fff4e2;color:#a0124b;font:800 16px 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
 .ajs-id b{font:800 17px/1.15 'Baloo 2',sans-serif;display:block;overflow-wrap:anywhere}
@@ -980,7 +1001,7 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-rl.on{background:#fff5f8;color:var(--brand)}
 .ajs-sep{width:28px;height:1px;background:var(--line);margin:3px 0;flex:none}
 .ajs-f-r{display:flex;flex-direction:column;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);min-width:0;min-height:0;background:#fff}
-.ajs-band{position:relative;height:136px;flex:none;border-radius:20px 20px 0 0;background:var(--aurora);color:#fff;padding:0 200px 0 22px;display:flex;align-items:center;gap:14px}
+.ajs-band{position:relative;height:136px;flex:none;border-radius:20px 20px 0 0;background:var(--aurora);color:#fff;padding:0 170px 0 22px;display:flex;align-items:center;gap:14px}
 .ajs-band > :not(.ajs-clip):not(.ajs-amaru){position:relative;z-index:1}
 .ajs-band .bi{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
 .ajs-band h2{font:800 25px/1.1 'Baloo 2',sans-serif}
@@ -1046,11 +1067,6 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-cel .ajs-impr .btn{margin-top:2px}
 .ajs-cel .ajs-mrows .it{padding:9px 0}
 .ajs-cel .ajs-seg{display:flex;flex-direction:column;gap:12px}
-.ajs-cel .ajs-pin{flex-direction:row;justify-content:flex-start;padding:14px 16px;gap:14px;background:#fff;box-shadow:0 6px 18px rgba(80,20,40,.08);border-radius:20px}
-.ajs-cel .ajs-pin .lk{width:48px;height:48px;border-radius:24px;background:var(--field);box-shadow:none;flex:none}
-.ajs-cel .ajs-pin .dots{margin-left:auto}
-.ajs-cel .ajs-segl .hint{order:3}
-.ajs-cel .ajs-segl .ajs-blk{order:1}.ajs-cel .ajs-pin{order:2}
 .ajs-cel .ajs-warn{border-radius:20px}
 .ajs-bizc{display:flex;align-items:center;gap:14px;padding:16px}
 .ajs-bizc span:not(.ajs-logo){font:700 14px 'Nunito',sans-serif;color:var(--muted);display:block;margin-top:1px}
@@ -1121,7 +1137,6 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-cel .ajs-pr .body .mm{font-size:34px}
 .ajs-cel .ajs-impr{padding:16px 16px 18px;gap:14px;justify-content:flex-start}
 .ajs-cel .ajs-mrows .it:first-child{padding-top:4px}
-.ajs-cel .ajs-segl{display:contents}
 .ajs-ttl{font:800 19px/1.2 'Baloo 2',sans-serif;display:block;color:var(--ink)}
 .ajs-h{font-size:16px;font-weight:900;display:block}
 .ajs-nm{font-size:17px;font-weight:900;display:block}
@@ -2972,6 +2987,12 @@ button.field.selfield { width: 100%; text-align: left; cursor: pointer; }
 .av-stack { flex-direction: column; gap: 4px; }
 .av-stack > button { flex: none; width: 100%; height: 56px; border-radius: 28px; font-size: 17px; }
 .av-txt { color: var(--brand); background: none; }
+/* Celular, ventanas de Caja: los dos lado a lado, mitades iguales; si un texto no entra, cada uno según lo que mide. */
+.av-acts.av-lado > button { flex: 1 1 0; min-width: max-content; padding: 0 12px; white-space: nowrap; }
+.av-corto { display: none; }
+@media (max-width: 359px) { .av-largo { display: none; } .av-corto { display: inline; } }
+.vn-volver { border: 0; padding: 0; color: #fff; cursor: pointer; }
+.vn-volver:focus-visible { outline: 2px solid rgba(255, 255, 255, .85); outline-offset: 2px; }
 .av-band { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid; }
 .av-band.av-peligro { background: var(--badSoft); border-color: #f3b8b3; color: var(--bad); }
 .av-band.av-aviso { background: var(--warnSoft); border-color: #f0d68a; color: var(--warn); }
@@ -6493,7 +6514,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .cj-hlab { font: 800 15px/1.2 'Nunito', sans-serif; color: #fff; opacity: .92; }
 .cj-gana .cj-hlab { font-size: 22px; }
 .cj-back { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 24px; background: rgba(255, 255, 255, .18); color: #fff; flex: none; }
-.cj-back48 { width: 48px; height: 48px; border-radius: 24px; background: rgba(255, 255, 255, .18); color: #fff; display: grid; place-items: center; flex: none; }
 .cj-sp { width: 48px; flex: none; }
 .cj-wchip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 15px; background: rgba(255, 255, 255, .2); color: #fff; font: 800 13.5px/1 'Nunito', sans-serif; white-space: nowrap; }
 .cj-pt { width: 8px; height: 8px; border-radius: 50%; background: #46e08a; box-shadow: 0 0 0 3px rgba(70, 224, 138, .3); }
@@ -6529,8 +6549,18 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .cj-closed .cj-lock { align-self: stretch; margin-top: 6px; text-align: left; }
 .cj-lock { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 12px 14px; background: #f1ecee; color: var(--muted); font: 600 13px/1.4 'Nunito', sans-serif; }
 .cj-lock .ic { flex: none; }
-.cj-late { display: flex; flex-direction: column; gap: 6px; border-radius: 16px; padding: 12px 14px; background: var(--warnSoft); color: var(--warn); font: 600 13px 'Nunito', sans-serif; }
-.cj-late b { display: flex; align-items: center; gap: 8px; font: 800 14.5px 'Nunito', sans-serif; }
+/* "Pasarlo a hoy" y "¿Falta algún pago?" (23 dic), como en Cierre de la app. */
+.cj-falta { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 12px; font: 800 14px 'Nunito', sans-serif; flex: none; }
+.crp-sub { display: block; }
+/* Celular chico: la cabecera del reporte queda en dos filas (título y "Caja 2 · Hoy · Martes 22 dic"). */
+@media (max-width: 360px) {
+  .vx-dhero.sheet-top:has(.crp-sub) { padding-left: 14px; padding-right: 52px; gap: 10px; }
+  .vx-dhero:has(.crp-sub) .vx-dhico { width: 40px; height: 40px; }
+  .vx-dhero:has(.crp-sub) .crp-sub { font-size: 13.5px; white-space: nowrap; }
+}
+.cj-comp { display: flex; flex-direction: column; gap: 4px; }
+.cj-comp-l { display: flex; align-items: center; gap: 14px; min-height: 48px; font: 700 15px/1.35 'Nunito', sans-serif; }
+.cj-comp-l > :first-child { color: var(--muted); flex: none; }
 .cj-plgs { display: flex; flex-direction: column; gap: 8px; }
 .cj-plgs .plg-head { min-height: 60px; }
 .cj-rws { padding: 2px 16px 14px; display: flex; flex-direction: column; }
@@ -6550,8 +6580,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .cj-hero { padding-bottom: 22px; }
 .cj-hday { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
 .cj-hday .cj-num { font-size: 40px; }
-.cj-hname { display: flex; align-items: center; justify-content: center; gap: 10px; font: 800 24px/1.1 'Baloo 2', sans-serif; margin-top: 6px; text-align: center; }
-.cj-hrow { display: flex; justify-content: center; margin-top: 10px; }
 .cj-body { margin-top: 18px; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
 .cj-m .cj-lst { padding: 0; }
 .cj-m .cj-li { min-height: 76px; padding: 10px 12px; gap: 12px; border-radius: 0; }
@@ -6573,7 +6601,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .cj-box { background: var(--field); border-radius: 18px; padding: 4px 14px; display: flex; flex-direction: column; }
 .cj-box.green { background: #eef8f1; padding-bottom: 8px; }
 .cj-over { display: block; font: 900 11px/1 'Nunito', sans-serif; letter-spacing: 1.2px; color: var(--label); padding: 12px 0 4px; }
-.cj-over.bad { color: var(--bad); }
 .cj-ln { display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--line); font: 700 15.5px/1.2 'Nunito', sans-serif; color: var(--muted); }
 .cj-over + .cj-ln, .cj-box > .cj-ln:first-child { border-top: 0; }
 .cj-ln .lb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -6614,7 +6641,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .cj-opt span > span { display: block; font: 600 13.5px/1.3 'Nunito', sans-serif; color: var(--muted); margin-top: 2px; }
 .cj-leftf { margin-top: 18px; }
 .cj-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
-.cj-prev { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 48px; font: 800 15px/1 'Nunito', sans-serif; color: var(--muted); }
 /* ¡Caja cerrada! */
 .cj-done { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 4px; text-align: center; }
 .cj-check { width: 84px; height: 84px; border-radius: 50%; background: #1b9a4c; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(27, 154, 76, .15); animation: cj-pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
@@ -6631,9 +6657,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .cj-bt button { flex: 1; height: 48px; border-radius: 24px; border: 1.5px solid var(--border); background: #fff; color: var(--brand); font: 900 15px/1 'Nunito', sans-serif; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 /* Reabrir caja: el motivo y la clave */
 .cj-blk { display: flex; flex-direction: column; gap: 12px; }
-.cj-chp { display: flex; flex-wrap: wrap; gap: 8px; }
-.cj-chp button { border: 1.5px solid var(--border); border-radius: 20px; padding: 0 16px; min-height: 44px; font: 800 14px 'Nunito', sans-serif; color: var(--ink); background: #fff; }
-.cj-chp button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
 .cj-dots { display: flex; justify-content: center; gap: 14px; }
 .cj-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brand); }
 .cj-dots i.on { background: var(--brand); }
@@ -6641,6 +6664,24 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .cj-keys button { width: 64px; height: 56px; border-radius: 28px; background: var(--field); color: var(--ink); font: 800 22px 'Baloo 2', sans-serif; display: grid; place-items: center; }
 .cj-keys button:disabled { opacity: .45; }
 .cj-keys span { width: 64px; }
+.cj-mid { text-align: center; margin: 0; }
+/* Paso 2: el motivo en 4 fichas, todas del mismo alto (23 dic, como la app). */
+.cj-paso2 { display: flex; flex-direction: column; gap: 18px; }
+.cj-mot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cj-mot:focus { outline: none; }
+.cj-mot button { position: relative; box-sizing: border-box; height: 108px; min-width: 0; padding: 0 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; border-radius: 18px; border: 2px solid var(--border); background: #fff; }
+.cj-mot button.on { border-color: var(--brand); background: #fce4ec; }
+.cj-mot-ic { width: 40px; height: 40px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--field); color: var(--brand); }
+.cj-mot button.on .cj-mot-ic { background: #fff; }
+.cj-mot b { font: 800 14px/18px 'Nunito', sans-serif; color: var(--ink); }
+.cj-mot-ok { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; }
+/* En el paso 2 el candado de la cabecera va en verde suave: la clave ya pasó. */
+:is(.dialog, .sheet):has(.cj-mot) .vx-dhico { background: var(--okSoft); color: var(--ok); }
+/* En el celular más angosto, el candado más chico: «¿Por qué la reabres?» entra en una fila. */
+@media (max-width: 360px) { .sheet:has(.cj-mot) > .sheet-top .vx-dhico { width: 40px; height: 40px; } }
+.cj-entra { animation: cj-entra .22s ease-out both; }
+@keyframes cj-entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cj-entra { animation: none; } }
 /* "¡Buenos días!" */
 .cj-open { display: flex; flex-direction: column; gap: 18px; }
 .cj-amt .pre { font: 800 30px/1.2 'Baloo 2', sans-serif; }
@@ -7208,7 +7249,9 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .cjp-tj.libre .cjp-n { background: transparent; border: 2px dashed #d2bcc6; color: #a8979f; }
 .cjp-nm { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; flex: 1 1 auto; }
 .cjp-nm b { font: 800 20px/1 'Baloo 2', sans-serif; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cjp-mt { margin-left: auto; font: 800 24px/1 'Baloo 2', sans-serif; white-space: nowrap; color: var(--ink); }
+.cjp-gano { margin-left: auto; flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.cjp-gano small { font: 700 12.5px/1.2 'Nunito', sans-serif; color: var(--muted); }
+.cjp-mt { font: 800 24px/1 'Baloo 2', sans-serif; white-space: nowrap; color: var(--ink); }
 .cj-m .cjp-tj { padding: 14px; }
 .cj-m .cjp-n { width: 52px; height: 52px; font-size: 28px; }
 .cj-m .cjp-tj::before { right: -12px; top: -18px; }
@@ -7222,17 +7265,11 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 
 /* El detalle de una caja */
 .cjp-col > .cjp-det { flex: 0 1 auto; min-height: 0; width: 100%; max-width: 900px; margin: 0 auto; }
-.cjp-det .ajs-band { padding-right: 200px; }
-.cjp-det .ajs-band .cj-back { margin-right: -4px; }
-.cjp-bm { margin-left: auto; margin-right: 8px; text-align: right; min-width: 0; }
-.cjp-bm small { display: block; font: 800 13px/1.2 'Nunito', sans-serif; opacity: .95; }
-.cjp-bm b { display: block; font: 800 44px/1 'Baloo 2', sans-serif; white-space: nowrap; }
 .cjp-det .cj-wchip { margin-top: 2px; }
 .cjp-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; background: var(--bg); padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
 .cjp-body:hover { scrollbar-width: thin; scrollbar-color: #e3b9ca transparent; }
 .cjp-body::-webkit-scrollbar { width: 0; } .cjp-body:hover::-webkit-scrollbar { width: 6px; } .cjp-body:hover::-webkit-scrollbar-thumb { background: #e3b9ca; border-radius: 3px; }
 .cjp-body > * { flex: none; }
-.cjp-foot { flex: none; padding: 12px 22px; border-top: 1px solid var(--line); background: #fff; border-radius: 0 0 20px 20px; }
 .cjp-tabs { background: #fff; }
 .cjp-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
 .cjp-dos.uno { grid-template-columns: 1fr; }
@@ -7300,15 +7337,15 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .cjp-cn { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #fde7ef; color: #c2185b; font: 800 20px/1 'Baloo 2', sans-serif; }
 
 /* Celular: pestañas, cuerpo y pie fijo sobre la barra de abajo */
-.cjp-m { display: flex; flex-direction: column; gap: 12px; padding-bottom: 76px; }
-.cjp-m .cjp-tabs { border-radius: 18px; box-shadow: 0 4px 14px rgba(80, 20, 40, .08); overflow: hidden; border-bottom: 0; }
-.cjp-m .ajs-tabs button { font-size: 14px; padding: 0 4px; }
-.cjp-m .ajs-tab-in { gap: 5px; }
+.cjp-m { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 0; }
+/* Celular (25 dic): las pestañas pegadas al filo de la cabecera de la caja y a todo el ancho. */
+.cdt-hm + .cjp-tabs { overflow: hidden; border-bottom: 0; padding: 0 max(0px, calc(50% - 300px)); }
+.cdt-hm + .cjp-tabs button { font-size: 14px; padding: 0 4px; }
+.cdt-hm + .cjp-tabs .ajs-tab-in { gap: 5px; }
 .cjp-mbody { display: flex; flex-direction: column; gap: 12px; }
 .cjp-m .cjp-dos { display: contents; }
-.cjp-foot-m { position: fixed; left: 0; right: 0; bottom: calc(77px + env(safe-area-inset-bottom)); z-index: 20; border-radius: 0; background: rgba(251, 247, 248, .96); padding: 10px 16px; max-width: 600px; margin: 0 auto; }
-@media (max-width: 420px) { .cjp-m .ajs-tab-in .ic { display: none; } .cjp-m .ajs-tabs button { padding: 0 6px; font-size: 15px; } }
-@media (max-width: 340px) { .cjp-m .ajs-tab-n { display: none; } .cjp-m .ajs-tabs button { font-size: 14px; } }
+@media (max-width: 420px) { .cdt-hm + .cjp-tabs .ajs-tab-in .ic { display: none; } .cdt-hm + .cjp-tabs button { padding: 0 6px; font-size: 15px; } }
+@media (max-width: 340px) { .cdt-hm + .cjp-tabs .ajs-tab-n { display: none; } .cdt-hm + .cjp-tabs button { font-size: 14px; } }
 .cjp-cap { text-align: center; margin: 0; }
 .cjp-alc { flex-direction: row; align-items: center; justify-content: space-between; font: 800 15px 'Nunito', sans-serif; color: var(--muted); }
 .cjp-alc b { font: 800 24px/1 'Baloo 2', sans-serif; color: var(--ink); }
@@ -7316,22 +7353,6 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 
 /* Caja en el celular (21 dic, aprobado con fotos): un solo botón ⋮ con su menú (el de la app, `fab-menu.tsx`), el recibo
    "Efectivo de la caja" con la caja cerrada (`cash-box-card.tsx`) y el reporte de cierre (`reporte.tsx`). */
-.cjp-m.crc-pad { padding-bottom: 160px; }
-.crc-fab { position: fixed; right: 16px; bottom: calc(77px + 10px + env(safe-area-inset-bottom)); width: 60px; height: 60px; border-radius: 30px; z-index: 19; display: flex; align-items: center; justify-content: center; color: #fff; background: var(--button); box-shadow: 0 8px 20px rgba(31, 26, 28, .22); }
-.crc-fab.crc-x { z-index: 62; background: #fff; color: var(--brand); border: 3px solid #ffc629; box-sizing: border-box; box-shadow: none; }
-.crc-fab:focus-visible { outline: 3px solid #ffc629; outline-offset: 2px; }
-.crc-scrim { position: fixed; inset: 0; z-index: 60; background: rgba(20, 10, 16, .55); }
-.crc-col { position: fixed; right: 16px; bottom: calc(77px + 10px + 60px + 12px + env(safe-area-inset-bottom)); z-index: 61; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-.crc-item { width: 260px; max-width: calc(100vw - 32px); min-height: 60px; border-radius: 30px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; background: #fff; text-align: left; box-sizing: border-box; }
-.crc-item.prim { background: linear-gradient(145deg, #f0306e, #a0124b); }
-.crc-ico { flex: none; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: #fce4ec; color: var(--brand); }
-.crc-item.prim .crc-ico { background: rgba(255, 255, 255, .22); color: #fff; }
-.crc-itx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.crc-itx b { font: 800 17px/22px 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.crc-itx span { font: 700 13px/18px 'Nunito', sans-serif; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.crc-item.prim .crc-itx b { color: #fff; } .crc-item.prim .crc-itx span { color: rgba(255, 255, 255, .88); }
-.crc-item:focus-visible { outline: 3px solid #ffc629; outline-offset: 2px; }
-@media (prefers-reduced-motion: no-preference) { .crc-col { animation: crc-in .18s ease-out; } @keyframes crc-in { from { opacity: 0; transform: translateY(12px); } } }
 /* El recibo */
 .crc { gap: 0; }
 .crc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -7506,9 +7527,7 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
    pastilla "Se quita el …" en la lista y en la ficha. */
 .cjq-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .cjp-nm > .cjq-chips { max-width: 100%; }
-.cj-hrow.cjq-chips { justify-content: center; }
 .cjp-det .cjq-chips .cjq-pill { margin-top: 2px; min-height: 30px; border-radius: 15px; padding: 0 14px; font-size: 13.5px; }
-.cj-hrow .cjq-pill { min-height: 30px; border-radius: 15px; padding: 0 14px; font-size: 13.5px; }
 .cjq-pill { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 26px; max-width: 100%; box-sizing: border-box; padding: 4px 12px; border-radius: 13px; font: 900 12.5px/1.25 'Nunito', sans-serif; background: var(--warnSoft); color: var(--warn); }
 .cjq-fecha { white-space: nowrap; }
 .cjp-grid > li > .cjp-tj { height: 100%; }
@@ -7556,42 +7575,37 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
   .cjq-cj .cjq-pill { font-size: 10.5px; padding: 4px 5px; }
 }
 
-/* El filtro de días de la caja (22 dic): el de Cierre en la app (‹ · "CIERRE DE CAJA · HOY" y la fecha · ›) y "Tus cajas". Prefijo dn-. */
-.dn-nav { display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; }
-.dn-r { position: relative; width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); cursor: pointer; padding: 0; box-sizing: border-box; }
-.dn-r:disabled { opacity: .4; cursor: default; }
-/* Flecha chica a la vista (22 dic, el usuario), pero se toca en 48 px (M3: área táctil de 48 dp). */
-.dn-r::before { content: ''; position: absolute; inset: -8px; }
-.dn-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
-.dn-over { font: 800 12px/1.2 'Nunito', sans-serif; letter-spacing: 1.2px; white-space: nowrap; }
-.dn-fecha { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; max-width: 100%; padding: 0 14px; border-radius: 20px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .32); color: #fff; font: 800 15px/1 'Nunito', sans-serif; white-space: nowrap; cursor: pointer; box-sizing: border-box; }
-.dn-r:focus-visible, .dn-fecha:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.dn-corto { display: none; }
-@media (max-width: 359px) { .dn-largo { display: none; } .dn-corto { display: inline; } .dn-over { letter-spacing: .6px; } }
-.cj-m .cj-hero .dn-nav { justify-content: space-between; margin-top: 8px; }
-.cj-m .cj-hero .dn-nav + .cj-hname { margin-top: 16px; }
+/* El filtro de días de la caja: el de Cierre en la app (una línea chica, ‹ Hoy · 23 dic ⌄ ›) y "Tus cajas". Prefijo dn-.
+   Se ve de 32 px de alto y cada parte se toca en 48 (M3); la cápsula va del ancho de su texto. */
+.dn-nav { display: flex; align-items: center; justify-content: center; color: #fff; }
+.dn-cap { position: relative; display: flex; align-items: center; height: 48px; margin: -8px 0; max-width: 100%; }
+.dn-cap::before { content: ''; position: absolute; top: 8px; bottom: 8px; left: 14px; right: 14px; border-radius: 16px; background: rgba(255, 255, 255, .12); pointer-events: none; }
+.dn-r, .dn-fecha { position: relative; height: 48px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; box-sizing: border-box; }
+.dn-r { width: 48px; flex: none; display: flex; align-items: center; border-radius: 50%; }
+.dn-r.ant { justify-content: flex-end; padding-right: 6px; }
+.dn-r.sig { justify-content: flex-start; padding-left: 6px; }
+.dn-r:disabled { color: rgba(255, 255, 255, .4); cursor: default; }
+.dn-fecha { min-width: 48px; padding: 0 4px; border-radius: 16px; font: 700 14px/19px 'Nunito', sans-serif; white-space: nowrap; }
+.dn-txt { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.dn-txt .ic { color: rgba(255, 255, 255, .85); }
+.dn-r:focus-visible, .dn-fecha:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.cj-m .cj-hero .dn-nav { margin-top: 8px; }
 .cj-hday.dn-hday { flex-direction: column; align-items: center; gap: 4px; margin-top: 14px; }
 .cj-hday.dn-hday .cj-hlab { font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) {
-  .dn-fecha.izq, .dn-hday.izq { animation: dn-izq .26s ease-out; }
-  .dn-fecha.der, .dn-hday.der { animation: dn-der .26s ease-out; }
+  .dn-txt.izq, .dn-hday.izq { animation: dn-izq .26s ease-out; }
+  .dn-txt.der, .dn-hday.der { animation: dn-der .26s ease-out; }
 }
 @keyframes dn-izq { from { opacity: 0; transform: translateX(-40px); } }
 @keyframes dn-der { from { opacity: 0; transform: translateX(40px); } }
 /* Computadora: dentro de la franja de "Ganaste hoy"; si no entra, el filtro va en su propia fila arriba. */
 .cjp-strip > .dn-nav { flex: 1 1 auto; }
 .cjp-strip > .dn-nav + .cjp-buy { margin-left: 0; }
-.dn-nav .dn-mid { min-width: 200px; }
-.cj-m .dn-nav .dn-mid { min-width: 0; flex: 1; }
 @container cjp (max-width: 820px) { .cjp-strip { flex-wrap: wrap; } .cjp-strip > .dn-nav { order: -1; flex-basis: 100%; } .cjp-strip > .dn-nav + .cjp-buy { margin-left: auto; } }
-.cjp-strip.dn-sola { width: 100%; max-width: 900px; margin: 0 auto; padding: 10px 14px; justify-content: center; }
-.dn-rotulo { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 0 10px; height: 24px; border-radius: 12px; background: rgba(255, 255, 255, .2); font: 900 12px/24px 'Nunito', sans-serif; letter-spacing: 1px; white-space: nowrap; }
 .cjp-chip.por_cerrar { background: var(--warnSoft); color: var(--warn); }
 .cjp-tj.sola::before { color: rgba(94, 79, 85, .07); }
 .cjp-tj.sola .cjp-n, .cjp-tj.por_cerrar .cjp-n { background: #f1ebee; color: #6b5a61; }
 /* El pie de un día que quedó sin cerrar (computadora): botón dividido con su menú hacia arriba. */
-.dn-split { position: relative; }
-.cjp-menu.dn-menupie { right: 0; top: auto; bottom: 58px; }
 /* "Tus cajas": el aviso y los filtros quedan arriba; solo corren los días. */
 .dn-tc { display: flex; flex-direction: column; gap: 10px; }
 .cpm-sbody:has(.dn-tc) { padding-top: 6px; }
@@ -7688,6 +7702,58 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
   .cxc-cajas .cxc-quien { grid-column: 2; grid-row: 2; }
   .cxc-cajas button, .cxc-espera { grid-column: 3; grid-row: 1 / span 2; }
 }
+
+/* El detalle de una caja (23 dic, aprobado con fotos; cdt-). Computadora: cabecera compacta de color con el monto y los
+   botones (la principal y ⋮). Celular: cabecera con poco y el pie (la principal y ⋮). El día se elige en el ⋮. */
+.cdt-h { position: relative; z-index: 5; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; min-height: 88px; box-sizing: border-box; border-radius: 20px 20px 0 0; background: var(--aurora); color: #fff; }
+.cdt-h > :not(.ajs-clip) { position: relative; z-index: 1; }
+.cdt-h .ajs-clip .stairs, .cdt-hm > .stairs { position: absolute; right: 0; bottom: 0; width: 218px; height: 136px; pointer-events: none; }
+.cdt-izq, .cdt-der { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cdt-der { flex: none; gap: 22px; }
+.cdt-bi { width: 52px; height: 52px; flex: none; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, .18); }
+.cdt-nom { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cdt-nom h2 { margin: 0; font: 800 24px/1.15 'Baloo 2', sans-serif; white-space: nowrap; }
+.cdt-cifra { text-align: right; }
+.cdt-cifra small { display: block; font: 800 13px/1.2 'Nunito', sans-serif; white-space: nowrap; }
+.cdt-cifra b { display: block; font: 800 34px/1.05 'Baloo 2', sans-serif; white-space: nowrap; }
+.cdt-acc { display: flex; align-items: center; gap: 8px; }
+.cdt-mas { position: relative; display: inline-flex; flex: none; }
+.cdt-btn { height: 48px; flex: none; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; border: 0; border-radius: 24px; background: rgba(255, 255, 255, .2); color: #fff; font: 900 15px/1 'Nunito', sans-serif; white-space: nowrap; cursor: pointer; box-sizing: border-box; }
+.cdt-btn.main { background: #fff; color: var(--brand); }
+.cdt-btn.ico { width: 48px; padding: 0; }
+.cdt-btn:focus-visible { outline: 3px solid #ffc629; outline-offset: 2px; }
+.cjp-menu.cdt-menu { top: 54px; right: 0; color: var(--ink); }
+@container cjp (max-width: 860px) { .cdt-bi { display: none; } .cdt-h { gap: 10px; padding: 14px; } .cdt-der { gap: 12px; } .cdt-cifra small { font-size: 12px; } .cdt-cifra b { font-size: 30px; } .cdt-h .cdt-btn.main { padding: 0 14px; } }
+
+.cdt-hm { position: relative; overflow: hidden; background: var(--aurora); color: #fff; padding: calc(12px + env(safe-area-inset-top)) max(12px, calc(50% - 284px)) 14px; }
+.cdt-hm > :not(.stairs) { position: relative; z-index: 1; }
+.cdt-top { display: flex; align-items: center; gap: 6px; min-height: 48px; }
+.cdt-top > .ham { width: 48px; height: 48px; justify-content: center; }
+.cdt-hueco { width: 48px; flex: none; }
+.cdt-linea { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font: 800 15px/1.35 'Nunito', sans-serif; }
+.cdt-estado { margin: 4px 0 0; text-align: center; font: 800 15px/1.35 'Nunito', sans-serif; }
+.cdt-est { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.cdt-est .cj-pt { flex: none; margin: 0 2px 0 3px; }
+.cdt-est > .ic { flex: none; }
+.cdt-hm .cdt-cifra { text-align: center; }
+.cdt-hm .cdt-cifra b { font-size: 46px; }
+.mpage > .cjp-m { width: 100%; max-width: 600px; margin: 0 auto; box-sizing: border-box; }
+.cjp-m > .cjq-pill { align-self: center; }
+.cjp-m.cdt-con-pie { padding-bottom: 76px; }
+.cdt-pie { position: fixed; left: 0; right: 0; bottom: calc(77px + env(safe-area-inset-bottom)); z-index: 19; display: flex; gap: 10px; max-width: 600px; margin: 0 auto; padding: 10px 16px; box-sizing: border-box; background: #fff; border-top: 1px solid var(--line); }
+.cdt-pie > .btn { flex: 1 1 0; min-width: 0; height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; white-space: nowrap; }
+.cdt-pie > .btn.cdt-pie-mas { flex: none; width: 50px; height: 50px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+
+/* "Llegó 1 pago después de cerrar": una sola fila, con "Pasarlo a hoy" siempre a la derecha. */
+.cj-late { display: flex; align-items: center; gap: 8px; border-radius: 16px; padding: 4px 4px 4px 12px; min-height: 56px; box-sizing: border-box; background: var(--warnSoft); color: var(--warn); font: 800 13.5px/1.3 'Nunito', sans-serif; }
+.cj-late > .ic { flex: none; }
+.cj-late > span { flex: 1; min-width: 0; padding: 4px 0; }
+.cj-late b { font-weight: 900; white-space: nowrap; }
+.cj-pasar { flex: none; min-height: 48px; display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; border: 0; border-radius: 24px; background: transparent; color: var(--brand); font: 900 14px/1 'Nunito', sans-serif; white-space: nowrap; cursor: pointer; }
+.cj-pasar:disabled { opacity: .5; }
+.cj-pasar:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+@media (max-width: 359px) { .cdt-pie { gap: 8px; padding-left: 12px; padding-right: 12px; } .cdt-pie > .btn { gap: 6px; font-size: 14px; } .cdt-pie > .btn > .ic { font-size: 18px !important; } }
+@media (max-width: 359px) { .cj-late { gap: 6px; padding-left: 8px; font-size: 12.5px; } .cj-late > .ic { font-size: 18px !important; } .cj-pasar { font-size: 13px; } }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
