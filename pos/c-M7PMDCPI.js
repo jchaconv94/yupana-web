@@ -1,0 +1,1 @@
+import{Cf as t}from"./c-MRT3DFLE.js";import{e as i}from"./c-2T6COIXM.js";i();var n="clave-olvido",e=10*6e4;function a(o){t.escribir(n,{biz:o,at:Date.now()})}function c(){let o=t.leer(n);return o&&typeof o.biz=="string"&&typeof o.at=="number"&&Date.now()-o.at<e?o.biz:null}function s(){t.escribir(n,null)}export{a,c as b,s as c};
