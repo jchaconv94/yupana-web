@@ -7028,6 +7028,7 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .ini-amaru.doble { grid-column: span 2; padding-left: 20px; }
 .ini-hola { font: 800 24px/1.1 'Baloo 2', sans-serif; margin: 0; max-width: 56%; position: relative; z-index: 1; }
 .ini-sub { font: 700 14px/1.35 'Nunito', sans-serif; color: var(--muted); margin: 6px 0 0; max-width: 44%; position: relative; z-index: 1; }
+.ini-vender { position: relative; z-index: 1; width: auto; align-self: flex-start; margin-top: 16px; padding: 0 24px; }
 .ini-amaru img { position: absolute; right: -4px; bottom: 0; height: 100%; max-height: 200px; width: auto; }
 /* Las 7 tarjetas chicas: misma anatomía (fila 1, número, gráfico abajo a la misma altura). */
 .ina-c { text-decoration: none; padding: 16px 18px; }
@@ -7729,19 +7730,18 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .pcb-directo .meqh-monto{grid-area:2/3/3/4;justify-self:end}
 }
 
-/* ===== El menú de la izquierda de la computadora: isla flotante (30 dic, prefijo pm-). ===== */
-.pm-slot { flex: none; width: 272px; padding: 12px 0 12px 12px; display: flex; transition: width .24s cubic-bezier(.2, .8, .2, 1); }
-.pm-slot.mini { width: 100px; }
-.pm { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; color: #fff;
-  background: linear-gradient(175deg, #b8165a 0%, #8e0f43 52%, #55062a 100%); box-shadow: 0 14px 34px rgba(94, 7, 45, .3), 0 3px 8px rgba(94, 7, 45, .18); }
-.pm.mini { border-radius: 24px; }
+/* ===== El menú de la izquierda de la computadora: completo de arriba a abajo, pegado al borde (30 dic, prefijo pm-). ===== */
+.pm-slot { flex: none; width: 260px; display: flex; transition: width .24s cubic-bezier(.2, .8, .2, 1); }
+.pm-slot.mini { width: 88px; }
+.pm { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; color: #fff;
+  background: linear-gradient(175deg, #b8165a 0%, #8e0f43 52%, #55062a 100%); }
 .pm :focus-visible { outline: 3px solid #ffc629; outline-offset: -3px; }
 .pm .pm-item.on:focus-visible { outline-color: #8e0f43; }
-/* La zona del negocio: su propio tono, de lado a lado, con las esquinas de la isla arriba y la raya en su borde de abajo. */
-.pm-cab, .pm-biz { flex: none; display: flex; flex-direction: column; align-items: center; width: 100%; border-radius: 28px 28px 0 0; color: #fff; text-align: center;
+/* La zona del negocio: su propio tono, de lado a lado, con la raya en su borde de abajo. */
+.pm-cab, .pm-biz { flex: none; display: flex; flex-direction: column; align-items: center; width: 100%; border-radius: 0; color: #fff; text-align: center;
   font: inherit; background: rgba(255, 255, 255, .07); border-bottom: 1px solid rgba(255, 255, 255, .24); transition: background-color .16s ease; }
 .pm-cab { padding: 18px 16px 14px; }
-.pm-biz { padding: 16px 0; border-radius: 24px 24px 0 0; }
+.pm-biz { padding: 16px 0; }
 .pm-cab:not(.fijo):hover, .pm-cab.open, .pm-biz:not(.fijo):hover, .pm-biz.open, .pm-biz:not(.fijo)[data-flyon] { background: rgba(255, 255, 255, .13); }
 .pm-cab.fijo, .pm-biz.fijo { cursor: default; }
 .pm-cm, .pm-halo { position: relative; display: flex; flex: none; }
@@ -7777,9 +7777,9 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .pm-ic .pm-cnt { display: none; position: absolute; top: -6px; right: -9px; min-width: 18px; height: 18px; line-height: 18px; font-size: 10.5px; }
 .pm-cnt-end { margin-left: auto; }
 /* Pie: la insignia de Yupana abajo a la izquierda y las escaleras pegadas a la esquina, detrás. */
-.pm-foot { flex: 1 1 0; min-height: 68px; display: flex; align-items: flex-end; }
+.pm-foot { flex: 1 1 0; min-height: 76px; display: flex; align-items: flex-end; justify-content: center; }
 .pm-stairs { position: absolute; z-index: 0; right: 0; bottom: 0; height: 124px; aspect-ratio: 171 / 213; pointer-events: none; }
-.pm-yu { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; white-space: nowrap; margin: 0 0 12px 12px; padding: 8px 14px 8px 10px;
+.pm-yu { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; white-space: nowrap; margin: 0 0 12px; padding: 8px 14px 8px 10px;
   border-radius: 999px; background: rgba(255, 255, 255, .1); }
 .pm-yu svg { flex: none; }
 .pm-yu span { display: flex; flex-direction: column; }
@@ -7801,18 +7801,17 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 @media (max-height: 859px) {
   .pm:not(.mini) .pm-sec { padding-top: 10px; padding-bottom: 5px; }
   .pm-cab { padding-top: 14px; }
-  .pm:not(.mini) .pm-foot { min-height: 58px; }
+  .pm:not(.mini) .pm-foot { min-height: 76px; }
   .pm:not(.mini) .pm-yu { margin-bottom: 8px; }
 }
 @media (max-height: 879px) {
   .pm.con-tope:not(.mini) .pm-sec { padding-top: 6px; padding-bottom: 3px; }
   .pm.con-tope:not(.mini) .stope-wrap { margin-top: 6px; }
-  .pm.con-tope:not(.mini) .pm-foot { min-height: 52px; }
+  .pm.con-tope:not(.mini) .pm-foot { min-height: 72px; }
 }
 /* Pantalla bajita: la cabecera se acuesta, con el mismo aire hasta la raya. */
 @media (max-height: 759px) {
-  .pm-slot { padding-top: 8px; padding-bottom: 8px; }
-  .pm-cab { flex-direction: row; gap: 14px; padding: 16px 16px 18px; }
+  .pm-cab { flex-direction: row; gap: 14px; padding: 12px 16px 14px; }
   .pm-cn { margin: 0; justify-content: flex-start; text-align: left; }
   .pm .pm-cab .bizmark { width: 48px; height: 48px; font-size: 17px; }
   .pm-cn b { font-size: 15px; }
@@ -7820,14 +7819,14 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
   .pm-biz { padding: 14px 0; }
   .pm .pm-biz .bizmark { width: 48px; height: 48px; border-radius: 15px; }
   .pm:not(.mini) .pm-sec { padding-top: 4px; padding-bottom: 2px; }
-  .pm:not(.mini) .pm-foot { min-height: 52px; }
+  .pm:not(.mini) .pm-foot { min-height: 66px; }
   .pm:not(.mini) .pm-yu { padding-top: 6px; padding-bottom: 6px; }
 }
-.deskapp .bizmenu.sbizmenu { position: fixed; top: 24px; right: auto; left: 270px; width: 330px; transform-origin: top left; }
-.deskapp.mini .bizmenu.sbizmenu { left: 98px; }
+.deskapp .bizmenu.sbizmenu { position: fixed; top: 12px; right: auto; left: 258px; width: 330px; transform-origin: top left; }
+.deskapp.mini .bizmenu.sbizmenu { left: 86px; }
 /* El primer grupo (VENTAS) con aire bajo la cabecera del menú (30 dic, el usuario: "muy pegado a la cabecera"). */
 .pm:not(.mini) .pm-mid > .pm-sec:first-of-type { padding-top: 22px; }
-@media (max-height: 759px) { .pm:not(.mini) .pm-mid > .pm-sec:first-of-type { padding-top: 16px; } }
+@media (max-height: 759px) { .pm:not(.mini) .pm-mid > .pm-sec:first-of-type { padding-top: 14px; } }
 @media (prefers-reduced-motion: reduce) {
   .pm-slot, .pm, .pm * { transition: none !important; animation: none !important; }
   .pm .pm-cab:hover .bizmark, .pm .pm-biz:hover .bizmark { transform: none !important; }
