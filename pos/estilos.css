@@ -7842,6 +7842,12 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 button.pm-aviso:hover .pm-aviso-p { box-shadow: inset 0 0 0 1.5px currentColor; }
 button.pm-aviso:focus-visible { outline: none; }
 button.pm-aviso:focus-visible .pm-aviso-p { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* Código SUNAT (30 dic): el número grande arriba del nombre en el buscador; el campo deja bajar de línea un nombre largo. */
+.pk-two b.pk-code { font: 800 19px 'Baloo 2', sans-serif; line-height: 1.2; color: var(--brand); }
+.pk-list button .pk-two { text-align: left; white-space: normal; }
+.pk-two small:empty { display: none; }
+.selfield.sun-field .static { white-space: normal; text-align: left; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
