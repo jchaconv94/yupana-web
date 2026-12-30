@@ -969,7 +969,7 @@ td b { font-weight: 800; white-space: nowrap; }
 .cld-link{min-height:48px;padding:0 16px;color:var(--brand);font:800 14px "Nunito",sans-serif;text-decoration:underline}
 /* Ajustes en la computadora (16 dic, propuesta A aprobada). REGLA DEL DUEÑO — mismo alto SIEMPRE: la columna de la izquierda (lista o riel) y
    la del panel terminan a la misma altura. La fila mide lo del más alto de los dos, con tope en el alto de la pantalla (`Escritorio fit`:
-   la página no corre); lo que sobra corre DENTRO de su recuadro (`.ajs-lst`, `.ajs-f-body`, las columnas de Mi equipo).
+   la página no corre); lo que sobra corre DENTRO de su recuadro (`.ajs-lst`, `.ajs-f-body`, `.eqr-list`).
    En pantallas anchas la página mide como máximo 1200 px y va centrada (22 dic): así nada se estira. */
 .ajs-f{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:24px;align-items:stretch;flex:0 1 auto;min-height:0;transition:grid-template-columns .24s ease;width:100%;max-width:1200px;margin-inline:auto}
 .ajs-f.rail{grid-template-columns:88px minmax(0,1fr)}
@@ -992,7 +992,7 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-lst .ajs-row b{font-size:15.5px}
 .ajs-d{margin-left:auto;display:inline-flex;align-items:center;flex:none}
 .ajs-d .ajs-dot{margin:0}
-/* el riel: la lista encogida mientras Mi equipo ocupa el panel */
+/* el riel: la lista encogida en pantallas angostas y en la guía de SUNAT */
 .ajs-rail{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,20,40,.08);padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto}
 .ajs-rail .lg{width:44px;height:44px;border-radius:14px;background:#fce4ec;color:#c2185b;font:800 17px 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;margin-bottom:2px;flex:none}
 .ajs-rl{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px 6px;border-radius:14px;color:var(--ink);font:800 12px/1.1 'Nunito',sans-serif;text-align:center;flex:1 1 auto;max-height:104px}
@@ -1011,14 +1011,23 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-f-body{flex:1 1 auto;min-height:0;overflow-y:auto;background:#fff;border-radius:0 0 20px 20px;padding:18px 22px 20px;display:flex;flex-direction:column;gap:12px}
 .ajs-f-body:not(.eq) > :not(.ajs-imp):not(.ajs-seg):not(.ajsr):not(.ajc){flex-shrink:0}
 .ajs-f-body.eq{overflow:hidden;gap:0}
-/* Mi equipo dentro del panel: dos columnas (accesos y personas | ficha) o, si el panel es angosto, una a la vez con su miga */
-.ajs-eq{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
-.ajs-eq2,.ajs-eq1{flex:1 1 auto;min-height:0}
-.ajs-eq2{display:grid;grid-template-columns:minmax(340px,420px) minmax(340px,1fr);grid-template-rows:minmax(0,1fr);gap:22px}
-.ajs-eq2.uno{grid-template-columns:minmax(0,1fr)}
-.ajs-eq1{display:flex;flex-direction:column;gap:12px}
-.ajs-eq-l{padding:3px;margin:-3px;min-width:0;min-height:0;overflow-y:auto}
-.ajs-eq-r{min-width:0;min-height:0;display:flex;flex-direction:column}
+/* Mi equipo dentro del panel (eqr-, 29 dic): lo de hoy arriba, buscador como Categorías y tu gente. */
+.eqr-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.ajs-f-body .eqr-panel > .ajc.eqr-gente{flex:1 1 auto;min-height:0;overflow:hidden}
+.eqr-hoy{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;padding:0 4px 0 16px;min-height:48px;flex:none}
+.eqr-sum{font:800 15px 'Nunito',sans-serif;color:var(--muted)}
+.eqr-sum b{font:800 20px 'Baloo 2',sans-serif;color:var(--ink);margin-left:6px;white-space:nowrap}
+.eqr-ver{display:inline-flex;align-items:center;gap:2px;min-height:48px;padding:0 12px 0 14px;border:0;background:none;border-radius:12px;color:var(--brand);font:800 14.5px 'Nunito',sans-serif;cursor:pointer;margin-left:auto}
+.eqr-ver:hover{background:#fdf6f9}
+.eqr-list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 8px 8px;display:flex;flex-direction:column}
+.eqr-list > *{flex-shrink:0}
+.eqr-list .meq-list li+li{border-top:1px solid var(--line)}
+.eqr-list .meq-row{padding:8px 8px;min-height:68px;border-radius:12px}
+/* La cápsula del celular (como la fecha de la Lista de cajas): 32 px a la vista, 48 px para tocar. */
+.eqr-capw{display:flex;justify-content:center;position:relative;z-index:1}
+.eqr-cap{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:3px;height:48px;padding:0 14px 0 16px;border:0;background:none;color:#fff;font:700 14px/19px 'Nunito',sans-serif;white-space:nowrap;cursor:pointer}
+.eqr-cap::before{content:'';position:absolute;z-index:-1;top:8px;bottom:8px;left:0;right:0;border-radius:16px;background:rgba(255,255,255,.12)}
+.eqr-cap:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .ajs-ficha{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
 .ajs-ficha-sc{flex:1 1 auto;min-height:0;overflow-y:auto;padding:3px;margin:-3px}
 .ajs-fh{display:flex;align-items:center;gap:14px;padding:0 2px 12px}
@@ -1035,19 +1044,12 @@ td b { font-weight: 800; white-space: nowrap; }
 .ajs-fcards > *{flex-shrink:0}
 .ajs-ficha .plg-head{min-height:56px;padding:8px 14px;gap:12px}
 .ajs-ficha .meq-foot{position:static;flex:none;padding:6px 0 0}
-/* subpáginas (Horarios, Avisos, Cierre de turno, Lo de hoy) en el mismo cuerpo, con su miga arriba */
+/* subpáginas (Horarios, Avisos, Cierre de turno, Lo de hoy) en el mismo cuerpo */
 .ajs-pg{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
 .ajs-pg-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:3px;margin:-3px;display:flex;flex-direction:column;gap:14px}
 .ajs-pg-body > *{flex-shrink:0}
 .ajs-pg-foot{flex:none;display:flex;justify-content:center;border-top:1px solid var(--line);margin:0 -22px -2px;padding:12px 22px 0}
 .ajs-pg-foot .btn{width:100%;max-width:420px}
-.ajs-miga{display:flex;align-items:center;gap:8px;flex:none;min-height:40px}
-.ajs-miga-bk{width:40px;height:40px;border-radius:20px;background:var(--field);color:var(--brand);display:grid;place-items:center;flex:none}
-.ajs-miga ol{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;min-width:0;font:700 13.5px 'Nunito',sans-serif;color:var(--ink)}
-.ajs-miga li{display:flex;align-items:center;gap:4px;min-width:0}
-.ajs-miga li a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;color:var(--muted)}
-.ajs-miga-sep{color:var(--label)}
-.ajs-miga li b{font:800 13.5px 'Nunito',sans-serif;color:var(--ink)}
 /* Lo de hoy: pestañas primarias de M3 (m3.material.io/components/tabs): ícono + texto + número, indicador de 3 px abajo */
 .ajs-tabs{display:flex;flex:none;border-bottom:1px solid var(--border)}
 .ajs-tabs button{flex:1 1 0;min-width:0;height:56px;display:flex;align-items:center;justify-content:center;padding:0 16px;font:800 16px/1 'Nunito',sans-serif;color:var(--muted);white-space:nowrap}
@@ -6704,12 +6706,8 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meq-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:13px;font:800 12.5px/1 'Nunito',sans-serif;white-space:nowrap;background:#efe9ec;color:var(--muted)}
 .meq-pill.on{background:#e6f4ea;color:#1b6e3a}.meq-pill.away{background:#fff1c7;color:#8a5a00}
 .meq-pill .dt,.meq-wchip .dt{text-decoration:none;display:inline-block;width:8px;height:8px;border-radius:50%;background:#1b9a4c;box-shadow:0 0 0 3px rgba(27,154,76,.22)}
-.meq-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.meq-tile{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(122,10,54,.06),0 0 0 1px var(--line);padding:12px 6px 11px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:800 13px/1.15 'Nunito',sans-serif;color:var(--ink);min-width:0}
-.meq-tile small{font:600 12px/1.2 'Nunito',sans-serif;color:var(--muted)}
 .meq-tico{display:grid;place-items:center;width:var(--z,44px);height:var(--z,44px);border-radius:calc(var(--z,44px)*.32);color:#fff;flex:none}
 .meq-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;text-align:left;min-height:68px}
-.meq-row.on{background:#fdf0f5}
 .meq-row .meq-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .meq-who b{font:800 15.5px/1.15 'Nunito',sans-serif;color:var(--ink)}
 .meq-who small{font:600 13.5px/1.2 'Nunito',sans-serif;color:var(--muted)}
@@ -6765,10 +6763,8 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meq-list li{margin:0}
 .meq-row{min-height:68px}
 .meq-row:hover{background:#fdf6f9}
-.meq-row.on:hover{background:#fdf0f5}
 .meq-who{min-width:0}
-.meq-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.meq-add{height:42px;border-radius:12px}
+.meq-who b{overflow-wrap:break-word}
 .meq-ver{border-radius:24px;padding:0 34px}
 .meq-solo{display:block;width:100%;min-height:48px;margin-top:4px;color:var(--brand);font:800 15px 'Nunito',sans-serif;text-align:center}
 .meq-aviso{display:flex;gap:10px;align-items:flex-start;background:var(--warnSoft);color:var(--warn);border-radius:14px;padding:12px 14px;font:700 13.5px/1.35 'Nunito',sans-serif;margin-top:12px}
@@ -6802,9 +6798,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meq-hsum span{font:800 14px 'Nunito'}.meq-hsum b{font:800 38px/1.1 'Baloo 2',sans-serif}
 .meq-m .meq-body{padding:14px 16px 0;display:flex;flex-direction:column;gap:10px}
 .meq-m .meq-card{padding:8px 8px 4px;margin:14px 16px 0}
-.meq-m .meq-tiles{margin:14px 16px 0;gap:8px}
-.meq-m .meq-tile{padding:11px 2px 10px;font-size:12px;border-radius:14px}
-.meq-m .meq-tico{--z:40px}
 .meq-m .meq-vacio{padding:6px 8px 14px}
 .meq-back{width:48px;height:48px;display:flex;align-items:center;color:#fff}
 .meq-sp{width:48px;height:48px}
@@ -7754,6 +7747,33 @@ a.ini-c:hover, button.ini-c:hover { box-shadow: 0 6px 16px rgba(122, 10, 54, .1)
 .cj-pasar:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
 @media (max-width: 359px) { .cdt-pie { gap: 8px; padding-left: 12px; padding-right: 12px; } .cdt-pie > .btn { gap: 6px; font-size: 14px; } .cdt-pie > .btn > .ic { font-size: 18px !important; } }
 @media (max-width: 359px) { .cj-late { gap: 6px; padding-left: 8px; font-size: 12.5px; } .cj-late > .ic { font-size: 18px !important; } .cj-pasar { font-size: 13px; } }
+
+/* pcb- (29 dic): Lo de hoy en el celular, lo que cobró cada uno en una sola lista. */
+.pcb-lista .meq-list li+li{border-top:1px solid var(--line)}
+.pcb-lista .meq-row{padding:8px 0;min-height:72px;border-radius:0}
+.pcb-lista div.meq-row:hover{background:none}
+.pcb-lista .pcb-sin{width:22px;flex:none}
+.pcb-lista .meqh-rot{justify-content:flex-start;min-height:48px;margin:0}
+.pcb-lista .meqh-rot:first-child{margin-top:-10px}
+.pcb-lista .meq-list+.meqh-rot{border-top:1px solid var(--line);margin-top:8px}
+.pcb-lista .meqh-rot .meq-kick{font-size:14px;font-weight:800;color:var(--brand)}
+/* pcb-: en pantalla chica cada persona y "Te pagaron directo" van en 2 líneas. */
+@media (max-width:359px){
+.pcb-lista .pcb-fila,.pcb-directo.meqh-pfila{display:grid;column-gap:12px;row-gap:3px;align-content:center;align-items:center}
+.pcb-lista .pcb-fila{grid-template-columns:auto minmax(0,1fr) auto auto}
+.pcb-lista .pcb-fila .meq-who{display:contents}
+.pcb-lista .pcb-fila .meq-av{grid-area:1/1/3/2}
+.pcb-lista .pcb-fila .meq-who b{grid-area:1/2/2/4}
+.pcb-lista .pcb-fila .meq-who small{grid-area:2/2/3/3;min-width:0}
+.pcb-lista .pcb-fila .meq-amt{grid-area:2/3/3/4;justify-self:end}
+.pcb-lista .pcb-fila>.ic,.pcb-lista .pcb-fila>.pcb-sin{grid-area:1/4/3/5}
+.pcb-directo.meqh-pfila{grid-template-columns:auto minmax(0,1fr) auto}
+.pcb-directo .meqh-otxt{display:contents}
+.pcb-directo .meqh-otile{grid-area:1/1/3/2}
+.pcb-directo .meqh-otxt b{grid-area:1/2/2/4}
+.pcb-directo .meqh-otxt small{grid-area:2/2/3/3;min-width:0}
+.pcb-directo .meqh-monto{grid-area:2/3/3/4;justify-self:end}
+}
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
