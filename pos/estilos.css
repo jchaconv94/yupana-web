@@ -2166,9 +2166,7 @@ a.entry-home { display: inline-flex; align-self: flex-start; width: fit-content;
 .ca-head > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ca-ico { background: #fce4ec; color: var(--brand); }
 .ca-sub { margin-top: 4px; font-size: 14px; }
-.ca-del { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; padding-top: 10px; font-weight: 900; font-size: 15px; color: #b3261e; }
 .dialog .ca-left { margin-right: auto; }
-.dialog .ca-left .ca-del { width: auto; padding: 0 6px; min-height: 46px; }
 .ca-last { display: flex; align-items: center; gap: 8px; justify-content: center; padding-top: 12px; font-size: 13.5px; color: var(--label); text-align: left; }
 .dialog .ca-left .ca-last { padding-top: 0; max-width: 200px; font-size: 13px; }
 .ca-addrow .add { white-space: nowrap; }
@@ -4073,7 +4071,6 @@ th.r .th-sort { flex-direction: row-reverse; }
 .pf-page > .pf-main { max-width: 1296px; width: 100%; margin: 0 auto; box-sizing: border-box; }
 /* La ventana de Yupana (Ventana): el botón ancho y, debajo, lo extra (Borrar…) en texto. */
 .vn-foot { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
-.vn-foot .ca-del, .sheet .ca-del { align-self: center; }
 /* "¡Listo!" con el ✓ que se dibuja y se cierra solo (23 nov). */
 .av-exitoso { padding-bottom: 10px; }
 .av-check svg { display: block; }
@@ -6504,6 +6501,11 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .cj-p { font: 600 15px/1.4 'Nunito', sans-serif; color: var(--muted); }
 .cj-box { background: var(--field); border-radius: 18px; padding: 4px 14px; display: flex; flex-direction: column; }
 .cj-box.green { background: #eef8f1; padding-bottom: 8px; }
+/* Paso 1 con varias cajas: todo el negocio, para comparar con las apps (como `src/app/cerrar.tsx`). */
+.cj-todo { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; background: #fce4ec; color: var(--brand); }
+.cj-todo > div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cj-todo b { font: 800 15px/1.3 'Nunito', sans-serif; }
+.cj-todo span { font: 700 12.5px/1.35 'Nunito', sans-serif; }
 .cj-over { display: block; font: 900 11px/1 'Nunito', sans-serif; letter-spacing: 1.2px; color: var(--label); padding: 12px 0 4px; }
 .cj-ln { display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--line); font: 700 15.5px/1.2 'Nunito', sans-serif; color: var(--muted); }
 .cj-over + .cj-ln, .cj-box > .cj-ln:first-child { border-top: 0; }
@@ -6896,7 +6898,6 @@ button.fd-coin:not(:disabled):hover { background: rgba(255,255,255,.2); }
 .meqh-turnos li+li .meqh-hfila{border-top:1px solid var(--line)}
 .meqh-cuantos{display:none}
 .meqh-horas{margin-top:18px}
-.meqh-borrar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;color:var(--bad);font:800 15px 'Nunito',sans-serif}
 @media (max-width:899px){.meqh-tarriba{flex-wrap:wrap}.meqh-tarriba .meq-p{flex:1 1 150px}}
 .meqh-turnos .meqh-otxt .meqh-cuantos{display:block}
 .meqh-cuantosd{display:none}
