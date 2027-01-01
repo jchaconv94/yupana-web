@@ -7797,6 +7797,38 @@ button.pm-aviso:focus-visible .pm-aviso-p { outline: 3px solid var(--brand); out
 .pk-list button .pk-two { text-align: left; white-space: normal; }
 .pk-two small:empty { display: none; }
 .selfield.sun-field .static { white-space: normal; text-align: left; }
+
+/* Ajustes › Impuestos (31 dic, propuesta A: tarjetas por impuesto). */
+.imp { display: flex; flex-direction: column; gap: 12px; }
+.imp-row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.imp-ic { width: 44px; height: 44px; }
+.imp-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.imp-tx b { font: 900 16px/1.25 'Nunito', sans-serif; color: var(--ink); }
+.imp-tx small { font: 700 13px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.imp-val { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 48px; font: 800 28px/1 'Baloo 2', sans-serif; color: var(--brand); white-space: nowrap; }
+.imp-sw { flex: none; width: 52px; display: flex; justify-content: center; }
+.imp-card.off .imp-val { color: var(--label); }
+.imp-more { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; min-height: 48px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--brand); }
+.imp-more > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.imp-more b { font: 800 14px/1.3 'Nunito', sans-serif; color: var(--ink); }
+.imp-more small { font: 900 14px/1.3 'Nunito', sans-serif; color: var(--brand); }
+.imp-amz small { font: 700 13px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.imp-verlink { align-self: flex-start; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px; color: var(--brand); font: 800 14px 'Nunito', sans-serif; }
+.imp-ver { width: 100%; }
+.ajs-cel .imp-row { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; column-gap: 10px; row-gap: 4px; }
+.ajs-cel .imp-val { grid-column: 2 / -1; grid-row: 2; justify-content: flex-start; font-size: 34px; }
+.ajs-cel .imp-sw { grid-column: 3; grid-row: 1; }
+.imp-ticket .row.between { display: flex; justify-content: space-between; gap: 10px; }
+.imp-hl { background: #fff1c7; border-radius: 6px; padding: 1px 4px; margin: 0 -4px; }
+.imp-num { margin-top: 18px; }
+.imp-num .field.qf input { font: 800 40px/1.2 'Baloo 2', sans-serif; text-align: center; height: 72px; }
+.imp-pick { display: flex; flex-direction: column; margin-top: 6px; }
+.imp-pick button { display: flex; align-items: center; gap: 12px; min-height: 54px; text-align: left; border-bottom: 1px solid var(--line); color: var(--label); flex: none; }
+.imp-pick button.on { color: var(--brand); }
+.imp-pick button > span { display: flex; flex-direction: column; min-width: 0; }
+.imp-pick b { font: 800 15px/1.3 'Nunito', sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.imp-pick small { font: 700 13px/1.3 'Nunito', sans-serif; color: var(--muted); }
+.imp-vacio { font: 700 13px 'Nunito', sans-serif; color: var(--muted); padding: 12px 0; }
 /* ===== La espera de Yupana (13 nov; la misma de la app: web/comun/espera.ts) ===== */
 .yw { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
   background: linear-gradient(170deg, #f0306e 0%, #c2185b 55%, #5e0828 100%); transition: opacity .22s ease; }
